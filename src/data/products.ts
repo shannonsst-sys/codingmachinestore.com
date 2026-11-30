@@ -48,8 +48,8 @@ export type ProductOption = {
 export const products: Product[] = [
   {
     slug: 'dy-8b', model: 'DY-8B', name: 'Manual Hot Ribbon Coding Machine', type: 'Manual hot ribbon coder', category: 'ribbon-coding-machines', parentCategory: 'ribbon-coding-machines', subcategory: 'ribbon', useCategory: 'ribbon-standalone', price: 47.28, badge: 'Entry point',
-    hero: '/assets/products/dy-8/hero.png',
-    gallery: ['/assets/products/dy-8/hero.png', '/assets/products/dy-8/side-1.jpeg', '/assets/products/dy-8/side-2.jpeg', '/assets/products/dy-8/side-3.jpeg', '/assets/products/dy-8/detail-1.png', '/assets/products/dy-8/detail-2.png', '/assets/products/dy-8/catalog-hero.png', '/assets/products/dy-8/catalog-detail-1.png'],
+    hero: '/assets/products/dy-8/catalog-hero.png',
+    gallery: ['/assets/products/dy-8/catalog-hero.png', '/assets/products/dy-8/hero.png', '/assets/products/dy-8/side-1.jpeg', '/assets/products/dy-8/side-2.jpeg', '/assets/products/dy-8/side-3.jpeg', '/assets/products/dy-8/detail-1.png', '/assets/products/dy-8/detail-2.png', '/assets/products/dy-8/catalog-detail-1.png'],
     detailGallery: [...Array.from({ length: 9 }, (_, index) => `/assets/products/dy-8/details-gallery/${index + 1}.png`)],
     description: 'A compact manual hot ribbon coder for date and batch coding on flexible packaging, including plastic film bags, laminated pouches and aluminium-plastic composite packaging.',
     longDescription: 'The DY-8B uses hot-stamping ribbon instead of liquid ink to create clean, practical marks on soft packaging. Its hand-operated format is easy to place near a packing station and is particularly suited to food, pharmaceutical and hygiene-sensitive applications.',
