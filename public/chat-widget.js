@@ -1,0 +1,295 @@
+/* Live chat widget for codingmachinestore.com.
+ * Visitor messages go to /api/chat/send (stored in a Durable Object and
+ * forwarded to the store's email). Agent replies are published as static
+ * JSON files at /chat/<sessionId>.json and polled from here.
+ * Contact details are only sent to the store's email — never stored in the
+ * chat thread. Visitor messages are kept in localStorage so the thread
+ * survives a reload. */
+(function () {
+  var API = '/api/chat';
+  var WHATSAPP_URL = 'https://wa.me/8618702620038';
+
+  var panel = document.getElementById('cms-chat-panel');
+  var toggle = document.querySelector('[data-chat-toggle]');
+  if (!panel || !toggle) return;
+  var closeBtn = panel.querySelector('.chat-close');
+  var messagesEl = document.getElementById('cms-chat-messages');
+  var chipsEl = document.getElementById('cms-chat-chips');
+  var form = document.getElementById('cms-chat-form');
+  var nameInput = form.querySelector('[name="chat-name"]');
+  var contactInput = form.querySelector('[name="chat-contact"]');
+  var messageInput = form.querySelector('[name="chat-message"]');
+  var detailsEl = document.getElementById('cms-chat-details');
+  var identityBtn = document.getElementById('cms-chat-identity');
+  var errorEl = document.getElementById('cms-chat-error');
+  var badge = toggle.querySelector('.chat-badge');
+
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+      var r = (Math.random() * 16) | 0;
+      return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16);
+    });
+  }
+  function load(key, fallback) {
+    try {
+      var v = JSON.parse(localStorage.getItem(key));
+      return v == null ? fallback : v;
+    } catch (e) {
+      return fallback;
+    }
+  }
+  function save(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (e) {}
+  }
+  function timeStr(ts) {
+    try {
+      return new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    } catch (e) {
+      return '';
+    }
+  }
+
+  var sessionId = load('cms-chat-session', null);
+  if (!sessionId) {
+    sessionId = uuid();
+    save('cms-chat-session', sessionId);
+  }
+  var contact = load('cms-chat-contact', null);
+  var visitorMsgs = load('cms-chat-messages', []);
+  var agentReplies = [];
+  var lastSeenAgentTs = load('cms-chat-seen-agent', 0);
+  var threadRestored = false;
+  var pollTimer = null;
+
+  var GREETING =
+    "Hi there! This is the Coding Machine Store team. Tell me what you need to print on — cartons, bottles, bags, film? — and how many you need, and I'll point you to the right machine and price.";
+
+  function showError(msg) {
+    errorEl.textContent = '';
+    errorEl.appendChild(document.createTextNode(msg + ' '));
+    var link = document.createElement('a');
+    link.href = WHATSAPP_URL;
+    link.target = '_blank';
+    link.rel = 'noreferrer';
+    link.textContent = 'Chat on WhatsApp instead';
+    errorEl.appendChild(link);
+    errorEl.hidden = false;
+  }
+  function hideError() {
+    errorEl.hidden = true;
+  }
+
+  function renderIdentity() {
+    if (contact && contact.name && contact.contact) {
+      detailsEl.hidden = true;
+      identityBtn.textContent =
+        'Chatting as ' + contact.name + ' (' + contact.contact + ') · Change';
+      identityBtn.hidden = false;
+    } else {
+      detailsEl.hidden = false;
+      identityBtn.hidden = true;
+    }
+  }
+
+  function bubble(role, text, ts) {
+    var div = document.createElement('div');
+    div.className = 'chat-bubble chat-bubble-' + (role === 'agent' ? 'agent' : 'visitor');
+    div.appendChild(document.createTextNode(text));
+    var small = document.createElement('small');
+    small.textContent = timeStr(ts);
+    div.appendChild(small);
+    return div;
+  }
+
+  function render() {
+    messagesEl.textContent = '';
+    var all = visitorMsgs
+      .map(function (m) { return { role: 'visitor', text: m.text, ts: m.ts }; })
+      .concat(agentReplies.map(function (r) { return { role: 'agent', text: r.text, ts: r.ts }; }))
+      .sort(function (a, b) { return a.ts - b.ts; });
+    if (all.length === 0) {
+      messagesEl.appendChild(bubble('agent', GREETING, Date.now()));
+    } else {
+      all.forEach(function (m) {
+        messagesEl.appendChild(bubble(m.role, m.text, m.ts));
+      });
+    }
+    chipsEl.style.display = visitorMsgs.length ? 'none' : 'flex';
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function validContact() {
+    var name = nameInput.value.trim();
+    var c = contactInput.value.trim();
+    if (contact && contact.name && contact.contact) return true;
+    if (!name) {
+      showError('Please enter your name so we know who we are talking to.');
+      nameInput.focus();
+      return false;
+    }
+    var looksEmail = /@/.test(c);
+    var looksPhone = /^\+?[0-9][0-9\s\-()]{6,}$/.test(c);
+    if (!looksEmail && !looksPhone) {
+      showError('Please leave your WhatsApp number or email so we can send you prices and quotes.');
+      contactInput.focus();
+      return false;
+    }
+    contact = { name: name, contact: c };
+    save('cms-chat-contact', contact);
+    renderIdentity();
+    return true;
+  }
+
+  async function sendMessage(text) {
+    hideError();
+    var res;
+    try {
+      res = await fetch(API + '/send', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          sessionId: sessionId,
+          name: contact.name,
+          contact: contact.contact,
+          message: text,
+          page: location.pathname,
+        }),
+      });
+    } catch (e) {
+      showError('The message could not be sent. Please check your connection or');
+      return false;
+    }
+    if (!res.ok) {
+      showError('The message could not be sent right now. Please try again or');
+      return false;
+    }
+    var msg = { role: 'visitor', text: text, ts: Date.now() };
+    visitorMsgs.push(msg);
+    save('cms-chat-messages', visitorMsgs);
+    render();
+    startPolling();
+    return true;
+  }
+
+  async function pollReplies() {
+    if (!visitorMsgs.length) return;
+    var res;
+    try {
+      res = await fetch('/chat/' + sessionId + '.json', { cache: 'no-store' });
+    } catch (e) {
+      return;
+    }
+    if (!res.ok) return;
+    var data = await res.json().catch(function () { return null; });
+    if (!data || !Array.isArray(data.replies)) return;
+    var changed = false;
+    data.replies.forEach(function (r) {
+      if (!agentReplies.some(function (x) { return x.ts === r.ts && x.text === r.text; })) {
+        agentReplies.push({ text: String(r.text || ''), ts: Number(r.ts) || Date.now() });
+        changed = true;
+      }
+    });
+    if (!changed) return;
+    agentReplies.sort(function (a, b) { return a.ts - b.ts; });
+    render();
+    var newest = agentReplies[agentReplies.length - 1].ts;
+    if (panel.hidden && newest > lastSeenAgentTs) {
+      badge.hidden = false;
+      badge.textContent = '1';
+    }
+  }
+
+  async function restoreThread() {
+    if (threadRestored) return;
+    threadRestored = true;
+    var res;
+    try {
+      res = await fetch(API + '/thread?session=' + encodeURIComponent(sessionId), { cache: 'no-store' });
+    } catch (e) {
+      return;
+    }
+    if (!res.ok) return;
+    var data = await res.json().catch(function () { return null; });
+    if (!data || !Array.isArray(data.messages)) return;
+    var changed = false;
+    data.messages.forEach(function (m) {
+      if (m.role !== 'visitor') return;
+      if (!visitorMsgs.some(function (x) { return x.ts === m.ts && x.text === m.text; })) {
+        visitorMsgs.push({ role: 'visitor', text: String(m.text || ''), ts: Number(m.ts) || Date.now() });
+        changed = true;
+      }
+    });
+    if (changed) {
+      visitorMsgs.sort(function (a, b) { return a.ts - b.ts; });
+      save('cms-chat-messages', visitorMsgs);
+      render();
+    }
+  }
+
+  function startPolling() {
+    if (pollTimer) return;
+    pollTimer = setInterval(pollReplies, 20000);
+  }
+
+  function openPanel() {
+    panel.hidden = false;
+    toggle.setAttribute('aria-expanded', 'true');
+    restoreThread();
+    pollReplies();
+    if (agentReplies.length) {
+      lastSeenAgentTs = agentReplies[agentReplies.length - 1].ts;
+      save('cms-chat-seen-agent', lastSeenAgentTs);
+    }
+    badge.hidden = true;
+    messageInput.focus();
+  }
+  function closePanel() {
+    panel.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+
+  toggle.addEventListener('click', function () {
+    if (panel.hidden) openPanel();
+    else closePanel();
+  });
+  closeBtn.addEventListener('click', closePanel);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) closePanel();
+  });
+  identityBtn.addEventListener('click', function () {
+    detailsEl.hidden = false;
+    identityBtn.hidden = true;
+    nameInput.focus();
+  });
+  chipsEl.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-chip]');
+    if (!btn) return;
+    messageInput.value = btn.getAttribute('data-chip');
+    if (!validContact()) return;
+    var text = messageInput.value.trim();
+    messageInput.value = '';
+    sendMessage(text);
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var text = messageInput.value.trim();
+    if (!text) {
+      messageInput.focus();
+      return;
+    }
+    if (!validContact()) return;
+    messageInput.value = '';
+    sendMessage(text);
+  });
+
+  if (contact) {
+    nameInput.value = contact.name;
+    contactInput.value = contact.contact;
+  }
+  renderIdentity();
+  render();
+  if (visitorMsgs.length) startPolling();
+})();
