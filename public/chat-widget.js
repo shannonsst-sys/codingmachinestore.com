@@ -1,12 +1,12 @@
 /* Live chat widget for codingmachinestore.com.
- * Visitor messages go straight to Formspree (the same form service as the
- * quote form) — they land in the store's email inbox. Agent replies are
- * published as static JSON files at /chat/<sessionId>.json and polled here.
+ * Visitor messages go to /api/chat/send (stored in a Durable Object and
+ * forwarded to the store's email). Agent replies are published as static
+ * JSON files at /chat/<sessionId>.json and polled from here.
  * Contact details are only sent to the store's email — never stored in the
  * chat thread. Visitor messages are kept in localStorage so the thread
- * survives a reload on the same browser. */
+ * survives a reload. */
 (function () {
-  var FORMSPREE_URL = 'https://formspree.io/f/xppalleq';
+  var API = '/api/chat';
   var WHATSAPP_URL = 'https://wa.me/8618702620038';
 
   var panel = document.getElementById('cms-chat-panel');
@@ -61,6 +61,7 @@
   var visitorMsgs = load('cms-chat-messages', []);
   var agentReplies = [];
   var lastSeenAgentTs = load('cms-chat-seen-agent', 0);
+  var threadRestored = false;
   var pollTimer = null;
 
   var GREETING =
@@ -146,13 +147,11 @@
     hideError();
     var res;
     try {
-      res = await fetch(FORMSPREE_URL, {
+      res = await fetch(API + '/send', {
         method: 'POST',
-        headers: { 'content-type': 'application/json', Accept: 'application/json' },
+        headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
-          _subject: 'New live chat message — Coding Machine Store',
-          form_type: 'live-chat',
-          session_id: sessionId,
+          sessionId: sessionId,
           name: contact.name,
           contact: contact.contact,
           message: text,
@@ -203,6 +202,33 @@
     }
   }
 
+  async function restoreThread() {
+    if (threadRestored) return;
+    threadRestored = true;
+    var res;
+    try {
+      res = await fetch(API + '/thread?session=' + encodeURIComponent(sessionId), { cache: 'no-store' });
+    } catch (e) {
+      return;
+    }
+    if (!res.ok) return;
+    var data = await res.json().catch(function () { return null; });
+    if (!data || !Array.isArray(data.messages)) return;
+    var changed = false;
+    data.messages.forEach(function (m) {
+      if (m.role !== 'visitor') return;
+      if (!visitorMsgs.some(function (x) { return x.ts === m.ts && x.text === m.text; })) {
+        visitorMsgs.push({ role: 'visitor', text: String(m.text || ''), ts: Number(m.ts) || Date.now() });
+        changed = true;
+      }
+    });
+    if (changed) {
+      visitorMsgs.sort(function (a, b) { return a.ts - b.ts; });
+      save('cms-chat-messages', visitorMsgs);
+      render();
+    }
+  }
+
   function startPolling() {
     if (pollTimer) return;
     pollTimer = setInterval(pollReplies, 20000);
@@ -211,6 +237,7 @@
   function openPanel() {
     panel.hidden = false;
     toggle.setAttribute('aria-expanded', 'true');
+    restoreThread();
     pollReplies();
     if (agentReplies.length) {
       lastSeenAgentTs = agentReplies[agentReplies.length - 1].ts;
