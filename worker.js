@@ -11,8 +11,14 @@
 //
 // Routes:
 //   POST /api/chat/send {sessionId, name, contact, message, page}
-//   GET  /api/chat/thread?session=<id>   -> {messages: [{role, text, name, ts}]}
-//   GET  /api/chat/inbox                 -> {sessions: [{sessionId, name, lastTs, lastText}]}
+//   GET  /api/chat/thread?session=<id>   -> {messages: [{role, text, name, ts}], ipHash}
+//   GET  /api/chat/inbox                 -> {sessions: [{sessionId, name, lastTs, lastText, ipHash}]}
+//
+// Each session is tagged with a salted, truncated hash of the visitor's IP
+// (cf-connecting-ip). The salt lives only in the inbox Durable Object and is
+// never exposed, so the hash lets the responder recognise repeat visitors
+// for the reply limits without revealing any visitor's IP. The raw IP is
+// never stored anywhere.
 
 const FORMSPREE_URL = 'https://formspree.io/f/xppalleq';
 const MAX_TEXT = 1000;
@@ -23,6 +29,25 @@ const clean = (v, max) => String(v ?? '').replace(/<[^>]*>/g, '').trim().slice(0
 const ok = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 const isSessionId = (v) => /^[A-Za-z0-9-]{8,64}$/.test(v || '');
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+
+// Salted, truncated hash of a visitor IP. The salt is generated once inside
+// the inbox Durable Object and never leaves the Worker, so the hash cannot
+// be reversed to an IP. Returns '' when the inbox is unavailable.
+async function getIpHash(env, ip) {
+  if (!env.CHAT_INBOX) return '';
+  try {
+    const stub = env.CHAT_INBOX.get(env.CHAT_INBOX.idFromName('inbox'));
+    const res = await stub.fetch('https://do/salt');
+    if (!res.ok) return '';
+    const { salt } = await res.json();
+    if (!salt) return '';
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ':' + ip));
+    return hex(digest).slice(0, 12);
+  } catch {
+    return '';
+  }
+}
 
 export class ChatSession {
   constructor(state) { this.storage = state.storage; }
@@ -32,6 +57,7 @@ export class ChatSession {
       const body = await request.json().catch(() => null);
       const text = clean(body?.text, MAX_TEXT);
       const name = clean(body?.name, 80);
+      const ipHash = clean(body?.ipHash, 12);
       if (!text) return ok({ error: 'empty message' }, 400);
       const now = Date.now();
       const messages = (await this.storage.get('messages')) || [];
@@ -39,11 +65,13 @@ export class ChatSession {
       if (recent >= MAX_PER_MINUTE) return ok({ error: 'too many messages, please wait a minute' }, 429);
       messages.push({ role: 'visitor', text, name, ts: now });
       await this.storage.put('messages', messages.slice(-MAX_MESSAGES));
+      if (ipHash) await this.storage.put('ipHash', ipHash);
       return ok({ ok: true, ts: now });
     }
     if (request.method === 'GET' && url.pathname === '/thread') {
       const messages = (await this.storage.get('messages')) || [];
-      return ok({ messages });
+      const ipHash = (await this.storage.get('ipHash')) || '';
+      return ok({ messages, ipHash });
     }
     return ok({ error: 'not found' }, 404);
   }
@@ -53,6 +81,16 @@ export class ChatInbox {
   constructor(state) { this.storage = state.storage; }
   async fetch(request) {
     const url = new URL(request.url);
+    if (request.method === 'GET' && url.pathname === '/salt') {
+      let salt = await this.storage.get('salt');
+      if (!salt) {
+        const bytes = new Uint8Array(16);
+        crypto.getRandomValues(bytes);
+        salt = hex(bytes);
+        await this.storage.put('salt', salt);
+      }
+      return ok({ salt });
+    }
     if (request.method === 'POST' && url.pathname === '/touch') {
       const body = await request.json().catch(() => null);
       const sessionId = clean(body?.sessionId, 64);
@@ -63,6 +101,7 @@ export class ChatInbox {
         name: clean(body?.name, 80),
         lastTs: Number(body?.lastTs) || Date.now(),
         lastText: clean(body?.lastText, 120),
+        ipHash: clean(body?.ipHash, 12),
       };
       const keys = Object.keys(index).sort((a, b) => index[a].lastTs - index[b].lastTs);
       for (const k of keys.slice(0, Math.max(0, keys.length - 200))) delete index[k];
@@ -108,7 +147,7 @@ export default {
         const body = await request.json().catch(() => null);
         const sessionId = clean(body?.sessionId, 64);
         const message = clean(body?.message, MAX_TEXT);
-        const name = clean(body?.name, 80);
+        const name = clean(body?.name, 80) || 'Visitor';
         const contact = clean(body?.contact, 120);
         const page = clean(body?.page, 200);
         if (!isSessionId(sessionId)) return ok({ error: 'bad session' }, 400);
@@ -118,11 +157,13 @@ export default {
           const emailed = await forwardToFormspree({ sessionId, name, contact, message, page });
           return ok({ ok: true, stored: false, emailed });
         }
+        const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+        const ipHash = await getIpHash(env, ip);
         const sessionStub = env.CHAT_SESSIONS.get(env.CHAT_SESSIONS.idFromName('session:' + sessionId));
         const saved = await sessionStub.fetch('https://do/append', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ text: message, name }),
+          body: JSON.stringify({ text: message, name, ipHash }),
         });
         if (!saved.ok) return ok({ error: 'could not save message, please try again' }, saved.status);
         const { ts } = await saved.json();
@@ -130,7 +171,7 @@ export default {
         await inboxStub.fetch('https://do/touch', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ sessionId, name, lastTs: ts, lastText: message }),
+          body: JSON.stringify({ sessionId, name, lastTs: ts, lastText: message, ipHash }),
         });
         const emailed = await forwardToFormspree({ sessionId, name, contact, message, page });
         return ok({ ok: true, ts, emailed });

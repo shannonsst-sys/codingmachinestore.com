@@ -121,26 +121,15 @@
     messagesEl.scrollTop = messagesEl.scrollHeight;
   }
 
-  function validContact() {
+  // Name/contact are optional up front: visitors chat first. If they filled
+  // the details, save them (best effort); never block sending on them.
+  function saveContact() {
     var name = nameInput.value.trim();
     var c = contactInput.value.trim();
-    if (contact && contact.name && contact.contact) return true;
-    if (!name) {
-      showError('Please enter your name so we know who we are talking to.');
-      nameInput.focus();
-      return false;
-    }
-    var looksEmail = /@/.test(c);
-    var looksPhone = /^\+?[0-9][0-9\s\-()]{6,}$/.test(c);
-    if (!looksEmail && !looksPhone) {
-      showError('Please leave your WhatsApp number or email so we can send you prices and quotes.');
-      contactInput.focus();
-      return false;
-    }
+    if (!name) return;
     contact = { name: name, contact: c };
     save('cms-chat-contact', contact);
     renderIdentity();
-    return true;
   }
 
   async function sendMessage(text) {
@@ -152,8 +141,8 @@
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
           sessionId: sessionId,
-          name: contact.name,
-          contact: contact.contact,
+          name: (contact && contact.name) || 'Visitor',
+          contact: (contact && contact.contact) || '',
           message: text,
           page: location.pathname,
         }),
@@ -268,7 +257,7 @@
     var btn = e.target.closest('[data-chip]');
     if (!btn) return;
     messageInput.value = btn.getAttribute('data-chip');
-    if (!validContact()) return;
+    saveContact();
     var text = messageInput.value.trim();
     messageInput.value = '';
     sendMessage(text);
@@ -280,7 +269,7 @@
       messageInput.focus();
       return;
     }
-    if (!validContact()) return;
+    saveContact();
     messageInput.value = '';
     sendMessage(text);
   });
