@@ -123,11 +123,13 @@ export class ChatInbox {
 
 // Agent replies live in the repo (public/chat/<session>.json), pushed by the
 // responder. Read them straight from GitHub so a reply shows up seconds
-// after it is pushed, without waiting for a site deploy. Returns [] when
-// there is no reply file yet or GitHub is unreachable.
+// after it is pushed, without waiting for a site deploy. A cache-busting
+// query param forces a fresh read (GitHub's CDN can otherwise serve a
+// stale 404 for a file that was just created). Returns [] when there is no
+// reply file yet or GitHub is unreachable.
 async function fetchAgentReplies(sessionId) {
   try {
-    const res = await fetch(REPLY_RAW_BASE + sessionId + '.json', { signal: AbortSignal.timeout(3000) });
+    const res = await fetch(REPLY_RAW_BASE + sessionId + '.json?t=' + Date.now(), { signal: AbortSignal.timeout(3000) });
     if (!res.ok) return [];
     const data = await res.json();
     return Array.isArray(data.replies) ? data.replies : [];
