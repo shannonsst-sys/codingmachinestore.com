@@ -31,6 +31,13 @@
   var toastEl = document.getElementById('cms-chat-toast');
   var toastTextEl = document.getElementById('cms-chat-toast-text');
   var toastTimer = null;
+  // "New chat" is a testing tool, not a visitor feature: it lets one visitor
+  // restart the 5-round limit, so it only appears when the page is opened
+  // with ?newchat=1 (the owner testing the site). Regular visitors never
+  // see it, so the 5-round / per-IP limits cannot be dodged.
+  if (newChatBtn && /(?:^|[?&])newchat=1(?:&|$)/.test(location.search)) {
+    newChatBtn.hidden = false;
+  }
 
   // Pop-up preview of the latest reply when the panel is closed, so a
   // visitor never misses a reply (a tiny badge alone is easy to overlook).
@@ -99,7 +106,7 @@
   // the chat never sits silent while the real reply is being written.
   var ackVisible = false;
   var ackTimer = null;
-  var ACK_TEXT = "Thanks! I'm checking the best machine for you — one moment.";
+  var ACK_TEXT = "Thanks! I'm checking the best machine for you — I'll reply here in about a minute.";
   // Contact fields stay out of the way while chatting. They appear when the
   // visitor asks for them (the "Leave your contact" button) or when the
   // agent ends the session (closed flag from the thread), so the store can
