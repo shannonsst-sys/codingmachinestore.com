@@ -28,6 +28,26 @@
   var newChatBtn = document.getElementById('cms-chat-new');
   var errorEl = document.getElementById('cms-chat-error');
   var badge = toggle.querySelector('.chat-badge');
+  var toastEl = document.getElementById('cms-chat-toast');
+  var toastTextEl = document.getElementById('cms-chat-toast-text');
+  var toastTimer = null;
+
+  // Pop-up preview of the latest reply when the panel is closed, so a
+  // visitor never misses a reply (a tiny badge alone is easy to overlook).
+  function showToast(text) {
+    if (!toastEl) return;
+    var snippet = String(text || '').replace(/\s+/g, ' ').trim();
+    if (snippet.length > 100) snippet = snippet.slice(0, 100) + '…';
+    toastTextEl.textContent = snippet;
+    toastEl.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 20000);
+  }
+  function hideToast() {
+    if (!toastEl) return;
+    toastEl.hidden = true;
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+  }
 
   function uuid() {
     if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
@@ -261,10 +281,11 @@
     }
     render();
     if (agentReplies.length) {
-      var newest = agentReplies[agentReplies.length - 1].ts;
-      if (panel.hidden && newest > lastSeenAgentTs) {
+      var newest = agentReplies[agentReplies.length - 1];
+      if (panel.hidden && newest.ts > lastSeenAgentTs) {
         badge.hidden = false;
         badge.textContent = '1';
+        showToast(newest.text);
       }
     }
   }
@@ -305,6 +326,7 @@
   function openPanel() {
     panel.hidden = false;
     toggle.setAttribute('aria-expanded', 'true');
+    hideToast();
     restoreThread();
     pollReplies();
     if (agentReplies.length) {
@@ -323,6 +345,7 @@
     if (panel.hidden) openPanel();
     else closePanel();
   });
+  if (toastEl) toastEl.addEventListener('click', openPanel);
   closeBtn.addEventListener('click', closePanel);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !panel.hidden) closePanel();
@@ -358,6 +381,8 @@
     nameInput.value = '';
     contactInput.value = '';
     hideError();
+    hideToast();
+    badge.hidden = true;
     renderIdentity();
     render();
     messageInput.focus();
