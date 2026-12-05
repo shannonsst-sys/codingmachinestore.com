@@ -5,13 +5,16 @@
 // NEVER stored here — they are forwarded to Formspree only, so they only
 // ever appear in the store's email inbox.
 // Agent replies are NOT sent through this worker: Muse writes them as static
-// JSON files (public/chat/<sessionId>.json) in the site repo, which the
-// widget polls. That keeps the reply path authenticated (GitHub) instead of
-// exposing an unauthenticated reply endpoint.
+// JSON files (public/chat/<sessionId>.json) in the site repo, which keeps the
+// reply path authenticated (GitHub) instead of exposing an unauthenticated
+// reply endpoint. For speed, the thread route below reads those files
+// straight from GitHub (raw.githubusercontent.com) instead of waiting for a
+// site deploy, so a reply shows up in the visitor's chat seconds after it
+// is pushed.
 //
 // Routes:
 //   POST /api/chat/send {sessionId, name, contact, message, page}
-//   GET  /api/chat/thread?session=<id>   -> {messages: [{role, text, name, ts}], ipHash}
+//   GET  /api/chat/thread?session=<id>   -> {messages: [{role, text, name, ts}], ipHash, replies: [{text, ts}]}
 //   GET  /api/chat/inbox                 -> {sessions: [{sessionId, name, lastTs, lastText, ipHash}]}
 //
 // Each session is tagged with a salted, truncated hash of the visitor's IP
@@ -21,6 +24,7 @@
 // never stored anywhere.
 
 const FORMSPREE_URL = 'https://formspree.io/f/xppalleq';
+const REPLY_RAW_BASE = 'https://raw.githubusercontent.com/shannonsst-sys/codingmachinestore.com/main/public/chat/';
 const MAX_TEXT = 1000;
 const MAX_PER_MINUTE = 5;
 const MAX_MESSAGES = 200;
@@ -117,8 +121,22 @@ export class ChatInbox {
   }
 }
 
-async function forwardToFormspree(data) {
+// Agent replies live in the repo (public/chat/<session>.json), pushed by the
+// responder. Read them straight from GitHub so a reply shows up seconds
+// after it is pushed, without waiting for a site deploy. Returns [] when
+// there is no reply file yet or GitHub is unreachable.
+async function fetchAgentReplies(sessionId) {
   try {
+    const res = await fetch(REPLY_RAW_BASE + sessionId + '.json', { signal: AbortSignal.timeout(3000) });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data.replies) ? data.replies : [];
+  } catch {
+    return [];
+  }
+}
+
+async function forwardToFormspree(data) {  try {
     const res = await fetch(FORMSPREE_URL, {
       method: 'POST',
       headers: { 'content-type': 'application/json', Accept: 'application/json' },
@@ -179,10 +197,12 @@ export default {
       if (url.pathname === '/api/chat/thread' && request.method === 'GET') {
         const sessionId = clean(url.searchParams.get('session'), 64);
         if (!isSessionId(sessionId)) return ok({ error: 'bad session' }, 400);
-        if (!env.CHAT_SESSIONS) return ok({ messages: [] });
+        if (!env.CHAT_SESSIONS) return ok({ messages: [], replies: [] });
         const stub = env.CHAT_SESSIONS.get(env.CHAT_SESSIONS.idFromName('session:' + sessionId));
         const res = await stub.fetch('https://do/thread');
-        return ok(await res.json(), res.status);
+        const data = await res.json();
+        data.replies = await fetchAgentReplies(sessionId);
+        return ok(data, res.status);
       }
       if (url.pathname === '/api/chat/inbox' && request.method === 'GET') {
         if (!env.CHAT_INBOX) return ok({ sessions: [] });

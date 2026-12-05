@@ -1,7 +1,10 @@
 /* Live chat widget for codingmachinestore.com.
  * Visitor messages go to /api/chat/send (stored in a Durable Object and
  * forwarded to the store's email). Agent replies are published as static
- * JSON files at /chat/<sessionId>.json and polled from here.
+ * JSON files at /chat/<sessionId>.json in the site repo; the worker reads
+ * them straight from GitHub and serves them on /api/chat/thread, which this
+ * widget polls every 5 seconds — so a reply shows up seconds after it is
+ * written, without waiting for a site deploy.
  * Contact details are only sent to the store's email — never stored in the
  * chat thread. Visitor messages are kept in localStorage so the thread
  * survives a reload. */
@@ -63,6 +66,11 @@
   var lastSeenAgentTs = load('cms-chat-seen-agent', 0);
   var threadRestored = false;
   var pollTimer = null;
+  // Instant acknowledgement shown the moment a visitor sends a message, so
+  // the chat never sits silent while the real reply is being written.
+  var ackVisible = false;
+  var ackTimer = null;
+  var ACK_TEXT = "Thanks! I'm checking the best machine for you — one moment.";
 
   var GREETING =
     "Hi there! This is the Coding Machine Store team. Tell me what you need to print on — cartons, bottles, bags, film? — and how many you need, and I'll point you to the right machine and price.";
@@ -116,6 +124,7 @@
       all.forEach(function (m) {
         messagesEl.appendChild(bubble(m.role, m.text, m.ts));
       });
+      if (ackVisible) messagesEl.appendChild(bubble('agent', ACK_TEXT, Date.now()));
     }
     chipsEl.style.display = visitorMsgs.length ? 'none' : 'flex';
     messagesEl.scrollTop = messagesEl.scrollHeight;
@@ -158,36 +167,63 @@
     var msg = { role: 'visitor', text: text, ts: Date.now() };
     visitorMsgs.push(msg);
     save('cms-chat-messages', visitorMsgs);
+    // Show the instant acknowledgement until the real reply arrives.
+    ackVisible = true;
+    if (ackTimer) clearTimeout(ackTimer);
+    ackTimer = setTimeout(function () { ackVisible = false; render(); }, 120000);
     render();
     startPolling();
     return true;
   }
 
+  // Polls the thread endpoint (visitor messages + agent replies) every 5s.
+  // Replies are read from GitHub by the worker, so they appear seconds
+  // after the agent writes them — no site deploy in the way.
   async function pollReplies() {
     if (!visitorMsgs.length) return;
     var res;
     try {
-      res = await fetch('/chat/' + sessionId + '.json', { cache: 'no-store' });
+      res = await fetch(API + '/thread?session=' + encodeURIComponent(sessionId), { cache: 'no-store' });
     } catch (e) {
       return;
     }
     if (!res.ok) return;
     var data = await res.json().catch(function () { return null; });
-    if (!data || !Array.isArray(data.replies)) return;
+    if (!data) return;
     var changed = false;
-    data.replies.forEach(function (r) {
-      if (!agentReplies.some(function (x) { return x.ts === r.ts && x.text === r.text; })) {
-        agentReplies.push({ text: String(r.text || ''), ts: Number(r.ts) || Date.now() });
-        changed = true;
-      }
-    });
+    if (Array.isArray(data.messages)) {
+      data.messages.forEach(function (m) {
+        if (m.role !== 'visitor') return;
+        if (!visitorMsgs.some(function (x) { return x.ts === m.ts && x.text === m.text; })) {
+          visitorMsgs.push({ role: 'visitor', text: String(m.text || ''), ts: Number(m.ts) || Date.now() });
+          changed = true;
+        }
+      });
+    }
+    if (Array.isArray(data.replies)) {
+      data.replies.forEach(function (r) {
+        if (!agentReplies.some(function (x) { return x.ts === r.ts && x.text === r.text; })) {
+          agentReplies.push({ text: String(r.text || ''), ts: Number(r.ts) || Date.now() });
+          changed = true;
+        }
+      });
+    }
     if (!changed) return;
+    visitorMsgs.sort(function (a, b) { return a.ts - b.ts; });
     agentReplies.sort(function (a, b) { return a.ts - b.ts; });
+    save('cms-chat-messages', visitorMsgs);
+    // A real reply arrived: the instant acknowledgement is no longer needed.
+    if (data.replies && data.replies.length) {
+      ackVisible = false;
+      if (ackTimer) { clearTimeout(ackTimer); ackTimer = null; }
+    }
     render();
-    var newest = agentReplies[agentReplies.length - 1].ts;
-    if (panel.hidden && newest > lastSeenAgentTs) {
-      badge.hidden = false;
-      badge.textContent = '1';
+    if (agentReplies.length) {
+      var newest = agentReplies[agentReplies.length - 1].ts;
+      if (panel.hidden && newest > lastSeenAgentTs) {
+        badge.hidden = false;
+        badge.textContent = '1';
+      }
     }
   }
 
@@ -220,7 +256,7 @@
 
   function startPolling() {
     if (pollTimer) return;
-    pollTimer = setInterval(pollReplies, 20000);
+    pollTimer = setInterval(pollReplies, 5000);
   }
 
   function openPanel() {
