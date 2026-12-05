@@ -24,6 +24,8 @@
   var messageInput = form.querySelector('[name="chat-message"]');
   var detailsEl = document.getElementById('cms-chat-details');
   var identityBtn = document.getElementById('cms-chat-identity');
+  var leaveContactBtn = document.getElementById('cms-chat-leave-contact');
+  var newChatBtn = document.getElementById('cms-chat-new');
   var errorEl = document.getElementById('cms-chat-error');
   var badge = toggle.querySelector('.chat-badge');
 
@@ -78,6 +80,12 @@
   var ackVisible = false;
   var ackTimer = null;
   var ACK_TEXT = "Thanks! I'm checking the best machine for you — one moment.";
+  // Contact fields stay out of the way while chatting. They appear when the
+  // visitor asks for them (the "Leave your contact" button) or when the
+  // agent ends the session (closed flag from the thread), so the store can
+  // follow up with a quote at the end of the conversation.
+  var detailsOpen = false;
+  var sessionClosed = false;
 
   var GREETING =
     "Hi there! This is the Coding Machine Store team. Tell me what you need to print on — cartons, bottles, bags, film? — and how many you need, and I'll point you to the right machine and price.";
@@ -100,13 +108,34 @@
   function renderIdentity() {
     if (contact && contact.name && contact.contact) {
       detailsEl.hidden = true;
+      leaveContactBtn.hidden = true;
       identityBtn.textContent =
         'Chatting as ' + contact.name + ' (' + contact.contact + ') · Change';
       identityBtn.hidden = false;
-    } else {
+    } else if (detailsOpen || sessionClosed) {
       detailsEl.hidden = false;
+      leaveContactBtn.hidden = true;
+      identityBtn.hidden = true;
+    } else {
+      detailsEl.hidden = true;
+      leaveContactBtn.hidden = false;
       identityBtn.hidden = true;
     }
+  }
+
+  // Reveal the name/contact fields (visitor asked, or the session ended).
+  function showDetails() {
+    detailsOpen = true;
+    renderIdentity();
+    nameInput.focus();
+  }
+
+  // The agent ended this session: show the contact fields so the visitor
+  // can leave a WhatsApp/email for a quote at the end of the conversation.
+  function onSessionClosed() {
+    if (sessionClosed) return;
+    sessionClosed = true;
+    showDetails();
   }
 
   function bubble(role, text, ts) {
@@ -202,6 +231,7 @@
     if (!res.ok) return;
     var data = await res.json().catch(function () { return null; });
     if (!data) return;
+    if (data.closed === true) onSessionClosed();
     var changed = false;
     if (Array.isArray(data.messages)) {
       data.messages.forEach(function (m) {
@@ -251,6 +281,7 @@
     if (!res.ok) return;
     var data = await res.json().catch(function () { return null; });
     if (!data || !Array.isArray(data.messages)) return;
+    if (data.closed === true) onSessionClosed();
     var changed = false;
     data.messages.forEach(function (m) {
       if (m.role !== 'visitor') return;
@@ -297,9 +328,39 @@
     if (e.key === 'Escape' && !panel.hidden) closePanel();
   });
   identityBtn.addEventListener('click', function () {
-    detailsEl.hidden = false;
-    identityBtn.hidden = true;
-    nameInput.focus();
+    showDetails();
+  });
+  leaveContactBtn.addEventListener('click', function () {
+    showDetails();
+  });
+  // Start a fresh chat: clear the local history and begin a new session, so
+  // the panel opens clean (for testing, or when a visitor wants a fresh
+  // start). The previous thread stays on the server under its old session.
+  newChatBtn.addEventListener('click', function () {
+    try {
+      localStorage.removeItem('cms-chat-session');
+      localStorage.removeItem('cms-chat-messages');
+      localStorage.removeItem('cms-chat-contact');
+      localStorage.removeItem('cms-chat-seen-agent');
+    } catch (e) {}
+    sessionId = uuid();
+    save('cms-chat-session', sessionId);
+    sessionReady = Promise.resolve();
+    contact = null;
+    visitorMsgs = [];
+    agentReplies = [];
+    lastSeenAgentTs = 0;
+    detailsOpen = false;
+    sessionClosed = false;
+    ackVisible = false;
+    if (ackTimer) { clearTimeout(ackTimer); ackTimer = null; }
+    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+    nameInput.value = '';
+    contactInput.value = '';
+    hideError();
+    renderIdentity();
+    render();
+    messageInput.focus();
   });
   chipsEl.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-chip]');
@@ -333,6 +394,7 @@
         if (!data || !data.sessionId) { save('cms-chat-session', sessionId); return; }
         sessionId = data.sessionId;
         save('cms-chat-session', sessionId);
+        if (data.closed === true) onSessionClosed();
         var changed = false;
         (data.messages || []).forEach(function (m) {
           if (m.role !== 'visitor') return;

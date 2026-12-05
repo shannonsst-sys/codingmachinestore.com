@@ -137,16 +137,21 @@ export class ChatInbox {
 // responder. Read them straight from GitHub so a reply shows up seconds
 // after it is pushed, without waiting for a site deploy. A cache-busting
 // query param forces a fresh read (GitHub's CDN can otherwise serve a
-// stale 404 for a file that was just created). Returns [] when there is no
-// reply file yet or GitHub is unreachable.
-async function fetchAgentReplies(sessionId) {
+// stale 404 for a file that was just created). Returns { replies, closed }
+// — closed is true once the agent ended the session (5th reply with no
+// useful info); [] / false when there is no reply file yet or GitHub is
+// unreachable.
+async function fetchReplyFile(sessionId) {
   try {
     const res = await fetch(REPLY_RAW_BASE + sessionId + '.json?t=' + Date.now(), { signal: AbortSignal.timeout(3000) });
-    if (!res.ok) return [];
+    if (!res.ok) return { replies: [], closed: false };
     const data = await res.json();
-    return Array.isArray(data.replies) ? data.replies : [];
+    return {
+      replies: Array.isArray(data.replies) ? data.replies : [],
+      closed: data.closed === true,
+    };
   } catch {
-    return [];
+    return { replies: [], closed: false };
   }
 }
 
@@ -211,11 +216,13 @@ export default {
       if (url.pathname === '/api/chat/thread' && request.method === 'GET') {
         const sessionId = clean(url.searchParams.get('session'), 64);
         if (!isSessionId(sessionId)) return ok({ error: 'bad session' }, 400);
-        if (!env.CHAT_SESSIONS) return ok({ messages: [], replies: [] });
+        if (!env.CHAT_SESSIONS) return ok({ messages: [], replies: [], closed: false });
         const stub = env.CHAT_SESSIONS.get(env.CHAT_SESSIONS.idFromName('session:' + sessionId));
         const res = await stub.fetch('https://do/thread');
         const data = await res.json();
-        data.replies = await fetchAgentReplies(sessionId);
+        const replyFile = await fetchReplyFile(sessionId);
+        data.replies = replyFile.replies;
+        data.closed = replyFile.closed;
         return ok(data, res.status);
       }
       if (url.pathname === '/api/chat/inbox' && request.method === 'GET') {
@@ -239,8 +246,8 @@ export default {
         const stub = env.CHAT_SESSIONS.get(env.CHAT_SESSIONS.idFromName('session:' + sessionId));
         const res = await stub.fetch('https://do/thread');
         const data = await res.json();
-        data.replies = await fetchAgentReplies(sessionId);
-        return ok({ sessionId, messages: data.messages || [], replies: data.replies, ipHash });
+        const replyFile = await fetchReplyFile(sessionId);
+        return ok({ sessionId, messages: data.messages || [], replies: replyFile.replies, closed: replyFile.closed, ipHash });
       }
       return ok({ error: 'not found' }, 404);
     }
