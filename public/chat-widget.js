@@ -55,10 +55,13 @@
     }
   }
 
+  // No session id yet (first visit, or browser storage was cleared): a new
+  // id is generated below, but first the widget asks the server whether this
+  // IP has a previous chat to pick up (see the resume block near the bottom).
+  // The id is only saved once that check has settled.
   var sessionId = load('cms-chat-session', null);
   if (!sessionId) {
     sessionId = uuid();
-    save('cms-chat-session', sessionId);
   }
   var contact = load('cms-chat-contact', null);
   var visitorMsgs = load('cms-chat-messages', []);
@@ -66,6 +69,10 @@
   var lastSeenAgentTs = load('cms-chat-seen-agent', 0);
   var threadRestored = false;
   var pollTimer = null;
+  // Resolves once the session id is final (immediately when one is stored,
+  // after the resume check when this is a fresh browser). sendMessage waits
+  // for it, so a message can never land in a throwaway session id.
+  var sessionReady = Promise.resolve();
   // Instant acknowledgement shown the moment a visitor sends a message, so
   // the chat never sits silent while the real reply is being written.
   var ackVisible = false;
@@ -143,6 +150,7 @@
 
   async function sendMessage(text) {
     hideError();
+    await sessionReady;
     var res;
     try {
       res = await fetch(API + '/send', {
@@ -313,6 +321,42 @@
     messageInput.value = '';
     sendMessage(text);
   });
+
+  // Fresh browser (no stored session id): ask the server whether this IP
+  // has a previous chat, and pick it up instead of starting over. The
+  // server only uses a salted hash of the IP — the IP itself is never
+  // stored or sent to the page.
+  if (!load('cms-chat-session', null)) {
+    sessionReady = fetch(API + '/resume', { cache: 'no-store' })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        if (!data || !data.sessionId) { save('cms-chat-session', sessionId); return; }
+        sessionId = data.sessionId;
+        save('cms-chat-session', sessionId);
+        var changed = false;
+        (data.messages || []).forEach(function (m) {
+          if (m.role !== 'visitor') return;
+          if (!visitorMsgs.some(function (x) { return x.ts === m.ts && x.text === m.text; })) {
+            visitorMsgs.push({ role: 'visitor', text: String(m.text || ''), ts: Number(m.ts) || Date.now() });
+            changed = true;
+          }
+        });
+        (data.replies || []).forEach(function (r) {
+          if (!agentReplies.some(function (x) { return x.ts === r.ts && x.text === r.text; })) {
+            agentReplies.push({ text: String(r.text || ''), ts: Number(r.ts) || Date.now() });
+            changed = true;
+          }
+        });
+        if (changed) {
+          visitorMsgs.sort(function (a, b) { return a.ts - b.ts; });
+          agentReplies.sort(function (a, b) { return a.ts - b.ts; });
+          save('cms-chat-messages', visitorMsgs);
+          render();
+          startPolling();
+        }
+      })
+      .catch(function () { save('cms-chat-session', sessionId); });
+  }
 
   if (contact) {
     nameInput.value = contact.name;

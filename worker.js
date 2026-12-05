@@ -117,6 +117,18 @@ export class ChatInbox {
       const sessions = Object.values(index).sort((a, b) => b.lastTs - a.lastTs).slice(0, 100);
       return ok({ sessions });
     }
+    if (request.method === 'GET' && url.pathname === '/resume') {
+      // Most recent session for one visitor (identified by salted ipHash).
+      // Lets a visitor whose browser storage was cleared pick up their last
+      // chat instead of starting over. Only the latest session is returned.
+      const ipHash = clean(url.searchParams.get('ipHash'), 12);
+      if (!ipHash) return ok({ sessionId: null });
+      const index = (await this.storage.get('index')) || {};
+      const mine = Object.values(index).filter((s) => s.ipHash === ipHash);
+      if (!mine.length) return ok({ sessionId: null });
+      mine.sort((a, b) => b.lastTs - a.lastTs);
+      return ok({ sessionId: mine[0].sessionId });
+    }
     return ok({ error: 'not found' }, 404);
   }
 }
@@ -211,6 +223,24 @@ export default {
         const stub = env.CHAT_INBOX.get(env.CHAT_INBOX.idFromName('inbox'));
         const res = await stub.fetch('https://do/list');
         return ok(await res.json(), res.status);
+      }
+      if (url.pathname === '/api/chat/resume' && request.method === 'GET') {
+        // Resume the visitor's most recent chat (by salted IP hash) when
+        // their browser storage was cleared and they have no session id.
+        // The IP itself is never stored or returned — only its salted hash
+        // is used to look the session up.
+        const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+        const ipHash = await getIpHash(env, ip);
+        if (!ipHash || !env.CHAT_INBOX || !env.CHAT_SESSIONS) return ok({ sessionId: null });
+        const inboxStub = env.CHAT_INBOX.get(env.CHAT_INBOX.idFromName('inbox'));
+        const r = await inboxStub.fetch('https://do/resume?ipHash=' + encodeURIComponent(ipHash));
+        const { sessionId } = await r.json();
+        if (!sessionId || !isSessionId(sessionId)) return ok({ sessionId: null });
+        const stub = env.CHAT_SESSIONS.get(env.CHAT_SESSIONS.idFromName('session:' + sessionId));
+        const res = await stub.fetch('https://do/thread');
+        const data = await res.json();
+        data.replies = await fetchAgentReplies(sessionId);
+        return ok({ sessionId, messages: data.messages || [], replies: data.replies, ipHash });
       }
       return ok({ error: 'not found' }, 404);
     }
