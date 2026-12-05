@@ -164,7 +164,11 @@
       showError('The message could not be sent right now. Please try again or');
       return false;
     }
-    var msg = { role: 'visitor', text: text, ts: Date.now() };
+    // Use the server timestamp for the local copy, so it matches the copy
+    // stored in the chat thread exactly — otherwise the same message shows
+    // up twice after a reload (once from localStorage, once from the thread).
+    var data = await res.json().catch(function () { return null; });
+    var msg = { role: 'visitor', text: text, ts: (data && Number(data.ts)) || Date.now() };
     visitorMsgs.push(msg);
     save('cms-chat-messages', visitorMsgs);
     // Show the instant acknowledgement until the real reply arrives.
