@@ -46,7 +46,7 @@ Within the pneumatic three, the choice is about frame and speed:
 - **[HP-241C](/products/hp-241c/) — enclosed frame with a separate control box.** The enclosed frame and separate control box suit fixed mounting on a packaging machine, where the coder is bolted in and left alone. Up to 120 prints per minute, 10 kg. Same speed as the HP-501 — the difference is the frame, not the output.
 - **[HP-241Q](/products/hp-241q/) — high-speed.** Up to 400 prints per minute, over three times faster than the HP-241C and HP-501, with a digital control panel and a compact body. It is the only model in the family built for a fast line. It runs on 220 V / 100 W plus the same 0.3 MPa air supply.
 
-![HP-241B electric hot ribbon coding machine on a packing bench](/assets/products/hp-241b/hero.png)
+![HP-241B electric hot ribbon coding machine on a packing bench](/assets/products/hp-241b/hero.jpg)
 
 ## Pneumatic vs electric: the decision
 

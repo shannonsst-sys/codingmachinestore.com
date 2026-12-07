@@ -26,7 +26,7 @@ A cosmetics date code is usually short: a best-before date, a batch or lot numbe
 
 **A desktop printer** suits a fixed packing station. If the same jar or tube runs through the same spot all day, a static printer prints in exactly the same place on every pack, with no operator holding anything. The [K90 desktop inkjet printer](/products/k90-desktop-inkjet-printer/) and the [static desktop inkjet printer](/products/static-desktop-inkjet-printer/) sit on the bench and code products as they pass, which gives steadier print position and frees the operator's hands for packing. If you are already filling and capping on a small line, a desktop or an [online inkjet printer](/category/inkjet-packaging-line/) that bolts onto the line is the next step.
 
-![Static desktop inkjet printer coding expiry dates on cosmetics bottles at a packing station](/assets/products/static-desktop-inkjet-printer/hero.png)
+![Static desktop inkjet printer coding expiry dates on cosmetics bottles at a packing station](/assets/products/static-desktop-inkjet-printer/hero.jpg)
 
 ## Getting a clean print on glossy packs
 

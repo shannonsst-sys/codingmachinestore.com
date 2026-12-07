@@ -2,7 +2,7 @@
 title: "Desktop Inkjet Printer for Coding: Who It Suits and Who Should Skip It"
 description: "A desktop inkjet printer codes cartons, bottles and labels from a bench. Who it suits, its running cost, and when a handheld or online printer wins."
 pubDate: 2026-12-02
-heroImage: "/assets/products/k90-desktop-inkjet-printer/hero.png"
+heroImage: "/assets/products/k90-desktop-inkjet-printer/hero.jpg"
 heroAlt: "K90 desktop thermal inkjet printer with 7-inch touchscreen coding date and batch marks on a bench"
 keywords: "desktop inkjet printer, desktop coding machine, benchtop inkjet printer, desktop TIJ printer, desktop date coding machine"
 ---
@@ -37,7 +37,7 @@ The [Static Desktop inkjet printer](/products/static-desktop-inkjet-printer/) is
 
 **Very tall marks.** A single-head desktop TIJ printer prints up to 12.7 mm high per pass. If the mark needs to be taller — a large logo or a big shipping mark — you need a multi-head machine, covered in our guide to [multi-head inkjet printers](/blog/multi-head-inkjet-printers-explained/).
 
-![Static desktop inkjet printer printing a date code on a carton placed under the print head](/assets/products/static-desktop-inkjet-printer/hero.png)
+![Static desktop inkjet printer printing a date code on a carton placed under the print head](/assets/products/static-desktop-inkjet-printer/hero.jpg)
 
 ## Desktop vs handheld vs online: the quick version
 

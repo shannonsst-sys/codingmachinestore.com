@@ -2,7 +2,7 @@
 title: "Hot Ribbon Coder vs Inkjet Printer: Which Prints Cheaper on Flexible Packaging?"
 description: "Hot ribbon coder vs inkjet printer: compare machine cost, cost per print, print quality and flexibility, and see which coder fits your bags, film and pouches."
 pubDate: 2026-11-23
-heroImage: "/assets/products/hp-241b/hero.png"
+heroImage: "/assets/products/hp-241b/hero.jpg"
 heroAlt: "HP-241B electric hot ribbon coding machine for printing dates on flexible packaging"
 keywords: "hot ribbon coder vs inkjet printer, ribbon coder vs inkjet, hot stamping ribbon coder, ribbon coding machine cost"
 ---

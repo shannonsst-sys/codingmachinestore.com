@@ -181,7 +181,8 @@
 .chat-composer { display:flex; flex-direction:column; background:var(--paper); }
 .chat-composer-row { display:flex; gap:8px; padding:12px 16px 16px; background:var(--paper); }
 .chat-composer-row input { flex:1; min-width:0; padding:12px; border:1px solid var(--line); background:white; font:inherit; font-size:.9rem; }
-.chat-composer-row button { width:46px; border:0; background:var(--ink); color:white; font-size:1.1rem; cursor:pointer; }
+.chat-composer-row button { width:46px; border:0; background:var(--ink); color:white; font-size:1.1rem; cursor:pointer; display:grid; place-items:center; }
+.chat-composer-row button svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; }
 .chat-composer-row button:hover { background:var(--blue); }
 .chat-error { margin:0; padding:0 16px 14px; background:var(--paper); color:#a7362f; font-size:.8rem; line-height:1.5; }
 .chat-error[hidden] { display:none; }
