@@ -39,7 +39,7 @@ The same applies to consumables after the sale. A ribbon coder needs [hot-stampi
 
 A coding machine is a working tool, not a decoration. Sooner or later a print goes faint, a cartridge dries out, or a ribbon feeds wrong — and the difference between a day of downtime and a week is whether the supplier answers. Before ordering, ask three things:
 
-- **What is the warranty?** Our machines carry a three-month warranty: if a machine will not run, we ship replacement parts free of charge. Get the supplier's warranty in writing — the length and what it covers, not just "warranty included".
+- **What is the warranty?** Our standard machine warranty is 3 months from delivery. We provide a 1-year store warranty for A3/A3S, A5/A5S, MY-300 II, and T-X. See our [Return Policy](/return-policy/) for coverage and claims. Get the supplier's warranty in writing — the length and what it covers, not just "warranty included".
 - **How do I reach support?** A supplier with a real support channel — email, WhatsApp, or live chat — is worth more than one that only answers before payment. Test it: send a question before you order and see how fast and how clearly they reply.
 - **Are spare parts available?** Cartridges, ribbons, ink rolls and type characters wear out. A supplier who sells the machine but not the consumables is selling you a dead end.
 
