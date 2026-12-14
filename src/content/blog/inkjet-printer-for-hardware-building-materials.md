@@ -31,7 +31,7 @@ The fix is more heads. Each extra printhead stacks another band of print height 
 
 Our [TIJ print height guide](/blog/tij-ink-cartridge-guide/) covers the cartridge sizes behind these numbers, and [multi-head printers explained](/blog/multi-head-inkjet-printers-explained/) shows when the extra heads pay for themselves.
 
-![Large TIJ print sample on a carton](/assets/products/print-samples/tij-carton-print.png)
+![Large TIJ print sample on a carton](/assets/products/print-samples/tij-carton-print.jpg)
 
 ## Ink that sticks to wood, metal and plastic
 

@@ -46,7 +46,7 @@ E-commerce sellers print on more surfaces than a factory does: kraft mailer boxe
 
 Before you print a hundred packs, run the five-minute test: print your real message on your real packaging, let it dry, then rub it with a dry thumb and a damp cloth. If it smudges or wipes off, you have the wrong ink. Our guide to [TIJ ink types](/blog/tij-ink-types/) matches ink to surface, and our guide to [printing on plastic bags](/blog/how-to-print-on-plastic-bags/) covers adhesion problems on film.
 
-![Handheld inkjet printer printing a date code on a carton box](/assets/products/print-samples/tij-carton-print.png)
+![Handheld inkjet printer printing a date code on a carton box](/assets/products/print-samples/tij-carton-print.jpg)
 
 ## The costs, honestly
 

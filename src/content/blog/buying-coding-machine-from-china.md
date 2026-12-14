@@ -27,7 +27,7 @@ Machine prices from Chinese suppliers are almost always quoted in US dollars and
 
 Ask for three numbers, separately itemised: the machine price, the consumables (cartridges or ribbon) if included, and the shipping cost to your address. A quote that bundles them into one figure cannot be compared with another supplier's quote. Give the supplier your country and city at the start — a freight estimate needs a destination, and a supplier who quotes shipping without one is guessing. For a realistic picture of what a machine costs once it is running, read our breakdown of [how much an inkjet printer costs](/blog/how-much-does-an-inkjet-printer-cost/), including cartridges and running costs.
 
-![Online inkjet printer printing a date code on cartons on a conveyor](/assets/products/print-samples/tij-carton-print.png)
+![Online inkjet printer printing a date code on cartons on a conveyor](/assets/products/print-samples/tij-carton-print.jpg)
 
 ## 4. Check what is actually in the box
 

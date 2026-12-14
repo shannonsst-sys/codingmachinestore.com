@@ -38,7 +38,7 @@ This is already reflected in the machine prices on our site: each printer's pric
 
 Do the maths before you buy: estimate how many prints you get from one 42 ml cartridge for your message, then multiply the cartridge cost by the number of heads. If the mark is small and the volume is low, a single-head printer is cheaper. If the mark is tall and the volume is high, the multi-head machine saves a pass on every product, and that labour saving quickly outweighs the cartridge cost.
 
-![Six-head egg inkjet printer coding date marks on eggs as trays pass on a conveyor](/assets/products/6-head-egg-inkjet-printer/hero.png)
+![Six-head egg inkjet printer coding date marks on eggs as trays pass on a conveyor](/assets/products/6-head-egg-inkjet-printer/hero.jpg)
 
 ## When multi-head pays off — and when it does not
 

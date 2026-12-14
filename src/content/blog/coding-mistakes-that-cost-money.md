@@ -2,7 +2,7 @@
 title: "5 Coding Mistakes That Cost Money (and How to Avoid Them)"
 description: "Five coding mistakes that waste ink, cartons and money — wrong ink, wrong print height, unreadable barcodes — and the simple fixes that stop them."
 pubDate: 2026-12-05
-heroImage: "/assets/products/print-samples/tij-carton-print.png"
+heroImage: "/assets/products/print-samples/tij-carton-print.jpg"
 heroAlt: "Date code printed cleanly on a carton with a TIJ inkjet printer — the result of matching ink, height and surface correctly"
 keywords: "coding mistakes, date coding mistakes, inkjet printing mistakes, batch code errors, TIJ printing problems"
 ---

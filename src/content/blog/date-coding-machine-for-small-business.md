@@ -2,7 +2,7 @@
 title: "Date Coding Machine for Small Business: The Cheapest Way to Start"
 description: "Starting date coding on a small budget? From a $47 manual ribbon coder to a $180 handheld inkjet printer — compare the cheapest ways to print dates and batch codes."
 pubDate: 2026-11-26
-heroImage: "/assets/products/dy-8/hero.png"
+heroImage: "/assets/products/dy-8/hero.jpg"
 heroAlt: "DY-8B manual hot ribbon date coding machine printing an expiry date on a plastic bag"
 keywords: "date coding machine for small business, cheap date coding machine, small business expiry date printer"
 ---

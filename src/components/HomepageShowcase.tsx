@@ -23,7 +23,7 @@ const SLIDES = [
     linkLabel: 'Browse products →',
   },
   {
-    image: '/assets/products/print-samples/ribbon-colours.png',
+    image: '/assets/products/print-samples/ribbon-colours.jpg',
     alt: 'Six foil ribbon colours with printed sample pouches',
     title: 'Ribbon print samples',
     caption: 'Six foil ribbon colours — crisp, instant-dry marks on foil, film and plastic.',

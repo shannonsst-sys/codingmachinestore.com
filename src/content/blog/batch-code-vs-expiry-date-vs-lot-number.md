@@ -2,7 +2,7 @@
 title: "Batch Code vs Expiry Date vs Lot Number: What Each Mark Means"
 description: "Batch code, expiry date and lot number look similar on a pack — but they mean different things, and retailers check each one. What to print, where, and why."
 pubDate: 2026-12-08
-heroImage: "/assets/products/print-samples/tij-carton-print.png"
+heroImage: "/assets/products/print-samples/tij-carton-print.jpg"
 heroAlt: "Date code printed on a carton by a thermal inkjet printer"
 keywords: "batch code vs expiry date, lot number vs batch code, MFG EXP LOT meaning, batch code printing, expiry date printer"
 ---

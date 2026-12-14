@@ -60,7 +60,7 @@ If you print a different code on every pack — serial numbers or one-item-one-c
 - **Printing on a curved or wrinkled surface**, such as a slack film bag, where the modules distort.
 - **Never testing with a real phone** before the full run.
 
-![TIJ inkjet printer printing a QR code and batch information on a carton](/assets/products/print-samples/tij-carton-print.png)
+![TIJ inkjet printer printing a QR code and batch information on a carton](/assets/products/print-samples/tij-carton-print.jpg)
 
 ## Which machine should you buy?
 

@@ -44,7 +44,7 @@ Once you know your cost per print, the machine decision gets simpler:
 - **If your message is tall or you print thousands of packs a day**, the cartridge becomes a real line item. That is when print height matters: a 12.7 mm mark costs less per print than a 25.4 mm mark, and a two-head machine costs two cartridges per change. Our guide to [how much an inkjet printer costs](/blog/how-much-does-an-inkjet-printer-cost/) works through the full cost picture — machine, cartridges and running costs together.
 - **If you print on film, glass or metal**, solvent ink costs the same per cartridge as water-based, but the yield test matters more, because a smudged print on a non-porous surface is a wasted pack as well as wasted ink. Test the ink on your real packaging before you order in volume.
 
-![TIJ print sample: date code printed on a carton with a handheld inkjet printer](/assets/products/print-samples/tij-carton-print.png)
+![TIJ print sample: date code printed on a carton with a handheld inkjet printer](/assets/products/print-samples/tij-carton-print.jpg)
 
 ## When to replace a cartridge — and when not to
 

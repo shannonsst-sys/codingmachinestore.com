@@ -45,7 +45,7 @@ Cartridges come in black, white, red, blue, yellow and green. Black is the defau
 
 For best results, the print head should sit 2–5 mm from the surface. Too far away and the print goes fuzzy and uses more ink; too close and the cartridge can catch on the product. Our cartridge guide, [TIJ ink cartridge guide: 12.7 mm vs 25.4 mm](/blog/tij-ink-cartridge-guide/), explains sizes, ink types and how long one 42 ml cartridge lasts.
 
-![TIJ inkjet printer printing a date code on a cardboard carton](/assets/products/print-samples/tij-carton-print.png)
+![TIJ inkjet printer printing a date code on a cardboard carton](/assets/products/print-samples/tij-carton-print.jpg)
 
 ## Handheld, online or desktop: which TIJ printer?
 

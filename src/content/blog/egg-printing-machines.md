@@ -2,7 +2,7 @@
 title: "Egg Printing Machines: How Date Codes Get on Eggs and Trays"
 description: "How egg printing machines put date codes on eggs and trays: six print heads, food-grade ink, about 6 seconds per 30-egg tray, and what to check before buying."
 pubDate: 2026-12-02
-heroImage: "/assets/products/6-head-egg-inkjet-printer/hero.png"
+heroImage: "/assets/products/6-head-egg-inkjet-printer/hero.jpg"
 heroAlt: "Six-head egg inkjet printer coding date marks on eggs as trays pass on a conveyor"
 keywords: "egg printing machine, egg date printer, egg coding machine, print date on eggs, egg tray printer"
 ---
@@ -37,7 +37,7 @@ The standard marks on an egg are:
 
 The 6-head egg printer prints all of these at 300–600 dpi, 2–12.7 mm high per head, with text, dates, batch codes and logos. At 300 dpi the print is sharp enough to read at arm's length on a curved shell; 600 dpi is there when the code is small or dense.
 
-![Six-head egg inkjet printer with six TIJ print heads coding eggs on a conveyor-fed tray](/assets/products/6-head-egg-inkjet-printer/detail-1.png)
+![Six-head egg inkjet printer with six TIJ print heads coding eggs on a conveyor-fed tray](/assets/products/6-head-egg-inkjet-printer/detail-1.jpg)
 
 ## What to check before buying
 
