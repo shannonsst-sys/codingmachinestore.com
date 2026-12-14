@@ -39,15 +39,11 @@ One honest caution: "solvent-resistant" is not an absolute. A code that survives
 
 ## Test adhesion before you buy
 
-This five-minute test predicts almost every success or failure:
+A short adhesion check is an initial screen. It does not establish resistance to washdown, routine handling, or long-term storage.
 
-1. Print your real message — batch, date, any barcode — on your real filled bottle, in the position you plan to use.
-2. Let it dry fully, then rub hard with a dry thumb.
-3. Rub again with a cloth dampened with water, then with a cloth dampened with your own product.
-4. Leave a coded bottle where splashes and handling happen for a few days, then check legibility.
-5. If you print a barcode or QR code, scan it after the rub tests, not before.
+Use the actual bottle material and surface finish, the exact ink cartridge, and the code and print position you plan to use. Agree on acceptance criteria for legibility and, for barcodes or QR codes, check the mark with the intended reader after representative handling and storage.
 
-If the code survives your product on the cloth, it will survive the warehouse and the shelf. If it smears, the answer is almost always ink type or surface preparation — a quick wipe to remove mould-release residue or dust before printing helps on some bottles — not a more expensive printer. Our guide to [printing batch codes on bottles](/blog/how-to-print-batch-codes-on-bottles/) walks through the same checks for glass and plastic.
+Do not use bottle contents or cleaners for an informal wipe test. If testing involves hazardous products or cleaning chemicals, have qualified personnel follow the site's approved procedure and the current safety data sheets. Validate resistance to the actual conditions separately before production.
 
 ## Running costs and day-to-day care
 
@@ -67,4 +63,4 @@ Send us these details and we will confirm the model and ink:
 
 [Send us your requirements](/#quote) or browse the [inkjet printers category](/category/inkjet-printers/) to compare handheld and online models. If you also code outer cartons and cases, the same printer family handles those with a cartridge change, which keeps one consumable across the plant.
 
-**Bottom line:** coding chemical and detergent bottles is an ink problem first and a printer problem second. Solvent quick-dry TIJ ink on HDPE or PP, printed on a dry flat area and proven with a rub test using your own product, gives a batch code that survives splashes, washdowns and shelf life. Choose handheld for small batches, online for a conveyor, and test before you commit — the bottle will tell you the truth in five minutes.
+**Bottom line:** Choose a printer and ink for the actual bottle and production line. Screen adhesion first, then validate legibility and scan performance under the handling, cleaning and storage conditions the package will face.
