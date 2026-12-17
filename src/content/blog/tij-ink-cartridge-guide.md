@@ -22,7 +22,7 @@ There is a third way to reach 25.4 mm: two heads. The [P500 two-head handheld](/
 
 ## Prices: $30 to $54 per cartridge
 
-A [12.7 mm cartridge](/products/tij-cartridge-12-7mm/) costs from $30 for a domestic cartridge and $50 for an imported one. A [25.4 mm cartridge](/products/tij-cartridge-25-4mm/) costs from $50 for a domestic cartridge and $54 for an imported one. Every printer we sell includes one cartridge per print head, so you start printing on day one and only pay for replacements.
+A [12.7 mm cartridge](/products/tij-cartridge-12-7mm/) starts at $35 for Standard Quick-Dry Ink and $58 for Premium Imported Solvent Ink. A [25.4 mm cartridge](/products/tij-cartridge-25-4mm/) starts at $65 and $95 for those same inks. Every printer we sell includes one cartridge per print head, so you start printing on day one and only pay for replacements.
 
 The price gap between the two sizes is small, so do not choose by price — choose by the print height your message needs. The real cost difference shows up over time, in how many prints you get per cartridge.
 

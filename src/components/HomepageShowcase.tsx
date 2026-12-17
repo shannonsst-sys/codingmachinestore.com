@@ -17,8 +17,8 @@ const SLIDES = [
   {
     image: '/assets/generated/hero-machines-revised.jpg',
     alt: 'Five industrial coding machines with a conveyor inkjet printer in the foreground',
-    title: 'Factory-direct coding machines',
-    caption: 'Date, batch and expiry coding for flexible packaging — direct from Ruian, Zhejiang.',
+    title: 'Coding machines for packaging lines',
+    caption: 'Date, batch and expiry coding for cartons, pouches, foil and labels. One unit, or a full line.',
     link: '/products/',
     linkLabel: 'Browse products →',
   },

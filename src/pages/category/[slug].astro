@@ -11,7 +11,6 @@ const matchingProducts = products.filter((product) => product.category === categ
 const showcases: Record<string, { src: string; alt: string; caption: string }[]> = {
   'ribbon-coding-machines': [
     { src: '/assets/applications/app-hot-ribbon-pouch.webp', alt: 'Hot ribbon coder printing a date code on a silver pouch', caption: 'Date codes on pouches and film' },
-    { src: '/assets/applications/detail-copper-type-ribbon.webp', alt: 'Brass copper type characters, a type holder and a hot-stamping ribbon roll', caption: 'Copper type and ribbon' },
   ],
   'ink-wheel-coders': [
     { src: '/assets/applications/app-solid-ink-wrapped-pack.webp', alt: 'Solid ink roll coder printing a date code on a wrapped carton', caption: 'Solid ink on wrapped packs' },
@@ -23,7 +22,8 @@ const showcases: Record<string, { src: string; alt: string; caption: string }[]>
     { src: '/assets/applications/app-egg-tray-coding.webp', alt: 'Multi-head egg printer coding a red date and a black lot number on eggs in a tray', caption: 'Egg tray coding' },
   ],
   'cartridges': [
-    { src: '/assets/applications/detail-tij-printhead-cartridge.webp', alt: 'Close-up of a 12.7 mm thermal inkjet cartridge showing the nozzle and contact area', caption: '12.7 mm cartridge' },
+    { src: '/assets/products/tij-cartridge-12-7mm/hero.webp', alt: '42 ml thermal inkjet cartridge with a 12.7 mm print height', caption: '12.7 mm TIJ cartridge' },
+    { src: '/assets/products/tij-cartridge-25-4mm/hero.webp', alt: '42 ml thermal inkjet cartridge with a 25.4 mm print height', caption: '25.4 mm TIJ cartridge' },
   ],
 };
 const shots = showcases[category.slug] ?? [];
