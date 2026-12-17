@@ -17,6 +17,8 @@ The [6-head egg inkjet printer](/products/6-head-egg-inkjet-printer/) is built f
 
 The "six heads" part matters because the heads are not stacked into one tall image, the way they are on a [multi-head carton printer](/blog/multi-head-inkjet-printers-explained/). On an egg printer the six heads are spread across the width of the tray, each one covering its own row. That is the difference between printing one big mark and printing six small marks at the same time.
 
+There is another way to cover a tray: instead of a fixed row of heads, a gantry moves the printer across the tray. The [XY Axis Inkjet Printer](/products/xy-axis-inkjet-printer/) works this way — it travels over a standard 30-egg tray and prints the date, batch code or logo on every egg in one pass, using food-grade quick-dry ink. If your volume sits between a handheld and a six-head line machine, it is worth comparing the two approaches before you buy.
+
 ## Why eggs need their own machine
 
 **The surface is curved and fragile.** An eggshell is curved in every direction, and a print head that is too close will touch it. The 2–5 mm print distance of a TIJ head is the right gap: close enough for a sharp print, far enough that the shell never makes contact. A [ribbon coder](/category/ribbon-coding-machines/) presses a heated type against the surface, which works on flat film and paper — and is the wrong tool for a curved, breakable shell.

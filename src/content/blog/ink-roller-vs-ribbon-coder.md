@@ -50,6 +50,7 @@ If your volume is the deciding factor: for hand-fed paper bags at a packing tabl
 
 - **All paper bags and paper labels, by hand, medium volume:** the [MY-380F](/products/my-380f/) — automatic paging, instant-dry print, and the lowest labour per bag.
 - **Paper bags and labels, low volume, tight budget:** the [LS-1100](/products/ls-1100/) or [HP-280](/products/hp-280/) — the same ink roller printing at a lower price.
+- **Flat cartons and cards fed from a stack:** the [MY-300 II Steel Wheel Carton Printer](/products/my-300-ii/) — it auto-feeds flat cartons and stamps dates and batch codes with a steel print wheel, using a solid ink roll or dry embossing.
 - **Film bags, foil pouches or plastic labels:** a ribbon coder — the [HP-241](/products/hp-241/) for a packaging line or the [HP-241B](/products/hp-241b/) for a packing station.
 - **A mix of paper and film:** the ribbon coder covers both, and the ribbon is cheap enough that running it on paper costs almost nothing extra.
 - **Barcodes, QR codes or a different message on every bag:** neither — you need a TIJ inkjet printer, which prints variable data. Our [TIJ vs CIJ guide](/blog/tij-vs-cij-inkjet-printer/) explains the options.

@@ -81,6 +81,8 @@ All three types use the same TIJ cartridges — [12.7 mm](/products/tij-cartridg
 4. **Count the message changes.** If the batch code changes every hour, an online printer's automatic rollover saves real time. If the message never changes, any type works.
 5. **Think about where the cartons are.** The machine has to go to the cartons or the cartons have to come to the machine — whichever is true picks the type for you.
 
+One more carton option sits outside the three TIJ types above: the [FH-500A Carton Printing Machine](/products/fh-500a/). It is quoted to order — specifications and price are confirmed with the factory before ordering — so if you are comparing carton machines, send us your carton size and daily volume and ask us for a quote.
+
 **Bottom line:** cartons on a conveyor get an online printer; cartons on a pallet get a handheld; cartons at a packing bench get a desktop. Match the machine to how the cartons move, check the mark height, and let the volume decide between handheld and online — the ink costs the same either way.
 
 ![Handheld inkjet printer coding a date and batch code on a stacked carton](/assets/products/a5-handheld-inkjet-printer/hero.png)
