@@ -1,0 +1,12 @@
+---
+import ProductPage from '../../../views/ProductPage.astro';
+import { products } from '../../../data/products';
+import { isLocale, TRANSLATED_LOCALES } from '../../../i18n/config';
+export function getStaticPaths() {
+  return TRANSLATED_LOCALES.flatMap((lang) => products.map((product) => ({ params: { lang, slug: product.slug }, props: { product } })));
+}
+const { product } = Astro.props;
+const lang = Astro.params.lang;
+if (!isLocale(lang) || lang === 'en') throw new Error('Unsupported locale');
+---
+<ProductPage locale={lang} product={product} />

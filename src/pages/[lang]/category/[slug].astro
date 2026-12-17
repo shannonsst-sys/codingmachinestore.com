@@ -1,0 +1,12 @@
+---
+import CategoryPage from '../../../views/CategoryPage.astro';
+import { categories } from '../../../data/categories';
+import { isLocale, TRANSLATED_LOCALES } from '../../../i18n/config';
+export function getStaticPaths() {
+  return TRANSLATED_LOCALES.flatMap((lang) => categories.map((category) => ({ params: { lang, slug: category.slug }, props: { category } })));
+}
+const { category } = Astro.props;
+const lang = Astro.params.lang;
+if (!isLocale(lang) || lang === 'en') throw new Error('Unsupported locale');
+---
+<CategoryPage locale={lang} category={category} />

@@ -1,0 +1,15 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { localePath, type Locale } from '../i18n/config';
+import { useUi } from '../i18n/ui';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useUi(locale);
+const href = (path: string) => localePath(locale, path);
+---
+<SiteLayout title={t.shippingPage.title} description={t.shippingPage.description}>
+  <section class="category-hero"><span class="eyebrow">{t.shippingPage.eyebrow}</span><h1>{t.shippingPage.h1}</h1><p>{t.shippingPage.lead}</p></section>
+  <section class="section"><div class="section-heading"><div><span class="eyebrow">{t.shippingPage.voltEyebrow}</span><h2>{t.shippingPage.voltTitle}</h2></div><p class="section-intro">{t.shippingPage.volt}</p></div></section>
+  <section class="section"><div class="section-heading"><div><span class="eyebrow">{t.shippingPage.howEyebrow}</span><h2>{t.shippingPage.howTitle}</h2></div><p class="section-intro">{t.shippingPage.how}</p></div></section>
+  <section class="section"><div class="section-heading"><div><span class="eyebrow">{t.shippingPage.askEyebrow}</span><h2>{t.shippingPage.askTitle}</h2></div><p class="section-intro">{t.shippingPage.askBefore} <a class="text-link" href="mailto:info@codingmachinestore.com">info@codingmachinestore.com</a> {t.shippingPage.askMid} <a class="text-link" href={`${href('/')}#quote`}>{t.shippingPage.askForm}</a> {t.shippingPage.askAfter} <a class="text-link" href={href('/return-policy/')}>{t.shippingPage.policy}</a>.</p></div><div class="hero-actions"><a class="button button-dark" href="mailto:info@codingmachinestore.com">{t.shippingPage.emailBtn}</a><a class="text-link" href={href('/products/')}>{t.shippingPage.browse}</a></div></section>
+</SiteLayout>

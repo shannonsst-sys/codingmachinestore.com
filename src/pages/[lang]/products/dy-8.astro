@@ -1,0 +1,28 @@
+---
+import { absoluteUrl, alternatesFor, isLocale, localePath, TRANSLATED_LOCALES } from '../../../i18n/config';
+import { useUi } from '../../../i18n/ui';
+export function getStaticPaths() {
+  return TRANSLATED_LOCALES.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang;
+if (!isLocale(lang) || lang === 'en') throw new Error('Unsupported locale');
+const t = useUi(lang);
+const target = localePath(lang, '/products/dy-8b/');
+const canonical = absoluteUrl(target);
+const alternates = alternatesFor(localePath(lang, '/products/dy-8/'));
+---
+<!doctype html>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((alternate) => <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />)}
+    <title>{t.redirect.title}</title>
+  </head>
+  <body>
+    <p><a href={target}>{t.redirect.continue}</a></p>
+  </body>
+</html>

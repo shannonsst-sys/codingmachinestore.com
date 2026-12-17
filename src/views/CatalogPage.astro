@@ -1,0 +1,32 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import AddToCartButton from '../components/AddToCartButton';
+import { categories, getChildren } from '../data/categories';
+import { products } from '../data/products';
+import { fill, localePath, type Locale } from '../i18n/config';
+import { useUi } from '../i18n/ui';
+import { localizeCategory, localizeProduct } from '../i18n/translate';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useUi(locale);
+const href = (path: string) => localePath(locale, path);
+const departments = categories.filter((category) => category.featured).map((category) => localizeCategory(category, locale));
+const localized = products.map((product) => localizeProduct(product, locale));
+const countBy = (slug: string) => products.filter((product) => product.category === slug).length;
+const ribbonCount = countBy('ribbon-coding-machines');
+const inkRollerCount = countBy('ink-wheel-coders');
+const inkjetCount = countBy('inkjet-printers');
+const consumableCount = products.length - ribbonCount - inkRollerCount - inkjetCount;
+---
+<SiteLayout title={t.catalog.title} description={t.catalog.description}>
+  <section class="category-hero products-hero"><span class="eyebrow">{t.catalog.eyebrow}</span><h1>{t.catalog.h1}</h1><p>{t.catalog.lead}</p></section>
+  <section class="section">
+    <div class="section-heading"><div><span class="eyebrow">{t.catalog.familyEyebrow}</span><h2>{t.catalog.familyTitle}</h2></div><p class="section-intro">{fill(t.catalog.familyIntro, { total: products.length, ribbon: ribbonCount, ink: inkRollerCount, inkjet: inkjetCount, consumables: consumableCount })}</p></div>
+    <div class="department-grid">{departments.map((department) => <div class="department-card"><div><span class="eyebrow">{department.label}</span><h3>{department.title}</h3><p>{department.description}</p></div><a class="button button-dark" href={href(`/category/${department.slug}/`)}>{fill(t.catalog.explore, { title: department.title })}</a>{getChildren(department.slug).length > 0 && <div class="department-children">{getChildren(department.slug).map((child) => { const item = localizeCategory(child, locale); return <a href={href(`/category/${item.slug}/`)}><span>{item.label}</span><b>{item.title}</b><em>{locale === 'ar' ? '←' : '→'}</em></a>; })}</div>}</div>)}</div>
+  </section>
+  <section class="section" id="all-products">
+    <div class="section-heading"><div><span class="eyebrow">{t.catalog.ready}</span><h2>{t.catalog.current}</h2></div><p class="section-intro">{t.catalog.intro}</p></div>
+    <div class="product-grid">{localized.map((product) => <article class="product-card"><a class="product-card-media" href={href(`/products/${product.slug}/`)}><img src={product.hero} alt={product.name} loading="lazy" width="640" height="500" decoding="async" /></a><div class="product-card-body"><span class="eyebrow">{product.type}</span><h3><a href={href(`/products/${product.slug}/`)}>{product.name}</a></h3><p>{product.description}</p><div class="product-meta"><span class="price">{product.priceLabel ?? `$${product.price.toFixed(2)}`}</span>{product.options?.length ? <a class="button button-dark add-cart-button" href={href(`/products/${product.slug}/`)}>{t.catalog.chooseSku}</a> : <AddToCartButton client:load id={product.slug} name={`${product.model} ${product.name}`} price={product.price} labels={t.add} />}</div></div></article>)}</div>
+  </section>
+</SiteLayout>

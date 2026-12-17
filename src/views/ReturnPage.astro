@@ -1,0 +1,14 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { localePath, type Locale } from '../i18n/config';
+import { useUi } from '../i18n/ui';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useUi(locale);
+const href = (path: string) => localePath(locale, path);
+---
+<SiteLayout title={t.returns.title} description={t.returns.description}>
+  <section class="category-hero"><span class="eyebrow">{t.returns.eyebrow}</span><h1>{t.returns.h1}</h1><p>{t.returns.lead}</p></section>
+  <section class="section"><div class="section-heading"><div><span class="eyebrow">{t.returns.firstEyebrow}</span><h2>{t.returns.firstTitle}</h2></div><p class="section-intro">{t.returns.first}</p></div></section>
+  <section class="section"><div class="section-heading"><div><span class="eyebrow">{t.returns.claimEyebrow}</span><h2>{t.returns.claimTitle}</h2></div><p class="section-intro">{t.returns.claimBefore} <a class="text-link" href="mailto:info@codingmachinestore.com">info@codingmachinestore.com</a> {t.returns.claimMid} <a class="text-link" href={`${href('/')}#quote`}>{t.returns.claimForm}</a>{t.returns.claimAfter}</p></div><div class="hero-actions"><a class="button button-dark" href="mailto:info@codingmachinestore.com">{t.returns.emailBtn}</a><a class="text-link" href={href('/products/')}>{t.returns.browse}</a></div></section>
+</SiteLayout>
