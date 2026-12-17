@@ -2,7 +2,7 @@
 title: "TIJ Print Height Explained: 12.7 mm, 25.4 mm, 50.8 mm and 100 mm"
 description: "TIJ print height explained: what 12.7, 25.4, 50.8 and 100 mm actually print, how heads stack, and which height your date, logo or barcode really needs."
 pubDate: 2026-12-10
-heroImage: "/assets/products/t-4-handheld-inkjet-printer/hero.png"
+heroImage: "/assets/products/t-4-handheld-inkjet-printer/hero.webp"
 heroAlt: "T-4 four-head handheld thermal inkjet printer printing a 100 mm tall mark on a carton"
 keywords: "TIJ print height, 12.7 mm vs 25.4 mm print height, thermal inkjet print height, 100 mm inkjet printer"
 ---

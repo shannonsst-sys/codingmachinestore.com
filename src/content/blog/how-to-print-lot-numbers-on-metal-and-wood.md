@@ -2,7 +2,7 @@
 title: "Printing Lot Numbers on Metal and Wood: What Works"
 description: "Printing lot numbers on metal and wood: solvent TIJ ink for metal parts, water-based ink for raw wood, and the surfaces where inkjet, ribbon and ink-wheel coding all fail."
 pubDate: 2026-12-01
-heroImage: "/assets/products/t-4-handheld-inkjet-printer/hero.png"
+heroImage: "/assets/products/t-4-handheld-inkjet-printer/hero.webp"
 heroAlt: "T-4 four-head handheld TIJ inkjet printer for printing large lot numbers and batch codes on metal, wood and cartons"
 keywords: "print lot number on metal, print on wood, lot coding metal parts, TIJ ink for metal, batch code on wood, solvent ink metal"
 ---

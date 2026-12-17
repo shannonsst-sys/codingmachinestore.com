@@ -2,7 +2,7 @@
 title: "Ribbon Coder Temperature Settings Explained"
 description: "Ribbon coder temperature setting explained: too-hot and too-cold symptoms, how to dial in the HP-241 family step by step, and what else affects print quality."
 pubDate: 2026-12-17
-heroImage: "/assets/products/hp-241b/hero.jpg"
+heroImage: "/assets/products/hp-241b/hero.webp"
 heroAlt: "HP-241B hot ribbon coding machine with temperature control for date coding film and bags"
 keywords: "ribbon coder temperature setting, hot ribbon coder temperature, HP-241 temperature adjustment, ribbon coder faint print, ribbon coder blurred print"
 ---
@@ -36,7 +36,7 @@ Signs the head is too hot:
 
 Excess heat does not just look bad — it shortens ribbon life, can damage delicate film, and bakes residue onto the type, which then prints worse still. If you see sticking or film damage, turn the temperature down first and investigate second.
 
-![Hot ribbon print sample on flexible film showing a crisp date code at the correct temperature](/assets/products/print-samples/ribbon-film.png)
+![Hot ribbon print sample on flexible film showing a crisp date code at the correct temperature](/assets/products/print-samples/ribbon-film.webp)
 
 ## How to dial in the setting, step by step
 

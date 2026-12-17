@@ -2,7 +2,7 @@
 title: "What Is a Thermal Inkjet Printer? How TIJ Works, in Plain English"
 description: "What is a thermal inkjet (TIJ) printer? How TIJ printing works, what it prints on, what it costs, and which TIJ printer fits your packaging."
 pubDate: 2026-11-26
-heroImage: "/assets/products/a5-handheld-inkjet-printer/hero.png"
+heroImage: "/assets/products/a5-handheld-inkjet-printer/hero.webp"
 heroAlt: "A5 handheld thermal inkjet printer printing a date code on a carton box"
 keywords: "what is thermal inkjet printer, TIJ printer, thermal inkjet printing, how TIJ works"
 ---
@@ -45,7 +45,7 @@ Cartridges come in black, white, red, blue, yellow and green. Black is the defau
 
 For best results, the print head should sit 2–5 mm from the surface. Too far away and the print goes fuzzy and uses more ink; too close and the cartridge can catch on the product. Our cartridge guide, [TIJ ink cartridge guide: 12.7 mm vs 25.4 mm](/blog/tij-ink-cartridge-guide/), explains sizes, ink types and how long one 42 ml cartridge lasts.
 
-![TIJ inkjet printer printing a date code on a cardboard carton](/assets/products/print-samples/tij-carton-print.jpg)
+![TIJ inkjet printer printing a date code on a cardboard carton](/assets/products/print-samples/tij-carton-print.webp)
 
 ## Handheld, online or desktop: which TIJ printer?
 

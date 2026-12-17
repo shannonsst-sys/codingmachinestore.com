@@ -2,7 +2,7 @@
 title: "Batch Coding Machine for Cartons: Online vs Handheld vs Desktop"
 description: "Batch coding machine for cartons compared: online, handheld and desktop TIJ printers — which fits your volume, carton size and line speed."
 pubDate: 2026-11-30
-heroImage: "/assets/products/t10-1-online-inkjet-printer/hero.png"
+heroImage: "/assets/products/t10-1-online-inkjet-printer/hero.webp"
 heroAlt: "T10-1 online thermal inkjet printer coding batch codes on cartons passing on a conveyor"
 keywords: "batch coding machine for cartons, carton date coding machine, online vs handheld inkjet printer, carton batch code printer"
 ---
@@ -85,6 +85,6 @@ One more carton option sits outside the three TIJ types above: the [FH-500A Cart
 
 **Bottom line:** cartons on a conveyor get an online printer; cartons on a pallet get a handheld; cartons at a packing bench get a desktop. Match the machine to how the cartons move, check the mark height, and let the volume decide between handheld and online — the ink costs the same either way.
 
-![Handheld inkjet printer coding a date and batch code on a stacked carton](/assets/products/a5-handheld-inkjet-printer/hero.png)
+![Handheld inkjet printer coding a date and batch code on a stacked carton](/assets/products/a5-handheld-inkjet-printer/hero.webp)
 
 [Browse TIJ inkjet printers](/category/inkjet-printers/), or [send us your requirements](/#quote) — tell us your daily carton volume and whether they move on a conveyor, and we will confirm the right type before you order.

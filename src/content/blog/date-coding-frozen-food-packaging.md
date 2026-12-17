@@ -2,7 +2,7 @@
 title: "Date Coding Frozen Food Packaging: Ink That Survives the Freezer"
 description: "Date coding frozen food packaging: why condensation kills ink, which solvent quick-dry ink survives cold storage, and the handheld or online TIJ printer to use."
 pubDate: 2026-12-10
-heroImage: "/assets/products/a9-handheld-inkjet-printer/hero.png"
+heroImage: "/assets/products/a9-handheld-inkjet-printer/hero.webp"
 heroAlt: "A9 handheld inkjet printer for printing date codes on frozen food packaging"
 keywords: "date coding frozen food, print expiry date on frozen packaging, frozen food date coding ink, inkjet printer for frozen food"
 ---
@@ -47,7 +47,7 @@ Never print onto a visibly wet pack and hope the ink holds. It will not — and 
 
 **Two lines at once:** frozen packs often need a production date and a best-before date together. A 25.4 mm cartridge or a two-head printer prints both lines in one pass — the [P500 two-head handheld](/products/p500-handheld-inkjet-printer/) does it by hand, and the [T10-2 two-head online printer](/products/t10-2-online-inkjet-printer/) does it on a line. Our [guide to printing expiry dates on cartons](/blog/how-to-print-expiry-date-on-cartons/) explains the two-line layout, and our [food packaging guide](/blog/inkjet-printer-for-food-packaging/) covers food-safe ink and hygiene in more detail.
 
-![TIJ print sample on a carton — clean date and batch code printed with quick-dry ink](/assets/products/print-samples/tij-carton-print.jpg)
+![TIJ print sample on a carton — clean date and batch code printed with quick-dry ink](/assets/products/print-samples/tij-carton-print.webp)
 
 ## Five practical tips for frozen food codes
 

@@ -2,7 +2,7 @@
 title: "How to Add Date Coding to an Existing Packaging Line"
 description: "Adding date coding to a packaging line you already run: where to mount the printer, how the sensor trigger works, and what to check before you order."
 pubDate: 2026-12-03
-heroImage: "/assets/products/t5-online-inkjet-printer/hero.png"
+heroImage: "/assets/products/t5-online-inkjet-printer/hero.webp"
 heroAlt: "Online inkjet printer mounted over a packaging line, printing date codes on products as they pass"
 keywords: "add date coding to packaging line, date coding existing line, install inkjet printer on conveyor, retrofit date coder"
 ---
@@ -28,7 +28,7 @@ Two settings decide where the code lands:
 
 Our guide to [conveyor inkjet printers](/blog/conveyor-inkjet-printer/) explains the trigger and the belt setup in more detail, and our [batch coding guide for cartons](/blog/batch-coding-machine-for-cartons/) covers how the same setup works when the product is a carton.
 
-![Online inkjet printer mounted above a conveyor, coding cartons as they pass the sensor](/assets/products/t5-online-inkjet-printer/detail-1.png)
+![Online inkjet printer mounted above a conveyor, coding cartons as they pass the sensor](/assets/products/t5-online-inkjet-printer/detail-1.webp)
 
 ## The integration checklist
 

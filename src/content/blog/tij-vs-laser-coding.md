@@ -2,7 +2,7 @@
 title: "TIJ vs Laser Coding: Quality, Cost and Maintenance"
 description: "Thermal inkjet vs laser coding compared honestly: print quality, running cost, maintenance and which surfaces each suits — and when TIJ is the better buy."
 pubDate: 2026-11-29
-heroImage: "/assets/products/a5-handheld-inkjet-printer/hero.png"
+heroImage: "/assets/products/a5-handheld-inkjet-printer/hero.webp"
 heroAlt: "A5 handheld thermal inkjet printer printing a date code on a carton"
 keywords: "TIJ vs laser coding, thermal inkjet vs laser printer, laser vs inkjet date coding, laser coding machine comparison"
 ---
@@ -55,7 +55,7 @@ Be honest about it: laser wins when the code must be truly permanent and tamper-
 
 TIJ wins on price, on paper and board, on flexible packaging, on short runs and frequent changeovers, and anywhere the printer needs to move around the workshop. A handheld like the [A5](/products/a5-handheld-inkjet-printer/) or [A9](/products/a9-handheld-inkjet-printer/) codes cartons, bags and bottles today with no installation; an online printer like the [T10-Plus](/products/t10-plus-online-inkjet-printer/) or a desktop like the [K90](/products/k90-desktop-inkjet-printer/) does the same on a line, with one cartridge per print head and no extraction, no optics and no technician call-outs.
 
-![A5 handheld TIJ printer printing a date code on a carton](/assets/products/a5-handheld-inkjet-printer/hero.png)
+![A5 handheld TIJ printer printing a date code on a carton](/assets/products/a5-handheld-inkjet-printer/hero.webp)
 
 **Bottom line:** laser is the permanent-mark technology, and it earns its price on hard surfaces at very high volumes. For most packaging work — cartons, labels, bags, bottles and boxes at ordinary volumes — TIJ prints just as readably, costs far less to buy, and asks almost nothing in maintenance. If your packs are paper or film and your volumes are in the thousands per day rather than the tens of thousands, TIJ is the better buy. If your packs are glass or metal, your volumes are huge, and the code must survive anything, get a laser quote and compare it honestly against the cartridge maths.
 

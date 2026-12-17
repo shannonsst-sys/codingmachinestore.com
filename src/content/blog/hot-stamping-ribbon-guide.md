@@ -2,7 +2,7 @@
 title: "Hot Stamping Ribbon Guide: Widths, Colours and When to Replace the Roll"
 description: "SCF-900 hot stamping ribbon explained: 25, 30 and 35 mm widths, black and colours, which ribbon coder it fits, and how to tell when a roll is finished."
 pubDate: 2026-12-06
-heroImage: "/assets/products/hot-stamping-ribbon/hero.png"
+heroImage: "/assets/products/hot-stamping-ribbon/hero.webp"
 heroAlt: "SCF-900 hot stamping ribbon rolls for hot ribbon coding machines"
 keywords: "hot stamping ribbon guide, SCF-900 ribbon, hot ribbon coder ribbon, ribbon width 25mm 30mm 35mm, replace hot stamping ribbon"
 ---
@@ -27,7 +27,7 @@ SCF-900 comes in three widths, all 100 m long, all the same price:
 
 The rule is simple: the ribbon must be wider than the type block it prints. If the type is wider than the ribbon, the characters at the edges print with no ink behind them and come out faint or missing. Measure the width of your type characters as they sit in the holder — not the print area on the pack, the type itself — and pick the next width up. When in doubt, go wider: a 35 mm ribbon on a 30 mm type block wastes a few millimetres of ribbon per print, while a 25 mm ribbon on a 30 mm block wastes the whole print.
 
-![SCF-900 hot stamping ribbon in 25, 30 and 35 mm widths](/assets/products/hot-stamping-ribbon/detail-1.png)
+![SCF-900 hot stamping ribbon in 25, 30 and 35 mm widths](/assets/products/hot-stamping-ribbon/detail-1.webp)
 
 Width also affects how long a roll lasts. A wider ribbon costs the same per roll, so if your print is narrow, a 25 mm roll gives you the same 100 m of printing for the same money — you just get more impressions per roll because each impression uses less ribbon width. The length is what you are buying; the width is about covering the type.
 

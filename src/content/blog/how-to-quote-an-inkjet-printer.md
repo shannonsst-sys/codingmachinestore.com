@@ -2,7 +2,7 @@
 title: "How to Quote an Inkjet Printer: What Suppliers Need From You"
 description: "What to send a supplier for an accurate inkjet printer quote: your product, message, surface, volume and shipping address — plus what not to leave out."
 pubDate: 2026-12-05
-heroImage: "/assets/products/t10-1-online-inkjet-printer/hero.png"
+heroImage: "/assets/products/t10-1-online-inkjet-printer/hero.webp"
 heroAlt: "T10-1 online inkjet printer with sensor and mounting bracket for conveyor date coding"
 keywords: "how to quote inkjet printer, inkjet printer quotation, buy inkjet printer from China, coding machine quote, TIJ printer price quote"
 ---
@@ -29,7 +29,7 @@ The message decides the print height, and the print height decides the machine a
 
 If you already print codes today, send a photo of a current sample. If you are starting from scratch, write out the message exactly as it should appear — "EXP 12/2027" and "BATCH 20261205" are more useful than "date and batch". One cartridge prints one head, so a two-head printer uses two cartridges per change: our [multi-head inkjet guide](/blog/multi-head-inkjet-printers-explained/) shows how height and head count change the running cost, and our article on [how long a TIJ cartridge lasts](/blog/how-long-does-a-tij-cartridge-last/) shows how to work out the cost per print for your message.
 
-![TIJ print sample: date code printed on a carton](/assets/products/print-samples/tij-carton-print.jpg)
+![TIJ print sample: date code printed on a carton](/assets/products/print-samples/tij-carton-print.webp)
 
 ## 3. Your volume and line speed
 

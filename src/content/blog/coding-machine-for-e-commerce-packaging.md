@@ -2,7 +2,7 @@
 title: "Coding Machine for E-Commerce Packaging: Fast Setup, Low Cost"
 description: "Selling on Amazon, Shopify or Etsy? How to add expiry dates, batch codes and barcodes to e-commerce packaging without a production line."
 pubDate: 2026-12-04
-heroImage: "/assets/products/a5-handheld-inkjet-printer/hero.png"
+heroImage: "/assets/products/a5-handheld-inkjet-printer/hero.webp"
 heroAlt: "Handheld inkjet printer coding an expiry date on a carton for e-commerce packaging"
 keywords: "coding machine for e-commerce packaging, expiry date printer small business, batch code printer online seller, print batch code on mailer box"
 ---
@@ -46,7 +46,7 @@ E-commerce sellers print on more surfaces than a factory does: kraft mailer boxe
 
 Before you print a hundred packs, run the five-minute test: print your real message on your real packaging, let it dry, then rub it with a dry thumb and a damp cloth. If it smudges or wipes off, you have the wrong ink. Our guide to [TIJ ink types](/blog/tij-ink-types/) matches ink to surface, and our guide to [printing on plastic bags](/blog/how-to-print-on-plastic-bags/) covers adhesion problems on film.
 
-![Handheld inkjet printer printing a date code on a carton box](/assets/products/print-samples/tij-carton-print.jpg)
+![Handheld inkjet printer printing a date code on a carton box](/assets/products/print-samples/tij-carton-print.webp)
 
 ## The costs, honestly
 

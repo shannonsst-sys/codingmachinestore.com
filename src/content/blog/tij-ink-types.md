@@ -2,7 +2,7 @@
 title: "TIJ Ink Types: Water-Based vs Solvent vs Oil-Based Ink"
 description: "TIJ ink types explained: water-based ink for cartons and paper, solvent quick-dry ink for plastic, metal and glass, and oil-based ink in between — how to pick the right one."
 pubDate: 2026-12-01
-heroImage: "/assets/products/tij-cartridge-25-4mm/hero.png"
+heroImage: "/assets/products/tij-cartridge-25-4mm/hero.webp"
 heroAlt: "25.4 mm TIJ ink cartridge for a thermal inkjet coding printer, available in water-based, solvent and oil-based ink"
 keywords: "TIJ ink types, water-based vs solvent ink, oil-based TIJ ink, thermal inkjet ink, TIJ ink for cartons, solvent ink for plastic"
 ---

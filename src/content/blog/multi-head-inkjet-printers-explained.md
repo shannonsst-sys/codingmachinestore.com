@@ -2,7 +2,7 @@
 title: "Multi-Head Inkjet Printers Explained: When 2, 4 or 6 Heads Pay Off"
 description: "Multi-head TIJ printers explained: how print height adds up, why each head needs its own cartridge, and when 2, 4 or 6 heads are worth the extra cost."
 pubDate: 2026-11-30
-heroImage: "/assets/products/t-4-handheld-inkjet-printer/hero.png"
+heroImage: "/assets/products/t-4-handheld-inkjet-printer/hero.webp"
 heroAlt: "T-4 four-head handheld thermal inkjet printer printing a 100 mm tall mark on a carton"
 keywords: "multi-head inkjet printer, two head inkjet printer, four head inkjet printer, 100 mm print height printer, multi-head TIJ printer"
 ---
@@ -38,7 +38,7 @@ This is already reflected in the machine prices on our site: each printer's pric
 
 Do the maths before you buy: estimate how many prints you get from one 42 ml cartridge for your message, then multiply the cartridge cost by the number of heads. If the mark is small and the volume is low, a single-head printer is cheaper. If the mark is tall and the volume is high, the multi-head machine saves a pass on every product, and that labour saving quickly outweighs the cartridge cost.
 
-![Six-head egg inkjet printer coding date marks on eggs as trays pass on a conveyor](/assets/products/6-head-egg-inkjet-printer/hero.jpg)
+![Six-head egg inkjet printer coding date marks on eggs as trays pass on a conveyor](/assets/products/6-head-egg-inkjet-printer/hero.webp)
 
 ## When multi-head pays off — and when it does not
 

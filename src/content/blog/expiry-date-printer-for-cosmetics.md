@@ -2,7 +2,7 @@
 title: "Expiry Date Printer for Cosmetics: Small Batches, Clean Prints"
 description: "How to print expiry dates and batch codes on cosmetics packaging — small runs, clean ink, no solvent smell. Which TIJ printer fits jars, tubes and boxes."
 pubDate: 2026-11-29
-heroImage: "/assets/products/m70-mini-inkjet-printer/hero.png"
+heroImage: "/assets/products/m70-mini-inkjet-printer/hero.webp"
 heroAlt: "M70 mini handheld inkjet printer printing an expiry date on a cosmetics jar"
 keywords: "expiry date printer for cosmetics, cosmetics batch coding machine, print expiry date on cosmetics packaging, small batch date printer"
 ---
@@ -26,7 +26,7 @@ A cosmetics date code is usually short: a best-before date, a batch or lot numbe
 
 **A desktop printer** suits a fixed packing station. If the same jar or tube runs through the same spot all day, a static printer prints in exactly the same place on every pack, with no operator holding anything. The [K90 desktop inkjet printer](/products/k90-desktop-inkjet-printer/) and the [static desktop inkjet printer](/products/static-desktop-inkjet-printer/) sit on the bench and code products as they pass, which gives steadier print position and frees the operator's hands for packing. If you are already filling and capping on a small line, a desktop or an [online inkjet printer](/category/inkjet-packaging-line/) that bolts onto the line is the next step.
 
-![Static desktop inkjet printer coding expiry dates on cosmetics bottles at a packing station](/assets/products/static-desktop-inkjet-printer/hero.jpg)
+![Static desktop inkjet printer coding expiry dates on cosmetics bottles at a packing station](/assets/products/static-desktop-inkjet-printer/hero.webp)
 
 ## Getting a clean print on glossy packs
 

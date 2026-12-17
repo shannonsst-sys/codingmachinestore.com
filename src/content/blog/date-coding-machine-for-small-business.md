@@ -2,7 +2,7 @@
 title: "Date Coding Machine for Small Business: The Cheapest Way to Start"
 description: "Starting date coding on a small budget? From a $47 manual ribbon coder to a $180 handheld inkjet printer — compare the cheapest ways to print dates and batch codes."
 pubDate: 2026-11-26
-heroImage: "/assets/products/dy-8/hero.jpg"
+heroImage: "/assets/products/dy-8/hero.webp"
 heroAlt: "DY-8B manual hot ribbon date coding machine printing an expiry date on a plastic bag"
 keywords: "date coding machine for small business, cheap date coding machine, small business expiry date printer"
 ---
@@ -28,7 +28,7 @@ For a small business printing dates on bags or pouches, the cheapest serious mac
 
 It suits a business printing a few dozen to a few hundred bags a day — a snack maker, a tea seller, a spice packer. It does not suit high volumes (your arm will tell you first), and it does not print on bottles or cartons. But as a first date coding machine, it is hard to beat: the whole setup, machine plus ribbon plus type, costs less than a single inkjet cartridge.
 
-![DY-8B manual ribbon coder printing a date on a plastic bag](/assets/products/print-samples/ribbon-sample-bag.png)
+![DY-8B manual ribbon coder printing a date on a plastic bag](/assets/products/print-samples/ribbon-sample-bag.webp)
 
 ## The step up: an electric ribbon coder, $113.05
 

@@ -2,7 +2,7 @@
 title: "Conveyor Inkjet Printer: When Your Line Outgrows a Handheld"
 description: "Signs your packaging line has outgrown a handheld coder, what a conveyor inkjet printer does differently, and which setup fits your volume — K80, T-3, paging or online."
 pubDate: 2026-11-28
-heroImage: "/assets/products/k80-conveyor-inkjet-printer/hero.png"
+heroImage: "/assets/products/k80-conveyor-inkjet-printer/hero.webp"
 heroAlt: "K80 conveyor thermal inkjet printer coding dates and QR codes on cartons moving along a belt"
 keywords: "conveyor inkjet printer, conveyor coding machine, online inkjet printer packaging line, automatic date coding machine, K80 conveyor printer"
 ---
@@ -34,7 +34,7 @@ The core of every setup is the same TIJ technology as a handheld: a 42 ml cartri
 
 **4. A print head on your existing line.** If you already have a conveyor, filler or bagging machine, you do not need another belt — you need an online printer that bolts onto it. The [T5, T6, T9 and T10-1 online printers](/category/inkjet-packaging-line/) mount over an existing line and print as products pass a sensor, and the two-head [T10-2](/products/t10-2-online-inkjet-printer/) covers up to 25.4 mm in one pass. This is the cheapest route when the line already exists, and the right one when the coding has to keep up with a machine that is already running.
 
-![Conveyor all-in-one inkjet printer coding cartons on a belt](/assets/products/conveyor-all-in-one-inkjet-printer/hero.png)
+![Conveyor all-in-one inkjet printer coding cartons on a belt](/assets/products/conveyor-all-in-one-inkjet-printer/hero.webp)
 
 ## What it costs to run
 

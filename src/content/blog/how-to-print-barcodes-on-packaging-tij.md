@@ -2,7 +2,7 @@
 title: "How to Print Barcodes on Packaging With a TIJ Printer"
 description: "Print barcode with a TIJ printer: barcode types, quiet zones, contrast, resolution and scanner checks so codes scan first time at retail and in the warehouse."
 pubDate: 2026-12-16
-heroImage: "/assets/products/a5-handheld-inkjet-printer/hero.png"
+heroImage: "/assets/products/a5-handheld-inkjet-printer/hero.webp"
 heroAlt: "Handheld TIJ inkjet printer used to print a barcode on packaging"
 keywords: "print barcode with TIJ printer, barcode printing on packaging, TIJ barcode printer, print EAN barcode, barcode quiet zone"
 ---
@@ -33,7 +33,7 @@ Scanners read contrast, not colour. Black bars on a white or light background sc
 
 Surface matters just as much. Water-based ink suits paper and cardboard cartons. Glossy film, plastic bottles and foil need solvent quick-dry ink, or the bars bead, spread and smudge — and a smeared bar changes width, which changes what the code says. Our [TIJ ink types guide](/blog/tij-ink-types/) matches ink to surface, and the guide to [printing on plastic bags](/blog/how-to-print-on-plastic-bags/) covers the adhesion problems to test for.
 
-![TIJ inkjet print sample on a carton showing sharp printed characters and codes](/assets/products/print-samples/tij-carton-print.jpg)
+![TIJ inkjet print sample on a carton showing sharp printed characters and codes](/assets/products/print-samples/tij-carton-print.webp)
 
 ## Speed, movement and bar width
 

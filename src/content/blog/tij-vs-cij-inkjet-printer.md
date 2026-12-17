@@ -2,7 +2,7 @@
 title: "TIJ vs CIJ Inkjet Printer: Which Coding Machine Fits Your Packaging Line?"
 description: "TIJ vs CIJ: compare print quality, speed, running cost and maintenance, and see which inkjet coder fits your cartons, bottles and packaging line."
 pubDate: 2026-11-22
-heroImage: "/assets/products/a5-handheld-inkjet-printer/hero.png"
+heroImage: "/assets/products/a5-handheld-inkjet-printer/hero.webp"
 heroAlt: "A5 handheld thermal inkjet printer printing a date code"
 keywords: "TIJ vs CIJ printer, thermal inkjet vs continuous inkjet, TIJ printer, CIJ printer"
 ---

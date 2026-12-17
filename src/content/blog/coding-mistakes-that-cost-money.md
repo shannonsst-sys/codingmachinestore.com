@@ -2,7 +2,7 @@
 title: "5 Coding Mistakes That Cost Money (and How to Avoid Them)"
 description: "Five coding mistakes that waste ink, cartons and money — wrong ink, wrong print height, unreadable barcodes — and the simple fixes that stop them."
 pubDate: 2026-12-05
-heroImage: "/assets/products/print-samples/tij-carton-print.jpg"
+heroImage: "/assets/products/print-samples/tij-carton-print.webp"
 heroAlt: "Date code printed cleanly on a carton with a TIJ inkjet printer — the result of matching ink, height and surface correctly"
 keywords: "coding mistakes, date coding mistakes, inkjet printing mistakes, batch code errors, TIJ printing problems"
 ---
@@ -27,7 +27,7 @@ A barcode or QR code that looks sharp can still fail to scan — low contrast on
 
 The fix costs nothing: scan the first printed samples with a phone and with a handheld scanner, on the real packaging, under warehouse light — not just on a white test card. Print the code at least 10 mm tall for barcodes, keep clear space around it, and re-check whenever you change the surface, the ink or the message. Our guide to [printing QR codes that actually scan](/blog/how-to-print-qr-codes-on-packaging/) covers size, contrast and quiet zones in detail. If traceability matters to your customers, read our guide to [choosing a coding machine for pharma packaging](/blog/how-to-choose-coding-machine-for-pharma-packaging/) too — the same checks apply wherever a failed scan means a rejected shipment.
 
-![Ribbon print sample on flexible film packaging](/assets/products/print-samples/ribbon-film.png)
+![Ribbon print sample on flexible film packaging](/assets/products/print-samples/ribbon-film.webp)
 
 ## Mistake 4: The wrong machine type for the line
 

@@ -2,7 +2,7 @@
 title: "How Much Does an Inkjet Printer Cost? Machine, Cartridge and Running Costs Explained"
 description: "How much does an inkjet printer cost? Machine prices from $180, cartridges from $30, and the running costs that decide the real price — broken down for buyers."
 pubDate: 2026-11-24
-heroImage: "/assets/products/print-samples/tij-cartridge-42ml.png"
+heroImage: "/assets/products/print-samples/tij-cartridge-42ml.webp"
 heroAlt: "42 ml TIJ ink cartridge used in handheld and online inkjet printers"
 keywords: "inkjet printer cost, how much does an inkjet printer cost, TIJ printer price, inkjet coding machine price"
 ---

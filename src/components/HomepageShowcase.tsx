@@ -31,7 +31,15 @@ const SLIDES = [
     linkLabel: 'See HP-241B →',
   },
   {
-    image: '/assets/products/my-380f/hero.png',
+    image: '/assets/applications/app-online-conveyor-pouch.webp',
+    alt: 'Inline conveyor coding a date and lot code on a silver stand-up pouch',
+    title: 'Inline pouch coding',
+    caption: 'A silver stand-up pouch coded on a conveyor — date and lot marks as the pack moves.',
+    link: '/category/inkjet-printers/',
+    linkLabel: 'Online inkjet printers →',
+  },
+  {
+    image: '/assets/products/my-380f/hero.webp',
     alt: 'MY-380F automatic solid ink roll coding machine',
     title: 'MY-380F solid ink roll coder',
     caption: 'Automatic paging and solid ink roll coding for paper bags, labels and film boxes.',
@@ -144,7 +152,7 @@ export default function HomepageShowcase({ products }: { products: HomepageProdu
           {products.map((product) => (
             <article className="product-card" key={product.slug}>
               <a className="product-card-media" href={`/products/${product.slug}/`}>
-                <img src={product.hero} alt={product.name} loading="lazy" draggable={false} />
+                <img src={product.hero} alt={product.name} loading="lazy" width="640" height="640" decoding="async" draggable={false} />
               </a>
               <div className="product-card-body">
                 <span className="eyebrow">{product.model} · {product.type}</span>

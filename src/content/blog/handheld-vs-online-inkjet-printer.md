@@ -2,7 +2,7 @@
 title: "Handheld vs Online Inkjet Printer: How to Choose the Right Coder"
 description: "Handheld or online inkjet printer? Compare flexibility, speed, print height and cost, and match the coder to your cartons, bottles and production line."
 pubDate: 2026-11-22
-heroImage: "/assets/products/k80-conveyor-inkjet-printer/hero.png"
+heroImage: "/assets/products/k80-conveyor-inkjet-printer/hero.webp"
 heroAlt: "K80 conveyor inkjet printer coding cartons on a production line"
 keywords: "handheld vs online inkjet printer, handheld inkjet printer, online inkjet printer, conveyor inkjet printer"
 ---

@@ -2,7 +2,7 @@
 title: "Wire and Cable Marking Printer: How to Print on Cables"
 description: "Wire and cable marking explained: online TIJ printers, solvent ink for PVC and PE jackets, print height, line speed and repeating messages on moving cable."
 pubDate: 2026-12-13
-heroImage: "/assets/products/t5-online-inkjet-printer/hero.png"
+heroImage: "/assets/products/t5-online-inkjet-printer/hero.webp"
 heroAlt: "T5 online thermal inkjet printer used as a wire and cable marking printer on a production line"
 keywords: "wire and cable marking printer, print on cable, cable marking machine, online inkjet printer for cable, cable coding"
 ---
@@ -28,7 +28,7 @@ An online TIJ printer is a fixed print head mounted beside the line, not a handh
 - **Stand and bracket.** The included stand set holds the head at the right height and angle next to the cable path. Fine position adjustment, as on the [T10-1](/products/t10-1-online-inkjet-printer/), helps when you change cable diameters between runs.
 - **Touchscreen controller.** You type the message — text, date, batch and counter fields are supported — and the printer repeats it. Changing from one cable size or standard to another is a message edit, not a plate or type change.
 
-![T5 online inkjet printer detail showing the print head area for cable and pipe marking](/assets/products/t5-online-inkjet-printer/detail-1.png)
+![T5 online inkjet printer detail showing the print head area for cable and pipe marking](/assets/products/t5-online-inkjet-printer/detail-1.webp)
 
 ## Print height, speed and legibility
 

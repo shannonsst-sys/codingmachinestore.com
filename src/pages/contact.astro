@@ -1,0 +1,9 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import QuoteForm from '../components/QuoteForm';
+---
+<SiteLayout title="Contact | Coding Machine Store" description="Contact Coding Machine Store by email, WhatsApp or the quote form. Tell us the machine, the material and whether you need 110 V or 220 V.">
+  <section class="category-hero"><span class="eyebrow">Contact</span><h1>Send the job, not just the model name.</h1><p>Email, WhatsApp or the quote form. Include what you print on, the code you need, the quantity and whether the site uses 110 V or 220 V.</p></section>
+  <section class="section"><div class="category-grid"><div class="category-card"><span class="eyebrow">Email</span><strong>info@codingmachinestore.com</strong><p><a class="text-link" href="mailto:info@codingmachinestore.com">Email the store</a></p></div><div class="category-card"><span class="eyebrow">WhatsApp</span><strong>+86 187 0262 0038</strong><p><a class="text-link" href="https://wa.me/8618702620038">Open WhatsApp</a></p></div><div class="category-card"><span class="eyebrow">Company</span><strong>M. H. S. City</strong><p>C12-2, No. 66 Tingchao Road, Shangwang Street, Ruian City, Wenzhou, Zhejiang Province, 325200, China.</p></div></div></section>
+  <section class="section quote-section" id="quote"><div class="section-heading"><div><span class="eyebrow">Quote form</span><h2>Request a quote.</h2></div><p class="section-intro">The same form as the homepage. Add machines on their product pages first if you want them listed in the message. Shipping is quoted after you give a delivery address.</p></div><QuoteForm client:load /></section>
+</SiteLayout>

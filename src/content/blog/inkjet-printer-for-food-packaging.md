@@ -2,7 +2,7 @@
 title: "Inkjet Printer for Food Packaging: What to Look For (and What to Avoid)"
 description: "Choosing an inkjet printer for food packaging? Ink type, print surface, line speed and clean operation — what matters, what to avoid, and which coder fits your food products."
 pubDate: 2026-11-24
-heroImage: "/assets/products/a5-handheld-inkjet-printer/hero.png"
+heroImage: "/assets/products/a5-handheld-inkjet-printer/hero.webp"
 heroAlt: "A5 handheld TIJ inkjet printer for printing expiry dates on food packaging"
 keywords: "inkjet printer for food packaging, food packaging date printer, expiry date printer food, TIJ printer food packaging"
 ---

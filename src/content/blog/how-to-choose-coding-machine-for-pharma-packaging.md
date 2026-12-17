@@ -2,7 +2,7 @@
 title: "How to Choose a Coding Machine for Pharma Packaging"
 description: "Choosing a coding machine for pharma packaging: readable batch and expiry codes, QR and barcode printing, ink that sticks to foil, glass and plastic, and clean operation for small batches or full lines."
 pubDate: 2026-11-27
-heroImage: "/assets/products/t-z-handheld-inkjet-printer/hero.png"
+heroImage: "/assets/products/t-z-handheld-inkjet-printer/hero.webp"
 heroAlt: "Handheld TIJ inkjet printer printing batch and expiry codes on pharmaceutical packaging"
 keywords: "coding machine for pharmaceutical packaging, pharma date coding machine, expiry date printer pharma, batch code printer medicine packaging"
 ---
@@ -60,7 +60,7 @@ Use this checklist when you talk to a supplier — it is also what we ask for wh
 5. **What do your local rules require?** Traceability and serialisation requirements differ by market. The printer produces the code; confirm with your regulatory contact which code format and data your market requires, and make sure the printer you choose can print it.
 6. **Can you test it first?** Send the supplier a sample of your real packaging and your real message. A five-minute print test answers more than a datasheet.
 
-![Handheld TIJ inkjet printer for batch and expiry coding on pharmaceutical packaging](/assets/products/t-z-handheld-inkjet-printer/detail-1.png)
+![Handheld TIJ inkjet printer for batch and expiry coding on pharmaceutical packaging](/assets/products/t-z-handheld-inkjet-printer/detail-1.webp)
 
 ## A practical starting setup
 
