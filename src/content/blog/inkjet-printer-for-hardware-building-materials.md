@@ -2,7 +2,7 @@
 title: "Inkjet Printer for Hardware and Building Materials"
 description: "Coding hardware and building materials means rough surfaces, big cartons and tall marks. Which inkjet printer handles wood, metal and large packaging — and what ink to use."
 pubDate: 2026-12-07
-heroImage: "/assets/products/t-4-handheld-inkjet-printer/hero.png"
+heroImage: "/assets/products/t-4-handheld-inkjet-printer/hero.webp"
 heroAlt: "T-4 four-head handheld inkjet printer printing a large mark up to 100 mm high"
 keywords: "inkjet printer for hardware, coding building materials, print on wood metal, large print height inkjet, T-4 handheld printer"
 ---
@@ -31,7 +31,7 @@ The fix is more heads. Each extra printhead stacks another band of print height 
 
 Our [TIJ print height guide](/blog/tij-ink-cartridge-guide/) covers the cartridge sizes behind these numbers, and [multi-head printers explained](/blog/multi-head-inkjet-printers-explained/) shows when the extra heads pay for themselves.
 
-![Large TIJ print sample on a carton](/assets/products/print-samples/tij-carton-print.jpg)
+![Large TIJ print sample on a carton](/assets/products/print-samples/tij-carton-print.webp)
 
 ## Ink that sticks to wood, metal and plastic
 

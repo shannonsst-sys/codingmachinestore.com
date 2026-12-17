@@ -2,7 +2,7 @@
 title: "Date Coding Dairy Products: Cold, Wet Surfaces"
 description: "Date coding dairy products: how to print clear use-by dates on cold, wet bottles, tubs and cartons, which ink to choose and where in the line to code."
 pubDate: 2026-12-17
-heroImage: "/assets/products/t9-online-inkjet-printer/hero.png"
+heroImage: "/assets/products/t9-online-inkjet-printer/hero.webp"
 heroAlt: "Online TIJ inkjet printer for date coding dairy products on a chilled packaging line"
 keywords: "date coding dairy products, coding machine for dairy, print expiry date milk bottles, date coder yoghurt tubs, coding chilled packaging"
 ---
@@ -31,7 +31,7 @@ Ink matching matters more in dairy than almost anywhere else:
 
 Our [TIJ ink types guide](/blog/tij-ink-types/) matches ink to surface in more detail, and the article on [date coding frozen food packaging](/blog/date-coding-frozen-food-packaging/) covers the closely related freezer problem. For cartridge sizes and prices, see the [12.7 mm](/products/tij-cartridge-12-7mm/) and [25.4 mm](/products/tij-cartridge-25-4mm/) cartridge pages.
 
-![TIJ inkjet print sample showing sharp date and batch characters on packaging](/assets/products/print-samples/tij-carton-print.jpg)
+![TIJ inkjet print sample showing sharp date and batch characters on packaging](/assets/products/print-samples/tij-carton-print.webp)
 
 ## Which machine for which dairy pack
 

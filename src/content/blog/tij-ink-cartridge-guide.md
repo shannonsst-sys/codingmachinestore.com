@@ -2,7 +2,7 @@
 title: "TIJ Ink Cartridge Guide: 12.7 mm vs 25.4 mm, and How Long One Lasts"
 description: "TIJ ink cartridge guide: 12.7 mm vs 25.4 mm print height, water-based vs solvent ink, prices from $30, and how long one 42 ml cartridge really lasts."
 pubDate: 2026-11-25
-heroImage: "/assets/products/tij-cartridge-12-7mm/hero.png"
+heroImage: "/assets/products/tij-cartridge-12-7mm/hero.webp"
 heroAlt: "42 ml TIJ ink cartridge, 12.7 mm print width, for handheld and online inkjet printers"
 keywords: "TIJ ink cartridge, TIJ cartridge 12.7 mm, TIJ cartridge 25.4 mm, thermal inkjet cartridge, how long does TIJ cartridge last"
 ---
@@ -51,7 +51,7 @@ The only number that matters is your own. Print your real message on your real p
 
 Two things that do shorten cartridge life: printing with the head too far from the surface (the printer compensates by firing more ink), and leaving a cartridge uncapped. Our printers print best at a distance of 2–5 mm from the surface — keep the head close and you use less ink and get a sharper print.
 
-![42 ml TIJ ink cartridge used in handheld and online inkjet printers](/assets/products/print-samples/tij-cartridge-42ml.png)
+![42 ml TIJ ink cartridge used in handheld and online inkjet printers](/assets/products/print-samples/tij-cartridge-42ml.webp)
 
 ## Storing and handling cartridges
 

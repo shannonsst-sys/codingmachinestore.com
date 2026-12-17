@@ -2,7 +2,7 @@
 title: "Date Coding for Bakeries: Bread Bags, Small Runs, Clear Dates"
 description: "Date coding for bakeries explained: coding bread bags and pastry packs in small runs, choosing between ribbon coders and handheld inkjet, and keeping dates clear."
 pubDate: 2026-12-12
-heroImage: "/assets/products/dy-8/catalog-hero.png"
+heroImage: "/assets/products/dy-8/catalog-hero.webp"
 heroAlt: "DY-8B manual hot ribbon coding machine for date coding bakery bread bags and pastry packs"
 keywords: "date coding bakery, bread bag date coder, bakery date coding machine, print expiry date on bread bags"
 ---
@@ -30,7 +30,7 @@ For a small bakery, the entry point is a manual machine such as the [DY-8B](/pro
 
 When the morning run grows — several hundred bags in a row, every day — an electric model removes the hand-pressing. The [HP-241B](/products/hp-241b/) runs at 10–100 prints per minute with stepless speed adjustment, prints one or two rows, and works on aluminium foil, plastic film, kraft paper and paper cards. The operator simply places each bag and the machine stamps it, which keeps the print position and darkness consistent from the first bag to the last.
 
-![HP-241B electric hot ribbon coding machine for stamping dates on bakery bags and paper cards](/assets/products/hp-241b/hero.jpg)
+![HP-241B electric hot ribbon coding machine for stamping dates on bakery bags and paper cards](/assets/products/hp-241b/hero.webp)
 
 Running cost is where ribbon coders shine for bakeries. A standard [SCF-900 hot stamping ribbon](/products/hot-stamping-ribbon/) is a 100 m roll, and each print uses only a few millimetres of it, so a roll lasts a long time at bakery volumes. The [copper type characters](/products/copper-type-characters/) are bought once and rearranged daily; there is no cartridge to replace and nothing to dry out between shifts. For a machine that works an hour a day, that simplicity matters more than speed.
 

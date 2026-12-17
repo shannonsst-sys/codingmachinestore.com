@@ -2,7 +2,7 @@
 title: "Printing MFG and EXP Dates Together: Two Lines, One Pass"
 description: "How to print MFG and EXP dates together in one pass: print height you need, date formats, handheld vs online TIJ, and avoiding the classic date mistakes."
 pubDate: 2026-12-14
-heroImage: "/assets/products/t10-plus-2-online-inkjet-printer/hero.png"
+heroImage: "/assets/products/t10-plus-2-online-inkjet-printer/hero.webp"
 heroAlt: "Dual-head online thermal inkjet printer for printing MFG and EXP dates together on packaging"
 keywords: "print MFG and EXP date together, MFG EXP date printer, two line date coding, manufacture expiry date printing, dual line inkjet printer"
 ---
@@ -32,7 +32,7 @@ TIJ print height is set by the cartridge and the number of print heads:
 
 Rule of thumb: if MFG and EXP both matter to the buyer, do not squeeze them into the smallest head to save a little money. Unreadable dates cause returns, and returns cost far more than the larger cartridge.
 
-![25.4 mm TIJ ink cartridge that prints MFG and EXP dates together in two clear lines](/assets/products/tij-cartridge-25-4mm/hero.png)
+![25.4 mm TIJ ink cartridge that prints MFG and EXP dates together in two clear lines](/assets/products/tij-cartridge-25-4mm/hero.webp)
 
 ## Setting the dates so they update themselves
 

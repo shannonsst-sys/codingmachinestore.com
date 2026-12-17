@@ -2,7 +2,7 @@
 title: "Coding Small Sachets and Single-Serve Packets: A Guide"
 description: "Coding machine for sachets: ribbon coder vs TIJ inkjet for small single-serve packets, print placement, film types and how to avoid smudged dates."
 pubDate: 2026-12-15
-heroImage: "/assets/products/hp-241b/hero.jpg"
+heroImage: "/assets/products/hp-241b/hero.webp"
 heroAlt: "HP-241B hot ribbon coder used as a coding machine for sachets and small single-serve packets"
 keywords: "coding machine for sachets, print date on sachets, single serve packet coding, sachet date coder, ribbon coder for sachets"
 ---
@@ -31,7 +31,7 @@ TIJ also comes in handheld and online forms. A handheld such as the [A5](/produc
 
 The trade-off is drying. Even quick-dry solvent ink needs a brief moment before packs rub together, so give coded sachets a short run of conveyor or a moment before they drop into a pile. Test on your actual film first — the same ink behaves differently on matte, glossy and foil laminates, as our guide to [printing on plastic bags](/blog/how-to-print-on-plastic-bags/) shows.
 
-![Hot ribbon print sample on flexible film showing a crisp date code on a small packet](/assets/products/print-samples/ribbon-film.png)
+![Hot ribbon print sample on flexible film showing a crisp date code on a small packet](/assets/products/print-samples/ribbon-film.webp)
 
 ## Where should the code go?
 

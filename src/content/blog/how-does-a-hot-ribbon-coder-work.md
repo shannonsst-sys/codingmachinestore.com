@@ -2,7 +2,7 @@
 title: "How Does a Hot Ribbon Coder Work? A Beginner's Explainer"
 description: "How does a hot ribbon coder work? Heated copper type, hot-stamping ribbon and a quick stamp — the beginner's guide to ribbon coding machines and when to use one."
 pubDate: 2026-12-12
-heroImage: "/assets/products/hp-241/hero.png"
+heroImage: "/assets/products/hp-241/hero.webp"
 heroAlt: "HP-241 hot ribbon coding machine showing the heated type head and ribbon path"
 keywords: "how does a hot ribbon coder work, hot ribbon coder, ribbon coding machine, hot stamping coder explained"
 ---
@@ -18,7 +18,7 @@ A hot ribbon coder is mechanically simple, which is exactly why it is reliable. 
 3. **Hot-stamping ribbon.** A thin film coated with coloured wax-resin, wound on a roll. The standard [SCF-900 ribbon](/products/hot-stamping-ribbon/) comes in 25, 30 and 35 mm widths on 100 m rolls, black as standard with other colours available on request. The ribbon passes between the hot type and the packaging.
 4. **The stamping mechanism.** Something has to press the type, ribbon and pack together with even pressure, then advance the ribbon so the next print uses a fresh section. That mechanism is what differs between manual, electric, pneumatic and packaging-line models.
 
-![SCF-900 hot stamping ribbon roll used in hot ribbon coding machines](/assets/products/hot-stamping-ribbon/hero.png)
+![SCF-900 hot stamping ribbon roll used in hot ribbon coding machines](/assets/products/hot-stamping-ribbon/hero.webp)
 
 ## One print, step by step
 

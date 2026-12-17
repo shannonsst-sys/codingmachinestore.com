@@ -2,7 +2,7 @@
 title: "How to Store TIJ Cartridges So They Don't Dry Out"
 description: "How to store TIJ cartridges correctly: caps, orientation, temperature, shelf life and first-print checks that stop nozzles drying out between runs."
 pubDate: 2026-12-14
-heroImage: "/assets/products/tij-cartridge-12-7mm/hero.png"
+heroImage: "/assets/products/tij-cartridge-12-7mm/hero.webp"
 heroAlt: "12.7 mm TIJ ink cartridge with protective cap for correct storage between print runs"
 keywords: "how to store TIJ cartridges, TIJ cartridge storage, ink cartridge dried out, cartridge shelf life, store inkjet cartridges"
 ---
@@ -37,7 +37,7 @@ Room temperature storage is what cartridges are made for. Do not store them besi
 
 Cartridges have a finite shelf life even sealed, and ink that is well past its date may print weakly or inconsistently. Buy quantities you will use within a sensible period, rotate stock so the oldest sealed cartridge is used first, and check the date marking when a delivery arrives. Our guide on [how long a TIJ cartridge lasts](/blog/how-long-does-a-tij-cartridge-last/) explains yield, so you can order spares against real consumption instead of guessing.
 
-![42 ml TIJ ink cartridge showing the printhead that must stay capped during storage](/assets/products/print-samples/tij-cartridge-42ml.png)
+![42 ml TIJ ink cartridge showing the printhead that must stay capped during storage](/assets/products/print-samples/tij-cartridge-42ml.webp)
 
 ## In the printer between runs
 

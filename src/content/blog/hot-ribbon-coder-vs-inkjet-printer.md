@@ -2,7 +2,7 @@
 title: "Hot Ribbon Coder vs Inkjet Printer: Which Prints Cheaper on Flexible Packaging?"
 description: "Hot ribbon coder vs inkjet printer: compare machine cost, cost per print, print quality and flexibility, and see which coder fits your bags, film and pouches."
 pubDate: 2026-11-23
-heroImage: "/assets/products/hp-241b/hero.jpg"
+heroImage: "/assets/products/hp-241b/hero.webp"
 heroAlt: "HP-241B electric hot ribbon coding machine for printing dates on flexible packaging"
 keywords: "hot ribbon coder vs inkjet printer, ribbon coder vs inkjet, hot stamping ribbon coder, ribbon coding machine cost"
 ---
@@ -25,7 +25,7 @@ An inkjet printer is a non-contact printer. Our inkjet range uses TIJ (thermal i
 
 The big difference is what it can print. Inkjet handles variable data: dates that change every day, batch codes, counters, logos, barcodes and QR codes, at 300–600 dpi. A [handheld TIJ printer](/category/inkjet-standalone/) like the A5 at $210 codes cartons, bags and pallets by hand, and an [online TIJ printer](/category/inkjet-packaging-line/) like the T6 at $230 mounts over a conveyor. One 42 ml cartridge prints 12.7 mm high; two heads side by side print 25.4 mm.
 
-![Ribbon print sample on a plastic bag](/assets/products/print-samples/ribbon-sample-bag.png)
+![Ribbon print sample on a plastic bag](/assets/products/print-samples/ribbon-sample-bag.webp)
 
 ## Hot ribbon coder vs inkjet printer: the comparison
 

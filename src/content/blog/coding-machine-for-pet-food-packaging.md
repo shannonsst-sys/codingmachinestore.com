@@ -2,7 +2,7 @@
 title: "Coding Machine for Pet Food Packaging: Bags and Cans"
 description: "Coding machine for pet food packaging: date and lot coding for dry food bags, wet food cans and treat pouches, ink choices and setups for small and large runs."
 pubDate: 2026-12-16
-heroImage: "/assets/products/t10-plus-online-inkjet-printer/hero.png"
+heroImage: "/assets/products/t10-plus-online-inkjet-printer/hero.webp"
 heroAlt: "Online TIJ inkjet coding machine for pet food packaging lines"
 keywords: "coding machine pet food packaging, date coding pet food bags, print expiry date pet food, pet food packaging coder"
 ---
@@ -31,7 +31,7 @@ A standalone unit such as the [HP-241B](/products/hp-241b/) suits hand-fed small
 
 If your treat pouches need a barcode, QR code or frequently changing messages, choose TIJ with solvent quick-dry ink instead, and give pouches a moment before they pile up so the print can dry.
 
-![Hot ribbon print sample on flexible film, similar to a date code on a pet treat pouch](/assets/products/print-samples/ribbon-film.png)
+![Hot ribbon print sample on flexible film, similar to a date code on a pet treat pouch](/assets/products/print-samples/ribbon-film.webp)
 
 ## Wet food cans and trays: curved, cold and damp
 

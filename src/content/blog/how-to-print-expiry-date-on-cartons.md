@@ -2,7 +2,7 @@
 title: "How to Print Expiry Dates on Cartons: A Buyer's Guide to Date Coding"
 description: "How to print expiry dates on cartons: choose the right coder, ink and print position, and avoid smudged or unreadable date codes on your boxes."
 pubDate: 2026-11-23
-heroImage: "/assets/products/print-samples/tij-carton-print.jpg"
+heroImage: "/assets/products/print-samples/tij-carton-print.webp"
 heroAlt: "Expiry date printed by a TIJ inkjet printer on a cardboard carton"
 keywords: "how to print expiry date on carton, expiry date printer for cartons, date coding machine for cartons, print date on cardboard box"
 ---
@@ -47,7 +47,7 @@ Pick a spot that survives handling: the side panel is usually better than the to
 
 On a conveyor, fix the print position with a guide rail or a sensor so every carton is coded in the same place. A code that wanders from carton to carton looks careless, and it slows down anyone checking the dates.
 
-![TIJ print sample on a carton](/assets/products/print-samples/tij-carton-print.jpg)
+![TIJ print sample on a carton](/assets/products/print-samples/tij-carton-print.webp)
 
 ## Step 5: Test before you commit
 

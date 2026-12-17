@@ -2,7 +2,7 @@
 title: "Solid Ink Roll Coder: How Ink-Wheel Coding Works and Where It Fits"
 description: "How a solid ink roll coder prints date and batch codes with a heated ink wheel: how it works, where it beats ribbon and inkjet, and which machine fits your job."
 pubDate: 2026-12-06
-heroImage: "/assets/products/my-380f/hero.png"
+heroImage: "/assets/products/my-380f/hero.webp"
 heroAlt: "MY-380F automatic solid ink roll coding machine with paging feeder"
 keywords: "solid ink roll coder, ink wheel coding machine, hot ink roll printer, MY-380F, ink roller coder, date coding machine"
 ---
@@ -27,7 +27,7 @@ Every coding technology has a job it wins. Ink-wheel coding wins on three things
 
 Our guide comparing [ink roller vs ribbon coders](/blog/ink-roller-vs-ribbon-coder/) covers the trade-offs in detail. The short version: choose ink-wheel when your message changes rarely, your packs are flat, and you want the lowest possible running cost. Choose inkjet when the message changes every batch or you need barcodes and QR codes — an ink wheel cannot print variable data or graphics.
 
-![Solid ink roll print sample on a paper bag](/assets/products/my-380f/print-sample-1.png)
+![Solid ink roll print sample on a paper bag](/assets/products/my-380f/print-sample-1.webp)
 
 ## The three machines: HP-280, LS-1100 and MY-380F
 

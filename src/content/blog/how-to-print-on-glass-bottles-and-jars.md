@@ -2,7 +2,7 @@
 title: "How to Print on Glass Bottles and Jars: Ink That Actually Sticks"
 description: "How to print on glass bottles and jars: solvent quick-dry ink, the right handheld or rotary TIJ printer, and the surface prep that keeps codes readable."
 pubDate: 2026-12-09
-heroImage: "/assets/products/rotary-inkjet-printer/hero.png"
+heroImage: "/assets/products/rotary-inkjet-printer/hero.webp"
 heroAlt: "Rotary inkjet printer for printing date codes on round glass bottles and jars"
 keywords: "print on glass bottles, print expiry date on glass jar, glass bottle date coding, inkjet printer for glass jars"
 ---
@@ -38,7 +38,7 @@ Our [TIJ ink cartridge guide](/blog/tij-ink-cartridge-guide/) explains the 12.7 
 
 **Jars on a conveyor:** an online printer mounted over the belt, triggered by a photoelectric sensor as each jar passes. The [T5](/products/t5-online-inkjet-printer/), [T6](/products/t6-online-inkjet-printer/) and [T9](/products/t9-online-inkjet-printer/) online printers all print on glass on a line, with a sensor and stand set included. Jars are easier than bottles on a line because they are wider and more stable — a jar rarely needs a guide rail to hold it upright, while a tall thin bottle often does.
 
-![A5C side-held handheld inkjet printer for printing on the side of glass bottles and jars](/assets/products/a5c-handheld-inkjet-printer/hero.png)
+![A5C side-held handheld inkjet printer for printing on the side of glass bottles and jars](/assets/products/a5c-handheld-inkjet-printer/hero.webp)
 
 ## Jars are easier than bottles — use that
 

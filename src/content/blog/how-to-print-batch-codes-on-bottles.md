@@ -2,7 +2,7 @@
 title: "How to Print Batch Codes on Bottles: Inkjet, Ribbon or Laser?"
 description: "How to print batch codes on bottles: TIJ inkjet wins for most bottlers — solvent ink, the right handheld or online printer, and how to handle curved glass and plastic."
 pubDate: 2026-11-25
-heroImage: "/assets/products/a5c-handheld-inkjet-printer/hero.png"
+heroImage: "/assets/products/a5c-handheld-inkjet-printer/hero.webp"
 heroAlt: "A5C side-held handheld inkjet printer for printing batch codes on the side of bottles"
 keywords: "how to print batch code on bottles, bottle date coding, print expiry date on glass bottle, inkjet printer for bottles"
 ---
@@ -33,7 +33,7 @@ A thermal inkjet (TIJ) printer is the most practical way to code bottles for sma
 
 Keep the message short and the print height at 12.7 mm unless you need more. A short code on the flattest part of the bottle — the shoulder or the label panel — prints cleaner than a long message wrapped around the curve.
 
-![Rotary inkjet printer for round bottles and jars](/assets/products/rotary-inkjet-printer/hero.png)
+![Rotary inkjet printer for round bottles and jars](/assets/products/rotary-inkjet-printer/hero.webp)
 
 ## Ribbon coders: right for bags, wrong for bottles
 

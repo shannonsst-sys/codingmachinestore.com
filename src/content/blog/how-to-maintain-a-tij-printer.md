@@ -2,7 +2,7 @@
 title: "How to Maintain a TIJ Printer: 5 Minutes a Week, No Downtime"
 description: "TIJ printer maintenance in plain English: weekly cartridge care, nozzle cleaning and storage habits that keep a thermal inkjet coder printing cleanly."
 pubDate: 2026-11-30
-heroImage: "/assets/products/tij-cartridge-12-7mm/hero.png"
+heroImage: "/assets/products/tij-cartridge-12-7mm/hero.webp"
 heroAlt: "TIJ ink cartridge 12.7 mm with printhead nozzles for a thermal inkjet coding printer"
 keywords: "TIJ printer maintenance, thermal inkjet printer maintenance, TIJ cartridge cleaning, how to maintain inkjet coder"
 ---

@@ -2,7 +2,7 @@
 title: "QR Code Traceability: One Product, One Code"
 description: "QR code traceability gives every product its own scannable code. How one-item-one-code works, what brands gain from it, and which TIJ printer prints it."
 pubDate: 2026-12-07
-heroImage: "/assets/products/t10-plus-online-inkjet-printer/hero.png"
+heroImage: "/assets/products/t10-plus-online-inkjet-printer/hero.webp"
 heroAlt: "T10-Plus online thermal inkjet printer printing variable QR codes on a packaging line"
 keywords: "QR code traceability packaging, one product one code, QR code anti-counterfeit, variable QR code printing, TIJ QR code printer"
 ---

@@ -287,7 +287,7 @@ quoteForm.addEventListener('submit', async (event) => {
   populateQuote();
   try {
     const response = await fetch(quoteForm.action, { method: 'POST', body: new FormData(quoteForm), headers: { Accept: 'application/json' } });
-    if (!response.ok) throw new Error('Formspree request failed');
+    if (!response.ok) throw new Error('Quote request failed');
     quoteForm.reset();
     success.hidden = false;
     showToast('Quote request sent');

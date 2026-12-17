@@ -2,7 +2,7 @@
 title: "Batch Code vs Expiry Date vs Lot Number: What Each Mark Means"
 description: "Batch code, expiry date and lot number look similar on a pack — but they mean different things, and retailers check each one. What to print, where, and why."
 pubDate: 2026-12-08
-heroImage: "/assets/products/print-samples/tij-carton-print.jpg"
+heroImage: "/assets/products/print-samples/tij-carton-print.webp"
 heroAlt: "Date code printed on a carton by a thermal inkjet printer"
 keywords: "batch code vs expiry date, lot number vs batch code, MFG EXP LOT meaning, batch code printing, expiry date printer"
 ---
@@ -29,7 +29,7 @@ A typical batch code is short: a date plus a run number, such as 20261208-A, or 
 
 This is also where the difference between "batch" and "lot" matters, and mostly it does not: the two words mean the same thing in practice, and different industries and countries simply prefer one term. Food and pharma tend to say "batch"; electronics and hardware tend to say "lot". Use the term your buyer uses, and keep it consistent across your packaging, your invoices and your records.
 
-![Ribbon coder printing a batch code on a plastic bag](/assets/products/print-samples/ribbon-sample-bag.png)
+![Ribbon coder printing a batch code on a plastic bag](/assets/products/print-samples/ribbon-sample-bag.webp)
 
 ## Why all three marks usually appear together
 

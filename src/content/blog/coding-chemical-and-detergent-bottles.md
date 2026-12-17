@@ -2,7 +2,7 @@
 title: "Coding Chemical and Detergent Bottles: Ink That Lasts"
 description: "How to print batch and expiry codes on chemical and detergent bottles: solvent ink for HDPE, resisting splashes and cleaners, handheld vs online TIJ setup."
 pubDate: 2026-12-13
-heroImage: "/assets/products/t9-online-inkjet-printer/hero.png"
+heroImage: "/assets/products/t9-online-inkjet-printer/hero.webp"
 heroAlt: "T9 online thermal inkjet printer for coding chemical and detergent bottles on a filling line"
 keywords: "print on chemical bottles, coding detergent bottles, inkjet printer for HDPE bottles, batch code chemical packaging, solvent ink bottles"
 ---
@@ -27,7 +27,7 @@ Our thermal inkjet (TIJ) printers run on 42 ml cartridges with the printhead bui
 
 One honest caution: "solvent-resistant" is not an absolute. A code that survives detergent splashes may still be attacked by a strong solvent product, and no ink supplier can promise adhesion on every plastic formulation. That is why the test below matters more than any brochure claim — including ours.
 
-![12.7 mm TIJ solvent quick-dry ink cartridge for printing batch codes on HDPE chemical bottles](/assets/products/tij-cartridge-12-7mm/hero.png)
+![12.7 mm TIJ solvent quick-dry ink cartridge for printing batch codes on HDPE chemical bottles](/assets/products/tij-cartridge-12-7mm/hero.webp)
 
 ## Handheld or online: matching the printer to the line
 

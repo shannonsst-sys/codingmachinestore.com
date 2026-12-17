@@ -2,7 +2,7 @@
 title: "Handheld Inkjet Printer Battery Life: Prints per Charge"
 description: "Handheld inkjet printer battery life explained: what decides prints per charge, how long a charge really lasts, and charging habits that avoid downtime."
 pubDate: 2026-12-11
-heroImage: "/assets/products/a5-handheld-inkjet-printer/hero.png"
+heroImage: "/assets/products/a5-handheld-inkjet-printer/hero.webp"
 heroAlt: "A5 handheld inkjet printer with rechargeable lithium battery for date and batch coding"
 keywords: "handheld inkjet printer battery life, prints per charge, handheld coder battery, rechargeable inkjet printer"
 ---
@@ -27,7 +27,7 @@ Most handhelds in our range — the [A3](/products/a3-handheld-inkjet-printer/),
 
 For the larger handhelds we do not publish a prints-per-charge number, because we cannot measure your message, your density setting or your screen habits from here. What we can say is how to plan: if your coding happens in batches with gaps between them, screen and standby dominate, and any of these machines will normally cover a working day on one charge. If you print continuously, pack after pack with no pause, plan a top-up charge at a break or keep a second machine in rotation — that pattern is also the point where an online printer starts to make sense, as our [handheld vs online guide](/blog/handheld-vs-online-inkjet-printer/) explains. Some handhelds, such as the [T-L Handheld TIJ Inkjet Printer](/products/t-l-handheld-inkjet-printer/), are quoted to order, so ask us to confirm the battery specification with the factory as part of the quote.
 
-![M70 mini handheld inkjet printer — small body, low power draw, rated over 8 hours of continuous printing](/assets/products/m70-mini-inkjet-printer/hero.png)
+![M70 mini handheld inkjet printer — small body, low power draw, rated over 8 hours of continuous printing](/assets/products/m70-mini-inkjet-printer/hero.webp)
 
 ## Five habits that stretch a charge
 

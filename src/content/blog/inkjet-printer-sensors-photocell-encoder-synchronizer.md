@@ -2,7 +2,7 @@
 title: "Photocells, Encoders and Synchronizers in Online Coding"
 description: "Inkjet printer sensor guide: how photocells, encoders and synchronizers trigger online coders and keep prints sharp at any line speed."
 pubDate: 2026-12-15
-heroImage: "/assets/products/t10-plus-online-inkjet-printer/hero.png"
+heroImage: "/assets/products/t10-plus-online-inkjet-printer/hero.webp"
 heroAlt: "T10-Plus online inkjet printer with photocell sensor and encoder for conveyor coding"
 keywords: "inkjet printer sensor, photocell encoder synchronizer, online inkjet printer trigger, conveyor coding sensor, print position sensor"
 ---
@@ -31,7 +31,7 @@ Encoders matter most on variable-speed lines, long conveyors where belt speed dr
 
 The practical point for buyers: ask whether the quoted online printer includes photocell and encoder inputs, and whether the sensors themselves are in the box. A head-only price that excludes sensors, brackets and cables is not comparable with a complete kit. Our article on [adding date coding to an existing packaging line](/blog/how-to-add-date-coding-to-existing-packaging-line/) lists the mounting and signal questions to settle before ordering.
 
-![TIJ date code printed on a carton by an online inkjet printer triggered by a photocell sensor](/assets/products/print-samples/tij-carton-print.jpg)
+![TIJ date code printed on a carton by an online inkjet printer triggered by a photocell sensor](/assets/products/print-samples/tij-carton-print.webp)
 
 ## Which sensors does your line actually need?
 

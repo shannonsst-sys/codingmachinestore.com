@@ -88,6 +88,6 @@ export default function QuoteForm() {
     <label><span>Products and requirements</span><textarea name="message" rows={5} placeholder="Tell us what you need to print, the packaging material, quantity and any compatibility questions." defaultValue={selectedProducts === 'No products selected yet.' ? '' : selectedProducts} /></label>
     {error && <p className="quote-form-error" role="alert">{error}</p>}
     <button className="button button-dark" type="submit" disabled={sending}>{sending ? 'Sending…' : <>Send quote request <span>↗</span></>}</button>
-    <p className="quote-form-note">This form is handled by Formspree. Email is required so we can reply; WhatsApp is optional. Shipping is calculated separately after receiving your address.</p>
+    <p className="quote-form-note">Email is required so we can reply to this quote form. WhatsApp is optional. Shipping is calculated separately after we receive your address.</p>
   </form>;
 }

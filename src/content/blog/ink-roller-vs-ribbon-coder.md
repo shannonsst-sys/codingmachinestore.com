@@ -2,7 +2,7 @@
 title: "Ink Roller vs Ribbon Coder: Which Is Better for Paper Bags and Labels?"
 description: "Ink roller vs ribbon coder for paper bags and labels: how each prints, what it costs per print, which surfaces each handles, and which machine to choose — MY-380F, HP-280, LS-1100 or HP-241."
 pubDate: 2026-11-27
-heroImage: "/assets/products/my-380f/hero.png"
+heroImage: "/assets/products/my-380f/hero.webp"
 heroAlt: "MY-380F automatic solid ink roll coding machine printing dates on paper bags"
 keywords: "ink roller vs ribbon coder, solid ink roll coder, hot ribbon coder, paper bag date coding machine, label coding machine"
 ---
@@ -55,7 +55,7 @@ If your volume is the deciding factor: for hand-fed paper bags at a packing tabl
 - **A mix of paper and film:** the ribbon coder covers both, and the ribbon is cheap enough that running it on paper costs almost nothing extra.
 - **Barcodes, QR codes or a different message on every bag:** neither — you need a TIJ inkjet printer, which prints variable data. Our [TIJ vs CIJ guide](/blog/tij-vs-cij-inkjet-printer/) explains the options.
 
-![HP-241 hot ribbon coder printing batch codes on flexible packaging](/assets/products/hp-241/hero.png)
+![HP-241 hot ribbon coder printing batch codes on flexible packaging](/assets/products/hp-241/hero.webp)
 
 ## A note on changing the message
 

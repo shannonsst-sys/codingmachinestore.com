@@ -2,7 +2,7 @@
 title: "Coding Stand-Up Pouches Without Smudging: A Buyer's Guide"
 description: "How to print date and batch codes on stand-up pouches and flexible film without smudging: solvent quick-dry ink, ribbon coders, and where to place the code."
 pubDate: 2026-12-11
-heroImage: "/assets/products/print-samples/ribbon-film.png"
+heroImage: "/assets/products/print-samples/ribbon-film.webp"
 heroAlt: "Date code printed on flexible film packaging with a hot ribbon coder"
 keywords: "print on stand-up pouches, coding flexible film, date code on pouches, pouch coding machine"
 ---
@@ -35,7 +35,7 @@ The older technology still earns its place on pouches. A hot ribbon coder presse
 
 Choose ribbon when your message is fixed for long runs — the same date format, changed by swapping type characters — and when the lowest cost per print matters most. A ribbon roll is cheap and each print uses a tiny length of it; our [hot stamping ribbon guide](/blog/hot-stamping-ribbon-guide/) covers widths, colours and when to replace the roll. Choose TIJ when the message changes often, when you need barcodes or QR codes, or when dates must update automatically. Our [hot ribbon vs inkjet comparison](/blog/hot-ribbon-coder-vs-inkjet-printer/) works through the cost-per-print maths for flexible packaging.
 
-![Hot ribbon coder print sample on a bag — dry transfer mark that cannot smudge on film](/assets/products/print-samples/ribbon-sample-bag.png)
+![Hot ribbon coder print sample on a bag — dry transfer mark that cannot smudge on film](/assets/products/print-samples/ribbon-sample-bag.webp)
 
 ## Where to put the code on a pouch
 

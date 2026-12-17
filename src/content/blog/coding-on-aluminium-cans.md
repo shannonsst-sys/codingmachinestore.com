@@ -2,7 +2,7 @@
 title: "Coding on Aluminium Cans: Curved Surfaces, Fast Lines"
 description: "Coding on aluminium cans: solvent ink that grips bare metal, the right online TIJ printer for fast lines, and how to keep codes readable on curved cans."
 pubDate: 2026-12-09
-heroImage: "/assets/products/t-4-handheld-inkjet-printer/hero.png"
+heroImage: "/assets/products/t-4-handheld-inkjet-printer/hero.webp"
 heroAlt: "T-4 four-head handheld inkjet printer for tall multi-line coding on aluminium cans"
 keywords: "print on aluminium cans, aluminium can date coding, beverage can coding machine, code on metal cans"
 ---
@@ -38,7 +38,7 @@ Cans on a line need an **online TIJ printer** — mounted over the conveyor, tri
 
 A handheld printer has its place — sampling, rework, or coding a few cans off the line — and the [A5C side-held printer](/products/a5c-handheld-inkjet-printer/) is the best of them for can sides, since its side grip prints on the side of a round can without twisting your wrist. But a handheld cannot keep pace with a canning line, so do not buy one as your main line coder.
 
-![T9 online inkjet printer mounted over a conveyor for coding cans at line speed](/assets/products/t9-online-inkjet-printer/hero.png)
+![T9 online inkjet printer mounted over a conveyor for coding cans at line speed](/assets/products/t9-online-inkjet-printer/hero.webp)
 
 ## Five practical tips for clean can codes
 

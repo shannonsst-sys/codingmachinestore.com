@@ -2,7 +2,7 @@
 title: "How to Print QR Codes on Packaging That Actually Scan"
 description: "How to print QR codes on packaging that scan first time, every time: the right printer, code size, quiet zone, ink and surface match, plus a pre-shipment test checklist."
 pubDate: 2026-11-28
-heroImage: "/assets/products/a5-handheld-inkjet-printer/hero.png"
+heroImage: "/assets/products/a5-handheld-inkjet-printer/hero.webp"
 heroAlt: "A5 handheld thermal inkjet printer printing QR codes, batch numbers and dates on cartons"
 keywords: "how to print QR codes on packaging, QR code printing machine, TIJ QR code printer, print QR code on carton, QR code not scanning"
 ---
@@ -60,7 +60,7 @@ If you print a different code on every pack — serial numbers or one-item-one-c
 - **Printing on a curved or wrinkled surface**, such as a slack film bag, where the modules distort.
 - **Never testing with a real phone** before the full run.
 
-![TIJ inkjet printer printing a QR code and batch information on a carton](/assets/products/print-samples/tij-carton-print.jpg)
+![TIJ inkjet printer printing a QR code and batch information on a carton](/assets/products/print-samples/tij-carton-print.webp)
 
 ## Which machine should you buy?
 

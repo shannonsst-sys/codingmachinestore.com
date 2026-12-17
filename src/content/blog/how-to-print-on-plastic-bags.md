@@ -2,7 +2,7 @@
 title: "How to Print on Plastic Bags: Ink, Adhesion and Smudge Problems Solved"
 description: "Printing on plastic bags fails for one reason: the wrong ink. Solvent quick-dry TIJ ink, ribbon coders for film, adhesion tests and drying tips — so the date stays readable."
 pubDate: 2026-11-30
-heroImage: "/assets/products/hp-241b/hero.jpg"
+heroImage: "/assets/products/hp-241b/hero.webp"
 heroAlt: "HP-241B electric hot ribbon coding machine for printing dates and batch codes on plastic bags and film"
 keywords: "how to print on plastic bags, print date on plastic bag, plastic bag coding machine, print expiry date on poly bag, inkjet printing on plastic film"
 ---
@@ -35,7 +35,7 @@ The [HP-241B electric ribbon coder](/products/hp-241b/) is the entry model for t
 
 The trade-off is fixed type: a ribbon coder cannot print a different code on every bag. If you need variable data — a new serial number, a QR code, a changing date — you need the TIJ printer instead.
 
-![Hot ribbon coder printing a date code on a plastic film bag](/assets/products/print-samples/ribbon-plastic.png)
+![Hot ribbon coder printing a date code on a plastic film bag](/assets/products/print-samples/ribbon-plastic.webp)
 
 ## The adhesion test: do this before you buy
 
