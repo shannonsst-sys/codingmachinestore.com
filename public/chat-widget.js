@@ -106,7 +106,13 @@
   // the chat never sits silent while the real reply is being written.
   var ackVisible = false;
   var ackTimer = null;
-  var ACK_TEXT = "Thanks! I'm checking the best machine for you — I'll reply here in about a minute.";
+  var copy = {};
+  try {
+    copy = JSON.parse((document.getElementById('cms-chat-copy') || {}).textContent || '{}');
+  } catch (e) {
+    copy = {};
+  }
+  var ACK_TEXT = copy.ack || "Thanks! I'm checking the best machine for you — I'll reply here in about a minute.";
   // Contact fields stay out of the way while chatting. They appear when the
   // visitor asks for them (the "Leave your contact" button) or when the
   // agent ends the session (closed flag from the thread), so the store can
@@ -114,8 +120,7 @@
   var detailsOpen = false;
   var sessionClosed = false;
 
-  var GREETING =
-    "Hi there! This is the Coding Machine Store team. Tell me what you need to print on — cartons, bottles, bags, film? — and how many you need, and I'll point you to the right machine and price.";
+  var GREETING = copy.greeting || "Hi there! This is the Coding Machine Store team. Tell me what you need to print on — cartons, bottles, bags, film? — and how many you need, and I'll point you to the right machine and price.";
 
   function showError(msg) {
     errorEl.textContent = '';
@@ -124,7 +129,7 @@
     link.href = WHATSAPP_URL;
     link.target = '_blank';
     link.rel = 'noreferrer';
-    link.textContent = 'Chat on WhatsApp instead';
+    link.textContent = copy.whatsappInstead || 'Chat on WhatsApp instead';
     errorEl.appendChild(link);
     errorEl.hidden = false;
   }
@@ -136,8 +141,9 @@
     if (contact && contact.name && contact.contact) {
       detailsEl.hidden = true;
       leaveContactBtn.hidden = true;
-      identityBtn.textContent =
-        'Chatting as ' + contact.name + ' (' + contact.contact + ') · Change';
+      identityBtn.textContent = (copy.chattingAs || 'Chatting as {name} ({contact}) · Change')
+        .replace('{name}', contact.name)
+        .replace('{contact}', contact.contact);
       identityBtn.hidden = false;
     } else if (detailsOpen || sessionClosed) {
       detailsEl.hidden = false;
@@ -221,11 +227,11 @@
         }),
       });
     } catch (e) {
-      showError('The message could not be sent. Please check your connection or');
+      showError(copy.fail || 'The message could not be sent. Please check your connection or');
       return false;
     }
     if (!res.ok) {
-      showError('The message could not be sent right now. Please try again or');
+      showError(copy.failNow || 'The message could not be sent right now. Please try again or');
       return false;
     }
     // Use the server timestamp for the local copy, so it matches the copy

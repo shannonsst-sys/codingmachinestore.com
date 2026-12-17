@@ -1,42 +1,163 @@
 ---
 import '../styles/global.css';
 import CartIsland from '../components/CartIsland';
-const { whatsappUrl = 'https://wa.me/8618702620038', title = 'Coding Machine Store', description = 'Industrial coding machines for single-unit orders and packaging lines. 110 V and 220 V. Shipping quoted worldwide.', image = '/assets/generated/packaging-line-hero.webp', ogType = 'website' } = Astro.props;
-const canonicalUrl = 'https://codingmachinestore.com' + Astro.url.pathname;
-const ogImageUrl = image.startsWith('http') ? image : 'https://codingmachinestore.com' + image;
+import { absoluteUrl, alternatesFor, LOCALE_META, LOCALES, localePath, splitLocale, switchTarget } from '../i18n/config';
+import { useUi } from '../i18n/ui';
+
+const {
+  whatsappUrl = 'https://wa.me/8618702620038',
+  title = 'Coding Machine Store',
+  description = 'Industrial coding machines for single-unit orders and packaging lines. 110 V and 220 V. Shipping quoted worldwide.',
+  image = '/assets/generated/packaging-line-hero.webp',
+  ogType = 'website',
+} = Astro.props;
+
+const { locale } = splitLocale(Astro.url.pathname);
+const meta = LOCALE_META[locale];
+const t = useUi(locale);
+const href = (path: string) => localePath(locale, path);
+const quoteHref = `${href('/')}#quote`;
+const canonicalUrl = absoluteUrl(localePath(locale, splitLocale(Astro.url.pathname).bare));
+const ogImageUrl = image.startsWith('http') ? image : absoluteUrl(image);
+const alternates = alternatesFor(Astro.url.pathname);
+const chatCopy = JSON.stringify({
+  greeting: t.chat.greeting,
+  ack: t.chat.ack,
+  whatsappInstead: t.chat.whatsappInstead,
+  chattingAs: t.chat.chattingAs,
+  fail: t.chat.fail,
+  failNow: t.chat.failNow,
+}).replace(/</g, '\\u003c');
+const languages = LOCALES.map((code) => ({
+  code,
+  native: LOCALE_META[code].native,
+  href: switchTarget(code, Astro.url.pathname),
+  current: code === locale,
+}));
 ---
 <!doctype html>
-<html lang="en">
-    <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="description" content={description} /><meta name="author" content="M. H. S. City" /><link rel="canonical" href={canonicalUrl} /><meta property="og:site_name" content="Coding Machine Store" /><meta property="og:type" content={ogType} /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonicalUrl} /><meta property="og:image" content={ogImageUrl} /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={ogImageUrl} /><link rel="icon" href="/favicon.svg" /><title>{title}</title></head>
+<html lang={meta.htmlLang} dir={meta.dir}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="author" content="M. H. S. City" />
+    <link rel="canonical" href={canonicalUrl} />
+    {alternates.map((alternate) => <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />)}
+    <meta property="og:site_name" content="Coding Machine Store" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content={meta.hreflang} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <link rel="icon" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
   <body id="top">
     <div class="site-chrome">
-    <div class="utility-bar" aria-label="Store assurances"><span>110 V &amp; 220 V global voltage</span><span>Worldwide express &amp; freight</span><span>Long-term consumables &amp; spares</span><span>Direct technical support</span></div>
-    <header class="site-header"><a class="brand" href="/">CODING<span>MACHINE</span>STORE</a><nav class="main-nav" aria-label="Main navigation"><a href="/">Home</a><div class="nav-menu"><a class="nav-menu-trigger" href="/products/">Products</a><div class="nav-menu-panel"><a class="nav-product-link" href="/category/ribbon-coding-machines/">Ribbon Coding Machine</a><a class="nav-subitem" href="/category/ribbon-standalone/">Standalone use</a><a class="nav-subitem" href="/category/ribbon-packaging-line/">Packaging line</a><a class="nav-product-link" href="/category/ink-wheel-coders/">Ink Roller Coding Machine</a><a class="nav-subitem" href="/category/ink-roller-standalone/">Standalone use</a><a class="nav-subitem" href="/category/ink-roller-packaging-line/">Packaging line</a><a class="nav-product-link" href="/category/inkjet-printers/">Inkjet Printer</a><a class="nav-subitem" href="/category/inkjet-standalone/">Standalone use</a><a class="nav-subitem" href="/category/inkjet-packaging-line/">Packaging line</a></div></div><div class="nav-menu"><a class="nav-menu-trigger" href="/category/consumables/">Consumables</a><div class="nav-menu-panel"><a class="nav-product-link" href="/category/ribbon-consumables/">Ribbon Coding Machine</a><a class="nav-subitem" href="/category/ribbon-machine-parts/">Machine part</a><a class="nav-subitem" href="/category/ribbon-supplies/">Ribbon</a><a class="nav-product-link" href="/category/ink-roller-consumables/">Ink Roller Coding Machine</a><a class="nav-subitem" href="/category/ink-roller-machine-parts/">Machine part</a><a class="nav-subitem" href="/category/ink-roller-supplies/">Ink roller</a><a class="nav-product-link" href="/category/inkjet-consumables/">Inkjet Printer</a><a class="nav-subitem" href="/category/cartridges/">Cartridge</a></div></div><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav><CartIsland client:load /></header>
+      <div class="utility-bar" aria-label={t.utility.label}>
+        <span>{t.utility.voltage}</span>
+        <span>{t.utility.freight}</span>
+        <span>{t.utility.spares}</span>
+        <span>{t.utility.support}</span>
+      </div>
+      <header class="site-header">
+        <a class="brand" href={href('/')}>CODING<span>MACHINE</span>STORE</a>
+        <nav class="main-nav" aria-label={t.nav.main}>
+          <a href={href('/')}>{t.nav.home}</a>
+          <div class="nav-menu">
+            <a class="nav-menu-trigger" href={href('/products/')}>{t.nav.products}</a>
+            <div class="nav-menu-panel">
+              <a class="nav-product-link" href={href('/category/ribbon-coding-machines/')}>{t.nav.ribbon}</a>
+              <a class="nav-subitem" href={href('/category/ribbon-standalone/')}>{t.nav.standalone}</a>
+              <a class="nav-subitem" href={href('/category/ribbon-packaging-line/')}>{t.nav.line}</a>
+              <a class="nav-product-link" href={href('/category/ink-wheel-coders/')}>{t.nav.ink}</a>
+              <a class="nav-subitem" href={href('/category/ink-roller-standalone/')}>{t.nav.standalone}</a>
+              <a class="nav-subitem" href={href('/category/ink-roller-packaging-line/')}>{t.nav.line}</a>
+              <a class="nav-product-link" href={href('/category/inkjet-printers/')}>{t.nav.inkjet}</a>
+              <a class="nav-subitem" href={href('/category/inkjet-standalone/')}>{t.nav.standalone}</a>
+              <a class="nav-subitem" href={href('/category/inkjet-packaging-line/')}>{t.nav.line}</a>
+            </div>
+          </div>
+          <div class="nav-menu">
+            <a class="nav-menu-trigger" href={href('/category/consumables/')}>{t.nav.consumables}</a>
+            <div class="nav-menu-panel">
+              <a class="nav-product-link" href={href('/category/ribbon-consumables/')}>{t.nav.ribbon}</a>
+              <a class="nav-subitem" href={href('/category/ribbon-machine-parts/')}>{t.nav.machinePart}</a>
+              <a class="nav-subitem" href={href('/category/ribbon-supplies/')}>{t.nav.ribbonSupply}</a>
+              <a class="nav-product-link" href={href('/category/ink-roller-consumables/')}>{t.nav.ink}</a>
+              <a class="nav-subitem" href={href('/category/ink-roller-machine-parts/')}>{t.nav.machinePart}</a>
+              <a class="nav-subitem" href={href('/category/ink-roller-supplies/')}>{t.nav.inkRoller}</a>
+              <a class="nav-product-link" href={href('/category/inkjet-consumables/')}>{t.nav.inkjet}</a>
+              <a class="nav-subitem" href={href('/category/cartridges/')}>{t.nav.cartridge}</a>
+            </div>
+          </div>
+          <a href="/blog/">{t.nav.blog}</a>
+          <a href={href('/about/')}>{t.nav.about}</a>
+          <a href={href('/contact/')}>{t.nav.contact}</a>
+          <div class="lang-mobile" aria-label={t.nav.language}>
+            {languages.map((language) => <a href={language.href} lang={LOCALE_META[language.code].htmlLang} hreflang={LOCALE_META[language.code].hreflang} aria-current={language.current ? 'page' : undefined}>{language.native}</a>)}
+          </div>
+        </nav>
+        <details class="lang-switch">
+          <summary aria-label={t.nav.language}>{meta.native}</summary>
+          <ul>
+            {languages.map((language) => <li><a href={language.href} lang={LOCALE_META[language.code].htmlLang} hreflang={LOCALE_META[language.code].hreflang} aria-current={language.current ? 'page' : undefined}>{language.native}</a></li>)}
+          </ul>
+        </details>
+        <CartIsland client:load quoteHref={quoteHref} labels={t.cart} />
+      </header>
     </div>
     <main><slot /></main>
-    <footer class="site-footer"><div class="footer-company"><span class="eyebrow">Company</span><strong>M. H. S. City</strong><p>Coding machines, consumables and spare parts for packers and resellers.</p><address>C12-2, No. 66 Tingchao Road, Shangwang Street,<br />Ruian City, Wenzhou, Zhejiang Province, 325200,<br />China</address></div><div class="footer-contact"><a href="mailto:info@codingmachinestore.com">info@codingmachinestore.com</a><a href={whatsappUrl}>WhatsApp +86 187 0262 0038</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/return-policy/">Return Policy</a><a href="/shipping-policy/">Shipping Policy</a></div></footer>
-    <div class="floating-actions" aria-label="Quick actions"><button class="chat-float" type="button" data-chat-toggle aria-label="Chat with us" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4V4z" /></svg><span class="chat-badge" hidden>1</span></button><CartIsland client:load floating /><a class="whatsapp-float" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8a9.1 9.1 0 0 0-7.86 13.68L3 21l4.7-1.18A9.1 9.1 0 1 0 12 2.8Zm0 16.55a7.43 7.43 0 0 1-3.79-1.04l-.27-.16-2.79.7.72-2.72-.18-.28A7.42 7.42 0 1 1 12 19.35Zm4.08-5.56c-.22-.11-1.3-.64-1.5-.71-.2-.08-.35-.11-.5.11-.15.22-.57.71-.7.85-.13.15-.26.16-.48.05-.22-.11-.93-.34-1.77-1.09-.65-.58-1.09-1.3-1.22-1.52-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.39.11-.13.15-.22.22-.37.07-.15.04-.28-.02-.39-.06-.11-.5-1.2-.68-1.64-.18-.43-.36-.37-.5-.38h-.43c-.15 0-.39.06-.59.28-.2.22-.78.76-.78 1.85s.8 2.15.91 2.3c.11.15 1.57 2.4 3.8 3.36.53.23.94.37 1.26.47.53.17 1.01.15 1.39.09.42-.06 1.3-.53 1.48-1.05.18-.52.18-.97.13-1.06-.06-.1-.2-.15-.42-.26Z" /></svg></a><a class="back-top" href="#top" aria-label="Back to top">↑</a></div>
+    <footer class="site-footer">
+      <div class="footer-company">
+        <span class="eyebrow">{t.footer.company}</span>
+        <strong>M. H. S. City</strong>
+        <p>{t.footer.blurb}</p>
+        <address>C12-2, No. 66 Tingchao Road, Shangwang Street,<br />Ruian City, Wenzhou, Zhejiang Province, 325200,<br />China</address>
+      </div>
+      <div class="footer-contact">
+        <a href="mailto:info@codingmachinestore.com">info@codingmachinestore.com</a>
+        <a href={whatsappUrl}>{t.footer.whatsapp}</a>
+        <a href={href('/about/')}>{t.footer.about}</a>
+        <a href={href('/contact/')}>{t.footer.contact}</a>
+        <a href={href('/return-policy/')}>{t.footer.returns}</a>
+        <a href={href('/shipping-policy/')}>{t.footer.shipping}</a>
+      </div>
+    </footer>
+    <div class="floating-actions" aria-label={t.float.actions}>
+      <button class="chat-float" type="button" data-chat-toggle aria-label={t.float.chat} aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4V4z" /></svg><span class="chat-badge" hidden>1</span></button>
+      <CartIsland client:load floating quoteHref={quoteHref} labels={t.cart} />
+      <a class="whatsapp-float" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label={t.float.whatsapp}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8a9.1 9.1 0 0 0-7.86 13.68L3 21l4.7-1.18A9.1 9.1 0 1 0 12 2.8Zm0 16.55a7.43 7.43 0 0 1-3.79-1.04l-.27-.16-2.79.7.72-2.72-.18-.28A7.42 7.42 0 1 1 12 19.35Zm4.08-5.56c-.22-.11-1.3-.64-1.5-.71-.2-.08-.35-.11-.5.11-.15.22-.57.71-.7.85-.13.15-.26.16-.48.05-.22-.11-.93-.34-1.77-1.09-.65-.58-1.09-1.3-1.22-1.52-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.39.11-.13.15-.22.22-.37.07-.15.04-.28-.02-.39-.06-.11-.5-1.2-.68-1.64-.18-.43-.36-.37-.5-.38h-.43c-.15 0-.39.06-.59.28-.2.22-.78.76-.78 1.85s.8 2.15.91 2.3c.11.15 1.57 2.4 3.8 3.36.53.23.94.37 1.26.47.53.17 1.01.15 1.39.09.42-.06 1.3-.53 1.48-1.05.18-.52.18-.97.13-1.06-.06-.1-.2-.15-.42-.26Z" /></svg></a>
+      <a class="back-top" href="#top" aria-label={t.float.top}>↑</a>
+    </div>
     <button type="button" class="chat-toast" id="cms-chat-toast" hidden><strong>Coding Machine Store</strong><span id="cms-chat-toast-text"></span></button>
-    <section class="chat-panel" id="cms-chat-panel" aria-label="Live chat with Coding Machine Store" hidden>
-      <header class="chat-header"><div><strong>Chat with us</strong><span>Online · typically replies within a few minutes</span></div><div class="chat-header-actions"><button type="button" class="chat-new" id="cms-chat-new" title="Start a new chat" hidden>New chat</button><button type="button" class="chat-close" aria-label="Close chat">×</button></div></header>
+    <section class="chat-panel" id="cms-chat-panel" aria-label={t.chat.panel} hidden>
+      <header class="chat-header"><div><strong>{t.chat.title}</strong><span>{t.chat.status}</span></div><div class="chat-header-actions"><button type="button" class="chat-new" id="cms-chat-new" title={t.chat.newChat} hidden>{t.chat.newChat}</button><button type="button" class="chat-close" aria-label={t.chat.close}>×</button></div></header>
       <div class="chat-messages" id="cms-chat-messages" aria-live="polite"></div>
       <div class="chat-chips" id="cms-chat-chips">
-        <button type="button" data-chip="I need a printer for cartons and boxes">Printer for cartons</button>
-        <button type="button" data-chip="What is the price of a TIJ cartridge?">TIJ cartridge price</button>
-        <button type="button" data-chip="How much is shipping to my country?">Shipping cost</button>
+        <button type="button" data-chip={t.chat.chipCartonsMsg}>{t.chat.chipCartons}</button>
+        <button type="button" data-chip={t.chat.chipTijMsg}>{t.chat.chipTij}</button>
+        <button type="button" data-chip={t.chat.chipShipMsg}>{t.chat.chipShip}</button>
       </div>
       <form class="chat-composer" id="cms-chat-form">
-        <button type="button" class="chat-leave-contact" id="cms-chat-leave-contact" hidden>Leave your WhatsApp or email for a quote</button>
+        <button type="button" class="chat-leave-contact" id="cms-chat-leave-contact" hidden>{t.chat.leave}</button>
         <div class="chat-details" id="cms-chat-details" hidden>
-          <input name="chat-name" type="text" placeholder="Your name" autocomplete="name" />
-          <input name="chat-contact" type="text" placeholder="WhatsApp or email" autocomplete="email" />
-          <p>Leave your WhatsApp or email so we can send you prices and quotes.</p>
+          <input name="chat-name" type="text" placeholder={t.chat.name} autocomplete="name" />
+          <input name="chat-contact" type="text" placeholder={t.chat.contact} autocomplete="email" />
+          <p>{t.chat.hint}</p>
         </div>
         <button type="button" class="chat-identity" id="cms-chat-identity" hidden></button>
-        <div class="chat-composer-row"><input name="chat-message" type="text" placeholder="Type your message…" autocomplete="off" /><button type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-8.5 18-2.5-7.5L3 11.5Z" /><path d="M21 3 10 13.5" /></svg></button></div>
+        <div class="chat-composer-row"><input name="chat-message" type="text" placeholder={t.chat.placeholder} autocomplete="off" /><button type="submit" aria-label={t.chat.send}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-8.5 18-2.5-7.5L3 11.5Z" /><path d="M21 3 10 13.5" /></svg></button></div>
       </form>
       <p class="chat-error" id="cms-chat-error" role="alert" hidden></p>
     </section>
+    <script id="cms-chat-copy" type="application/json" is:inline set:html={chatCopy}></script>
     <script src="/chat-widget.js" defer></script>
   </body>
 </html>

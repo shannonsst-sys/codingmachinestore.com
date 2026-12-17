@@ -1,0 +1,10 @@
+---
+import ThanksPage from '../../views/ThanksPage.astro';
+import { isLocale, TRANSLATED_LOCALES } from '../../i18n/config';
+export function getStaticPaths() {
+  return TRANSLATED_LOCALES.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang;
+if (!isLocale(lang) || lang === 'en') throw new Error('Unsupported locale');
+---
+<ThanksPage locale={lang} />

@@ -1,38 +1,9 @@
 ---
-import SiteLayout from '../../layouts/SiteLayout.astro';
-import { categories, getChildren } from '../../data/categories';
-import { products } from '../../data/products';
-
-export function getStaticPaths() { return categories.map((category) => ({ params: { slug: category.slug }, props: { category } })); }
+import CategoryPage from '../../views/CategoryPage.astro';
+import { categories } from '../../data/categories';
+export function getStaticPaths() {
+  return categories.map((category) => ({ params: { slug: category.slug }, props: { category } }));
+}
 const { category } = Astro.props;
-const children = getChildren(category.slug);
-const childSlugs = children.map((child) => child.slug);
-const matchingProducts = products.filter((product) => product.category === category.slug || product.parentCategory === category.slug || product.useCategory === category.slug || childSlugs.includes(product.category) || childSlugs.includes(product.parentCategory));
-const showcases: Record<string, { src: string; alt: string; caption: string }[]> = {
-  'ribbon-coding-machines': [
-    { src: '/assets/applications/app-hot-ribbon-pouch.webp', alt: 'Hot ribbon coder printing a date code on a silver pouch', caption: 'Date codes on pouches and film' },
-  ],
-  'ink-wheel-coders': [
-    { src: '/assets/applications/app-solid-ink-wrapped-pack.webp', alt: 'Solid ink roll coder printing a date code on a wrapped carton', caption: 'Solid ink on wrapped packs' },
-  ],
-  'inkjet-printers': [
-    { src: '/assets/applications/app-handheld-carton.webp', alt: 'Handheld inkjet printer coding a date and barcode on a cardboard carton', caption: 'Handheld carton coding' },
-    { src: '/assets/applications/app-online-conveyor-pouch.webp', alt: 'Inline conveyor coding a date and lot code on a silver stand-up pouch', caption: 'Inline pouch coding' },
-    { src: '/assets/applications/app-handheld-pipe-cable.webp', alt: 'Handheld inkjet printer marking a lot code on industrial pipe and cable', caption: 'Pipe and cable marks' },
-    { src: '/assets/applications/app-egg-tray-coding.webp', alt: 'Multi-head egg printer coding a red date and a black lot number on eggs in a tray', caption: 'Egg tray coding' },
-  ],
-  'cartridges': [
-    { src: '/assets/products/tij-cartridge-12-7mm/hero.webp', alt: '42 ml thermal inkjet cartridge with a 12.7 mm print height', caption: '12.7 mm TIJ cartridge' },
-    { src: '/assets/products/tij-cartridge-25-4mm/hero.webp', alt: '42 ml thermal inkjet cartridge with a 25.4 mm print height', caption: '25.4 mm TIJ cartridge' },
-  ],
-};
-const shots = showcases[category.slug] ?? [];
 ---
-<SiteLayout title={`${category.title} | Coding Machine Store`} description={category.description}>
-  <section class="category-hero"><span class="eyebrow">{category.label}</span><h1>{category.title}</h1><p>{category.description}</p></section>
-  {shots.length > 0 && <section class="section application-showcase"><div class="section-heading"><div><span class="eyebrow">In use</span><h2>Where this equipment works.</h2></div><p class="section-intro">Application photos from packing lines and workbenches. Alt text matches what is actually in the picture.</p></div><div class="application-grid">{shots.map((shot) => <figure><img src={shot.src} alt={shot.alt} loading="lazy" width="640" height="480" decoding="async" /><figcaption>{shot.caption}</figcaption></figure>)}</div></section>}
-  <section class="section category-content">
-    {children.length > 0 && <div class="category-subsections"><div class="section-heading"><div><span class="eyebrow">Browse by method</span><h2>Choose the coding method.</h2></div><p class="section-intro">Every product sits inside a clear product family, so related machines and compatible accessories stay together.</p></div><div class="category-grid">{children.map((child) => <a class="category-card" href={`/category/${child.slug}/`}><span class="eyebrow">{child.label}</span><strong>{child.title}</strong><p>{child.description}</p><span>View category →</span></a>)}</div></div>}
-    <div class="category-products"><div class="section-heading"><div><span class="eyebrow">{matchingProducts.length ? 'Available now' : 'Coming soon'}</span><h2>{matchingProducts.length ? 'Products in this category.' : 'Nothing listed here yet.'}</h2></div>{matchingProducts.length === 0 && <p class="section-intro">We can usually source this consumable or part on request — ask us on WhatsApp or through the quote form and we will confirm availability and price.</p>}</div>{matchingProducts.length ? <div class="product-grid">{matchingProducts.map((product) => <article class="product-card"><a class="product-card-media" href={`/products/${product.slug}/`}><img src={product.hero} alt={product.name} loading="lazy" width="640" height="500" decoding="async" /></a><div class="product-card-body"><span class="eyebrow">{product.model} · {product.subcategory}</span><h3><a href={`/products/${product.slug}/`}>{product.name}</a></h3><p>{product.description}</p><div class="product-meta"><span class="price">{product.priceLabel ?? `$${product.price.toFixed(2)}`}</span><a class="button button-dark" href={`/products/${product.slug}/`}>{product.options?.length ? 'Choose SKU' : 'View product'}</a></div></div></article>)}</div> : <div class="category-card"><span class="eyebrow">Coming soon</span><strong>Ask us for a quote.</strong><p>This item is not listed yet. Tell us what you need through the quote form or on WhatsApp and we will confirm availability and price.</p><a class="button button-dark" href="/#quote">Use the quote form</a></div>}</div>
-  </section>
-</SiteLayout>
+<CategoryPage locale="en" category={category} />

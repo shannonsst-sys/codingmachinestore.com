@@ -1,0 +1,232 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import HomepageShowcase from '../components/HomepageShowcase';
+import MachineFinder from '../components/MachineFinder';
+import QuoteForm from '../components/QuoteForm';
+import { operationDemos } from '../lib/demos';
+import { categories } from '../data/categories';
+import { products } from '../data/products';
+import { absoluteUrl, localePath, type Locale } from '../i18n/config';
+import { useUi } from '../i18n/ui';
+import { localizeCategory, localizeProduct } from '../i18n/translate';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useUi(locale);
+const href = (path: string) => localePath(locale, path);
+const featuredCategories = categories.filter((category) => category.featured).map((category) => localizeCategory(category, locale));
+const machineCategories = ['ribbon-coding-machines', 'ink-wheel-coders', 'inkjet-printers'];
+const homepageProducts = products.filter((product) => machineCategories.includes(product.category)).map((product) => localizeProduct(product, locale));
+const machineCount = homepageProducts.length;
+const demoCopy = { handheld: t.demos.handheld, online: t.demos.online, ribbon: t.demos.ribbon, 'ink-roll': t.demos.ink, egg: t.demos.egg } as const;
+const demos = operationDemos.map((demo) => {
+  const copy = demoCopy[demo.id as keyof typeof demoCopy];
+  return { ...demo, badge: copy.badge, title: copy.title, summary: copy.summary, linkLabel: copy.link, href: href(demo.href), substrates: copy.substrates.split(' · ') };
+});
+const slideLinks = [href('/products/'), href('/products/hp-241b/'), href('/category/inkjet-printers/'), href('/products/my-380f/')];
+const slideImages = ['/assets/generated/hero-machines-revised.jpg', '/assets/products/print-samples/ribbon-colours.jpg', '/assets/applications/app-online-conveyor-pouch.webp', '/assets/products/my-380f/hero.webp'];
+const slides = t.slides.items.map((item, index) => ({ image: slideImages[index], alt: item[0], title: item[1], caption: item[2], linkLabel: item[3], link: slideLinks[index] }));
+const finderProducts = homepageProducts.map((product) => {
+  const source = products.find((item) => item.slug === product.slug)!;
+  return { slug: product.slug, model: product.model, name: product.name, type: product.type, typeEn: source.type, category: product.category, useCategory: product.useCategory, hero: product.hero, price: product.price, priceLabel: product.priceLabel ?? `$${product.price.toFixed(2)}`, applications: product.applications };
+});
+---
+<SiteLayout title={t.home.title} description={t.home.description}>
+  <section class="home-hero">
+    <div class="home-hero-copy">
+      <span class="eyebrow">{t.home.eyebrow}</span>
+      <h1>{t.home.h1}</h1>
+      <p class="hero-copy">{t.home.lead}</p>
+      <div class="hero-actions">
+        <a class="button button-dark" href={href('/products/')}>{t.home.shop}</a>
+        <a class="button button-line" href="#quote">{t.home.lineQuote}</a>
+      </div>
+    </div>
+    <div class="home-hero-media">
+      <img src="/assets/generated/packaging-line-hero.webp" alt={t.home.heroAlt} fetchpriority="high" width="898" height="864" />
+    </div>
+  </section>
+
+  <section class="trust-bar" aria-label={t.home.trustLabel}>
+    {t.home.trust.map(([title, detail]) => <div><strong>{title}</strong><span>{detail}</span></div>)}
+  </section>
+
+  <section class="section action-section" id="in-action">
+    <div class="section-heading">
+      <div><span class="eyebrow">{t.home.actionEyebrow}</span><h2>{t.home.actionTitle}</h2></div>
+      <p class="section-intro">{t.home.actionIntro}</p>
+    </div>
+    <div class="action-grid">
+      {demos.map((demo) => <article class="action-card">
+        <video autoplay loop muted playsinline poster={demo.poster} preload="metadata" aria-label={demo.title}>
+          <source src={demo.src} type="video/mp4" />
+        </video>
+        <div class="action-card-body">
+          <span class="substrate-badge">{demo.badge}</span>
+          <h3>{demo.title}</h3>
+          <p>{demo.summary}</p>
+          <a class="text-link" href={demo.href}>{demo.linkLabel} {locale === 'ar' ? '←' : '→'}</a>
+        </div>
+      </article>)}
+    </div>
+  </section>
+
+  <section class="section finder-section" id="finder">
+    <div class="section-heading">
+      <div><span class="eyebrow">{t.home.finderEyebrow}</span><h2>{t.home.finderTitle}</h2></div>
+      <p class="section-intro">{t.home.finderIntro.replace('{count}', String(machineCount))}</p>
+    </div>
+    <MachineFinder client:load products={finderProducts} copy={{ ...t.finder, prefix: locale === 'en' ? '' : `/${locale}` }} />
+  </section>
+
+  <section class="section" id="categories">
+    <div class="section-heading">
+      <div><span class="eyebrow">{t.home.browseEyebrow}</span><h2>{t.home.browseTitle}</h2></div>
+      <p class="section-intro">{t.home.browseIntro}</p>
+    </div>
+    <div class="category-grid">{featuredCategories.map((category) => <a class="category-card" href={href(`/category/${category.slug}/`)}><span class="eyebrow">{category.label}</span><strong>{category.title}</strong><p>{category.description}</p><span>{t.home.viewCategory}</span></a>)}</div>
+  </section>
+
+  <section class="section" id="products">
+    <div class="section-heading">
+      <div><span class="eyebrow">{t.home.catEyebrow}</span><h2>{t.home.catTitle}</h2></div>
+      <div>
+        <p class="section-intro">{t.home.catIntro.replace('{count}', String(machineCount))}</p>
+        <a class="text-link" href={href('/products/')}>{t.home.openCat}</a>
+      </div>
+    </div>
+    <HomepageShowcase client:load prefix={locale === 'en' ? '' : `/${locale}`} dir={locale === 'ar' ? 'rtl' : 'ltr'} slides={slides} labels={{ ...t.slides, chooseSku: t.catalog.chooseSku, add: t.add }} products={homepageProducts.map((product) => ({ slug: product.slug, model: product.model, name: product.name, type: product.type, description: product.description, hero: product.hero, price: product.price, priceLabel: product.priceLabel ?? null, hasOptions: Boolean(product.options?.length) }))} />
+  </section>
+
+  <section class="section" id="how-ordering">
+    <div class="section-heading">
+      <div><span class="eyebrow">{t.home.orderEyebrow}</span><h2>{t.home.orderTitle}</h2></div>
+      <p class="section-intro">{t.home.orderIntro}</p>
+    </div>
+    <div class="category-grid">
+      {t.home.steps.map(([step, title, body]) => <div class="category-card"><span class="eyebrow">{step}</span><strong>{title}</strong><p>{body}</p></div>)}
+    </div>
+    <p class="section-intro" style="margin-top:18px">{t.home.warranty} <a class="text-link" href={href('/return-policy/')}>{t.home.warrantyLink}</a>.</p>
+  </section>
+
+  <section class="section" id="buying">
+    <div class="section-heading">
+      <div><span class="eyebrow">{t.home.buyEyebrow}</span><h2>{t.home.buyTitle}</h2></div>
+      <p class="section-intro">{t.home.buyIntro}</p>
+    </div>
+    <div class="category-grid">
+      {t.home.buyCards.map(([eyebrow, title, body]) => <div class="category-card"><span class="eyebrow">{eyebrow}</span><strong>{title}</strong><p>{body}</p></div>)}
+    </div>
+    <p class="section-intro"><a class="text-link" href={href('/about/')}>{t.home.aboutLink}</a> · <a class="text-link" href={href('/contact/')}>{t.home.contactLink}</a> · <a class="text-link" href={href('/shipping-policy/')}>{t.home.shipLink}</a></p>
+  </section>
+
+  <section class="section quote-section" id="quote">
+    <div class="section-heading">
+      <div><span class="eyebrow">{t.home.quoteEyebrow}</span><h2>{t.home.quoteTitle}</h2></div>
+      <p class="section-intro">{t.home.quoteIntro} <a class="text-link" href={href('/shipping-policy/')}>{t.home.quotePolicy}</a>.</p>
+    </div>
+    <QuoteForm client:load labels={t.quote} locale={locale} thankYouPath={href('/thank-you/')} thankYouUrl={absoluteUrl(href('/thank-you/'))} />
+  </section>
+</SiteLayout>
+
+<style>
+  .home-hero { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); min-height: clamp(520px, 72vh, 760px); background: #101816; color: #f4f1ea; }
+  .home-hero-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(36px, 5vw, 84px); }
+  .home-hero .eyebrow { color: #ddc38b; }
+  .home-hero h1 { max-width: 16ch; margin: 16px 0 18px; font-size: clamp(2.4rem, 4.4vw, 4.6rem); line-height: 0.98; letter-spacing: -0.045em; }
+  .home-hero .hero-copy { max-width: 46ch; margin: 0 0 28px; color: #d5ddd8; font-size: 1.05rem; line-height: 1.65; }
+  .home-hero .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .home-hero .button-dark { background: #dec591; color: #142822; }
+  .home-hero .button-line { border-color: #efe6d2; color: #f4f1ea; }
+  .home-hero .button-line:hover { background: #f4f1ea; color: #142822; }
+  .home-hero-media { min-height: 320px; background: #182420; }
+  .home-hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .trust-bar { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); background: #f7f4ee; }
+  .trust-bar div { padding: 18px 22px; border-inline-end: 1px solid var(--line); }
+  .trust-bar div:last-child { border-inline-end: 0; }
+  .trust-bar strong { display: block; font-size: 0.98rem; letter-spacing: -0.03em; }
+  .trust-bar span { display: block; margin-top: 4px; color: var(--muted); font: 500 0.72rem/1.4 'DM Mono', monospace; letter-spacing: 0.04em; text-transform: uppercase; }
+  .action-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  .action-card { grid-column: span 2; display: flex; flex-direction: column; border: 1px solid var(--line); background: white; }
+  .action-card:nth-child(4), .action-card:nth-child(5) { grid-column: span 3; }
+  .action-card video { display: block; width: 100%; height: auto; background: #101816; }
+  .action-card-body { display: flex; flex-direction: column; gap: 8px; padding: 18px 18px 20px; }
+  .action-card h3 { margin: 0; font-size: 1.35rem; letter-spacing: -0.04em; }
+  .action-card p { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
+  .finder-section { background: #f7f4ee; }
+  #quote, #finder, #in-action, #categories, #products, #how-ordering, #buying { scroll-margin-top: 120px; }
+  @media (max-width: 980px) {
+    .home-hero { grid-template-columns: 1fr; }
+    .trust-bar { grid-template-columns: 1fr 1fr; }
+    .action-grid { grid-template-columns: 1fr; }
+    .action-card, .action-card:nth-child(4), .action-card:nth-child(5) { grid-column: auto; }
+  }
+  @media (max-width: 720px) {
+    .home-hero-copy { padding: 28px 20px 22px; }
+    .home-hero h1 { font-size: clamp(2.1rem, 9vw, 2.8rem); }
+    .home-hero .hero-actions a { min-height: 48px; }
+    .home-hero-media { aspect-ratio: 4 / 3; }
+    .trust-bar div { padding: 14px 16px; }
+  }
+</style>
+<style is:global>
+  .substrate-badge { display: inline-flex; align-items: center; width: fit-content; padding: 6px 9px; border: 1px solid #d7c49a; color: #73571d; background: #fbf6ea; font: 600 11px/1 'DM Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+  .finder-controls { display: grid; gap: 18px; margin-bottom: 22px; }
+  .finder-controls fieldset { margin: 0; padding: 0; border: 0; }
+  .finder-controls legend { margin-bottom: 10px; color: var(--muted); font: 600 0.72rem/1 'DM Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; }
+  .finder-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .finder-chips button { min-height: 44px; padding: 10px 14px; border: 1px solid var(--line); background: white; color: var(--ink); cursor: pointer; }
+  .finder-chips button.is-on { border-color: #142822; background: #142822; color: #f4f1ea; }
+  .finder-prompt, .finder-count { max-width: 62ch; color: var(--muted); line-height: 1.6; }
+  .finder-count { margin: 0 0 12px; color: var(--ink); font-weight: 700; }
+  .finder-table { border-top: 1px solid var(--line); }
+  .finder-head, .finder-row { display: grid; grid-template-columns: minmax(220px, 1.3fr) minmax(180px, 1.4fr) minmax(120px, 0.7fr) auto; gap: 16px; align-items: center; }
+  .finder-head { padding: 10px 8px; color: var(--muted); font: 600 0.68rem/1 'DM Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+  .finder-row { padding: 12px 8px; border-top: 1px solid var(--line); background: white; }
+  .finder-row:hover { background: #fbf6ea; }
+  .finder-machine { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .finder-machine img { width: 72px; height: 72px; object-fit: contain; background: #ebe9e1; }
+  .finder-machine strong, .finder-machine small { display: block; }
+  .finder-machine strong { letter-spacing: -0.03em; }
+  .finder-machine small, .finder-row span { color: var(--muted); font-size: 0.88rem; line-height: 1.4; }
+  .finder-price { color: var(--ink) !important; font-weight: 800; letter-spacing: -0.04em; white-space: nowrap; }
+  .finder-more { display: inline-flex; margin-top: 16px; }
+  @media (max-width: 800px) {
+    .finder-head { display: none; }
+    .finder-row { grid-template-columns: 1fr auto; }
+    .finder-machine { grid-column: 1 / -1; }
+    .finder-price { align-self: end; }
+  }
+  @media (max-width: 760px) {
+    .banner-carousel { display: grid; grid-template-columns: 44px 1fr 44px; background: white; padding-bottom: 6px; }
+    .banner-carousel .banner-viewport { display: contents; }
+    .banner-viewport > a:not([hidden]) { grid-area: 1 / 1 / 2 / 4; display: grid; place-items: center; background: var(--cream); }
+    .banner-viewport .banner-image { width: 100%; height: clamp(128px, 43vw, 255px); object-fit: contain; }
+    .banner-carousel .banner-caption { grid-area: 2 / 1 / 3 / 4; display: block; padding: 16px 16px 3px; }
+    .banner-caption strong { font-size: 20px; line-height: 1.2; }
+    .banner-caption .text-link { display: inline-flex; align-items: center; min-height: 44px; white-space: normal; }
+    .banner-carousel .banner-arrow { position: static; transform: none; border: 0; width: 44px; height: 44px; }
+    .banner-arrow-prev { grid-area: 3 / 1; }
+    .banner-arrow-next { grid-area: 3 / 3; }
+    .banner-carousel .banner-dots { grid-area: 3 / 2; align-items: center; padding: 0; }
+    .product-row-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 44px 44px; gap: 6px; }
+    .product-row-wrap .product-row-arrow { position: static; transform: none; grid-row: 1; }
+    .product-row-arrow-prev { grid-column: 2; }
+    .product-row-arrow-next { grid-column: 3; }
+    .product-row-wrap .product-row { grid-area: 2 / 1 / 3 / 4; min-width: 0; align-items: start; touch-action: pan-x pan-y; }
+    .product-row-wrap .product-row .product-card { flex: 0 0 100%; grid-template: auto auto auto auto / minmax(0, 1fr); padding: 0 14px 14px; gap: 8px; }
+    .product-row .product-card .product-card-media { grid-area: 1 / 1; aspect-ratio: auto; height: clamp(220px, 68vw, 360px); margin: 0 -14px 5px; padding: 4px; }
+    .product-row .product-card .product-card-body { display: contents; }
+    .product-row .product-card .eyebrow { grid-area: 2 / 1; align-self: start; font: 600 10px/1.35 Arial, sans-serif; letter-spacing: 0.04em; }
+    .product-row .product-card h3 { grid-area: 3 / 1; align-self: end; margin: 0; min-height: 0; font-size: 18px; line-height: 1.12; letter-spacing: -0.035em; }
+    .product-row .product-card-body > p { display: none; }
+    .product-row .product-card .product-meta { grid-area: 4 / 1; margin: 0; padding: 10px 0 0; border-top: 1px solid var(--line); }
+    .product-row .product-meta .add-cart-group { flex-flow: row wrap; gap: 8px; }
+    .product-row .product-meta .add-cart-button { min-height: 46px; flex: 1 1 130px; background: #15392d; color: white; }
+    .product-row .quantity-control { min-height: 46px; }
+  }
+  [dir="rtl"] .banner-arrow-prev { grid-area: 3 / 3; }
+  [dir="rtl"] .banner-arrow-next { grid-area: 3 / 1; }
+  [dir="rtl"] .product-row-arrow-prev { grid-column: 3; }
+  [dir="rtl"] .product-row-arrow-next { grid-column: 2; }
+</style>

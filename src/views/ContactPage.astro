@@ -1,0 +1,15 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import QuoteForm from '../components/QuoteForm';
+import { absoluteUrl, localePath, type Locale } from '../i18n/config';
+import { useUi } from '../i18n/ui';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useUi(locale);
+const href = (path: string) => localePath(locale, path);
+---
+<SiteLayout title={t.contact.title} description={t.contact.description}>
+  <section class="category-hero"><span class="eyebrow">{t.contact.eyebrow}</span><h1>{t.contact.h1}</h1><p>{t.contact.lead}</p></section>
+  <section class="section"><div class="category-grid"><div class="category-card"><span class="eyebrow">{t.contact.email}</span><strong>info@codingmachinestore.com</strong><p><a class="text-link" href="mailto:info@codingmachinestore.com">{t.contact.emailLink}</a></p></div><div class="category-card"><span class="eyebrow">{t.contact.whatsapp}</span><strong>+86 187 0262 0038</strong><p><a class="text-link" href="https://wa.me/8618702620038">{t.contact.openWa}</a></p></div><div class="category-card"><span class="eyebrow">{t.contact.company}</span><strong>M. H. S. City</strong><p>{t.contact.address}</p></div></div></section>
+  <section class="section quote-section" id="quote"><div class="section-heading"><div><span class="eyebrow">{t.contact.formEyebrow}</span><h2>{t.contact.formTitle}</h2></div><p class="section-intro">{t.contact.formIntro}</p></div><QuoteForm client:load labels={t.quote} locale={locale} thankYouPath={href('/thank-you/')} thankYouUrl={absoluteUrl(href('/thank-you/'))} /></section>
+</SiteLayout>

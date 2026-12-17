@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&display=swap');
 :root { --ink:#111513; --muted:#727a71; --cream:#f3f0e8; --paper:#fbfaf6; --line:#d8d8cf; --accent:#d99b20; --blue:#23659d; }
 * { box-sizing:border-box; } html { scroll-behavior:smooth; overflow-x:clip; } body { margin:0; max-width:100%; overflow-x:clip; color:var(--ink); background:var(--paper); font-family:Manrope,Arial,sans-serif; } img, svg, video, iframe { max-width:100%; } a { color:inherit; text-decoration:none; } button { font:inherit; }
 .site-header { position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:38px; padding:18px 5vw; border-bottom:1px solid var(--line); background:#fbfaf6eb; backdrop-filter:blur(16px); }
@@ -210,4 +210,43 @@
   body:has(.mobile-quote-bar) { padding-bottom:76px; }
   body:has(.mobile-quote-bar) .floating-actions { bottom:84px; }
   .voltage-callout { grid-template-columns:1fr 1fr; }
+}
+
+.site-header .main-nav { margin-right: 0; margin-left: 0; margin-inline-end: auto; }
+.nav-menu-panel .nav-subitem { padding-left: 12px; padding-inline-start: 28px; }
+.voltage-callout { border-left: 0; border-inline-start: 3px solid var(--accent); }
+.cart-modal-line-total { text-align: end; }
+.footer-contact { text-align: end; }
+.floating-actions { right: auto; inset-inline-end: 24px; }
+.lang-switch { position: relative; }
+.lang-switch summary { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); background: white; color: var(--ink); font-weight: 700; list-style: none; cursor: pointer; }
+.lang-switch summary::-webkit-details-marker { display: none; }
+.lang-switch ul { position: absolute; z-index: 30; top: calc(100% + 8px); inset-inline-end: 0; min-width: 180px; margin: 0; padding: 8px; list-style: none; border: 1px solid var(--line); background: white; box-shadow: 0 18px 45px #1115131f; }
+.lang-switch a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; }
+.lang-switch a[aria-current="page"] { font-weight: 800; background: #f7f4ee; }
+.lang-mobile { display: none; }
+html[lang="ar"] body { font-family: "Noto Sans Arabic", Manrope, Arial, sans-serif; }
+html[lang="ko"] body { font-family: "Noto Sans KR", Manrope, Arial, sans-serif; }
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ko"] h1, html[lang="ko"] h2, html[lang="ar"] .brand { letter-spacing: 0; }
+html[lang="ar"] .eyebrow, html[lang="ar"] .utility-bar, html[lang="ar"] .price-kicker, html[lang="ar"] .substrate-badge, html[lang="ar"] .finder-controls legend, html[lang="ar"] .finder-head, html[lang="ko"] .eyebrow { letter-spacing: 0; text-transform: none; font-family: inherit; }
+html:not([lang="en"]) .product-info h1, html:not([lang="en"]) .home-hero h1, html:not([lang="en"]) .category-hero h1 { max-width: 22ch; }
+html:not([lang="en"]) .utility-bar span { white-space: normal; }
+[dir="rtl"] .banner-arrow-prev { left: auto; right: 14px; }
+[dir="rtl"] .banner-arrow-next { right: auto; left: 14px; }
+[dir="rtl"] .product-row-arrow-prev { left: auto; right: -14px; }
+[dir="rtl"] .product-row-arrow-next { right: auto; left: -14px; }
+[dir="rtl"] .gallery-prev, [dir="rtl"] .lightbox-prev { left: auto; right: 14px; }
+[dir="rtl"] .gallery-next, [dir="rtl"] .lightbox-next { right: auto; left: 14px; }
+[dir="rtl"] .cart-popover { right: auto; left: 0; }
+[dir="rtl"] .nav-menu-panel { left: auto; right: -18px; }
+[dir="rtl"] .cart-button b { margin-left: 0; margin-right: 5px; }
+@media (max-width: 850px) {
+  .lang-switch { display: none; }
+  .lang-mobile { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+  .lang-mobile a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); background: white; }
+  .lang-mobile a[aria-current="page"] { border-color: #142822; background: #142822; color: #f4f1ea; }
+  [dir="rtl"] .footer-contact { text-align: start; }
+}
+@media (max-width: 520px) {
+  [dir="rtl"] .floating-actions { right: auto; left: 14px; inset-inline-end: 14px; }
 }

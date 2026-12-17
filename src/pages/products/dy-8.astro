@@ -1,5 +1,7 @@
 ---
+import { alternatesFor } from '../../i18n/config';
 const target = '/products/dy-8b/';
+const alternates = alternatesFor('/products/dy-8/');
 ---
 <!doctype html>
 <html lang="en">
@@ -9,6 +11,7 @@ const target = '/products/dy-8b/';
     <meta http-equiv="refresh" content={`0;url=${target}`} />
     <meta name="robots" content="noindex" />
     <link rel="canonical" href={`https://codingmachinestore.com${target}`} />
+    {alternates.map((alternate) => <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />)}
     <title>Redirecting to the DY-8B ribbon coder</title>
   </head>
   <body>
