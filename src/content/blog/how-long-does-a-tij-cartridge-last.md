@@ -11,7 +11,7 @@ Ask ten suppliers how long a TIJ cartridge lasts and you will get ten different 
 
 ## The cartridge, in one paragraph
 
-Every TIJ printer we sell runs on the same consumable: a 42 ml thermal inkjet cartridge with the print head built in. When the ink runs out you swap the whole cartridge and the printer is as good as new — there are no nozzles to clean and no service visit. Cartridges come in two sizes: [12.7 mm](/products/tij-cartridge-12-7mm/), from $30 for a domestic cartridge and $50 for an imported one, and [25.4 mm](/products/tij-cartridge-25-4mm/), from $50 domestic and $54 imported. One cartridge fits one print head, so a two-head printer uses two cartridges. Our [TIJ cartridge guide](/blog/tij-ink-cartridge-guide/) covers sizes and ink types in detail; this article is about the one question that guide leaves open — how many prints you actually get.
+Every TIJ printer we sell runs on the same consumable: a 42 ml thermal inkjet cartridge with the print head built in. When the ink runs out you swap the whole cartridge and the printer is as good as new — there are no nozzles to clean and no service visit. Cartridges come in two sizes: [12.7 mm](/products/tij-cartridge-12-7mm/), from $35 for Standard Quick-Dry Ink and $58 for Premium Imported Solvent Ink, and [25.4 mm](/products/tij-cartridge-25-4mm/), from $65 for Standard Quick-Dry Ink and $95 for Premium Imported Solvent Ink. One cartridge fits one print head, so a two-head printer uses two cartridges. Our [TIJ cartridge guide](/blog/tij-ink-cartridge-guide/) covers sizes and ink types in detail; this article is about the one question that guide leaves open — how many prints you actually get.
 
 ## What decides how many prints you get
 

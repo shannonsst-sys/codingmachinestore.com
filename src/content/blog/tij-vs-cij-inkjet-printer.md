@@ -42,7 +42,7 @@ The trade-off is maintenance. A CIJ printer has an ink system with filters, pump
 
 ## What does each one cost to run?
 
-With TIJ, the running cost is simple: the cartridge. A 12.7 mm cartridge costs from $30 (domestic ink) and a 25.4 mm cartridge from $50, and one cartridge prints a known number of marks — you can work out the cost per carton before you buy. There is no solvent to top up and no filter to change.
+With TIJ, the running cost is simple: the cartridge. A 12.7 mm cartridge starts at $35 and a 25.4 mm cartridge at $65, and one cartridge prints a known number of marks — you can work out the cost per carton before you buy. There is no solvent to top up and no filter to change.
 
 With CIJ, the cost is ink plus solvent plus filters plus the service time to keep the ink system clean. On a fast line that runs all day, that cost is spread over a huge number of products, so the cost per mark can be very low. On a line that runs a few hours a day, the fixed maintenance cost weighs much heavier.
 

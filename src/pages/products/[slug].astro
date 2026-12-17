@@ -1,5 +1,6 @@
 ---
 import { sharePath } from '../../lib/product-links';
+import { demoForProduct } from '../../lib/demos';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import ProductGallery from '../../components/ProductGallery';
 import ImageLightbox from '../../components/ImageLightbox';
@@ -12,7 +13,7 @@ const { product } = Astro.props;
 const shareUrl = 'https://codingmachinestore.com' + sharePath(product);
 const whatsappUrl = 'https://wa.me/8618702620038?text=' + encodeURIComponent(`Please quote ${product.name} (ref. ${sharePath(product).split("/").filter(Boolean).pop()})\n${shareUrl}`);
 const machineCategory = getCategory(product.category);
-const applications = product.applications.split(' · ');
+const applications = product.applications.split(' · ').filter(Boolean);
 const priceLabel = product.priceLabel ?? `$${product.price.toFixed(2)}`;
 const priceUnit = product.priceUnit ?? 'USD / unit';
 const modelBase = product.model.split('/')[0];
@@ -28,15 +29,100 @@ const galleryAlts = product.gallery.map((src) => altFor(src, `${product.model} $
 const relatedAccessories = (product.relatedAccessories ?? [])
   .map((slug) => products.find((candidate) => candidate.slug === slug))
   .filter((accessory): accessory is (typeof products)[number] => Boolean(accessory));
+const isMachine = ['ribbon-coding-machines', 'ink-wheel-coders', 'inkjet-printers'].includes(product.category);
+const demo = isMachine ? demoForProduct(product) : null;
+const detailImages = product.detailGallery.filter(Boolean);
 ---
 <SiteLayout whatsappUrl={whatsappUrl} title={`${seoTitle} | Coding Machine Store`} description={product.description} image={product.hero} ogType="product">
   <div class="breadcrumbs"><a href="/">Home</a> / <a href="/products/">Products</a> / <a href={`/category/${product.category}/`}>{machineCategory?.title ?? product.type}</a> / {product.model}</div>
-  <section class="product-layout"><ProductGallery client:load name={`${product.model} ${product.name}`} images={product.gallery} alts={galleryAlts} /><div class="product-info"><span class="eyebrow">{product.model} · {product.subcategory} · {product.type}</span><h1>{product.name}</h1><p class="lead">{product.description}</p><div class="product-price">{priceLabel} <small>{priceUnit}</small></div>{product.priceNote && <p class="price-note">{product.priceNote}</p>}{product.options?.length ? <ProductQuoteOptions client:load id={product.slug} name={product.name} options={product.options} notesPrompt={product.notesPrompt} /> : <AddToCartButton client:load id={product.slug} name={`${product.model} ${product.name}`} price={product.price} />}<a class="button" href="/#quote">Go to quote form →</a><div class="product-jump"><button type="button" class="text-link" data-copy-product={shareUrl}>Copy product link</button></div><div class="product-jump"><a href="#product-details">Product details ↓</a></div><p class="shipping-note"><strong>Shipping calculated separately.</strong><br />Add this product to your quote list, then send it with the quote form.</p></div></section>
+  <section class="product-layout">
+    <ProductGallery client:load name={`${product.model} ${product.name}`} images={product.gallery} alts={galleryAlts} />
+    <div class="product-info">
+      <span class="eyebrow">{product.model} · {product.type}</span>
+      <h1>{product.name}</h1>
+      <p class="lead">{product.description}</p>
+      <div class="buy-panel">
+        <p class="price-kicker">Single-unit price</p>
+        <div class="product-price">{priceLabel} <small>{priceUnit}</small></div>
+        {product.priceNote && <p class="price-note">{product.priceNote}</p>}
+        {product.options?.length ? <ProductQuoteOptions client:load id={product.slug} name={product.name} options={product.options} notesPrompt={product.notesPrompt} /> : <AddToCartButton client:load id={product.slug} name={`${product.model} ${product.name}`} price={product.price} />}
+        <a class="button button-line" href="/#quote">Request a line quote</a>
+        <p class="bulk-note">Ten or more of one model is priced below the single-unit rate. Add the quantity to your quote list, or send the line quote and we will confirm it.</p>
+      </div>
+      {isMachine && <aside class="voltage-callout"><div><span>110 V</span><strong>US / North America</strong></div><div><span>220 V</span><strong>EU / UK / global</strong></div><p>Tell us the destination on the quote. We fit the supply and the plug before the machine ships.</p></aside>}
+      <div class="product-jump">
+        <button type="button" class="text-link" data-copy-product={shareUrl}>Copy product link</button>
+        <a href="#product-details">Specifications</a>
+        {demo && <a href="#how-it-works">How it works</a>}
+        {relatedAccessories.length > 0 && <a href="#compatible-accessories">Consumables</a>}
+      </div>
+      <p class="shipping-note"><strong>Shipping is quoted to your address.</strong> It is not included in the unit price. We confirm freight and a dispatch window by email or WhatsApp.</p>
+    </div>
+  </section>
+
+  {demo && <section class="operation-demo" id="how-it-works" aria-labelledby="how-it-works-title">
+    <div class="operation-demo-copy">
+      <span class="eyebrow">How it works &amp; supported substrates</span>
+      <h2 id="how-it-works-title">{demo.title}</h2>
+      <p>{demo.summary}</p>
+      <div class="substrate-badges">{demo.substrates.map((substrate) => <span class="substrate-badge">{substrate}</span>)}</div>
+      <a class="text-link" href={demo.href}>{demo.linkLabel} →</a>
+    </div>
+    <video autoplay loop muted playsinline poster={demo.poster} preload="metadata">
+      <source src={demo.src} type="video/mp4" />
+    </video>
+  </section>}
+
   {productVideo && <section class="product-video" aria-labelledby="product-video-title"><div class="product-video-copy"><span class="eyebrow">See it in action</span><h2 id="product-video-title">Watch the {product.model} make a clean mark.</h2><p>This short video shows the manual hot ribbon coding process. The video keeps its original format and adapts cleanly on desktop and mobile.</p><a class="text-link" href={productVideo.url} target="_blank" rel="noreferrer">Open on YouTube ↗</a></div><div class={`product-video-frame ${videoOrientation}`} style={`--video-aspect-ratio:${productVideo.aspectRatio}`}><iframe src={productVideo.embedUrl} title={`${product.model} demonstration video`} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></section>}
-  {relatedAccessories.length > 0 && <section class="related-accessories" id="compatible-accessories"><div class="section-heading"><div><span class="eyebrow">Compatible accessories</span><h2>Build your complete setup.</h2></div><p>Choose the parts that fit this machine. They will be added to the same quote list as your equipment.</p></div><div class="accessory-grid">{relatedAccessories.map((accessory) => <article class="accessory-card"><div class="accessory-card-media"><img src={accessory.hero} alt={`${accessory.name} compatible with ${product.model}`} loading="lazy" /></div><div class="accessory-card-body"><span class="eyebrow">{accessory.type}</span><h3>{accessory.name}</h3><p>{accessory.description}</p><div class="accessory-card-footer"><strong>{accessory.priceLabel ?? `$${accessory.price.toFixed(2)}`}</strong><a class="button button-dark" href={`/products/${accessory.slug}/`}>Choose options →</a></div></div></article>)}</div></section>}
-  <section class="details" id="product-details"><div><span class="eyebrow">Product notes</span><h2>Built for a<br /><em>cleaner mark.</em></h2><p>{product.longDescription}</p><div class="details-applications"><span class="eyebrow">Recommended applications</span><p>{applications.join(' · ')}</p></div></div><div class="details-specifications"><span class="eyebrow">Specifications</span><dl class="specs">{product.specs.map(([label, value]) => <div class="spec"><dt>{label}</dt><dd>{value}</dd></div>)}</dl></div></section>
-  <section class="product-story" id="product-images"><div class="story-copy"><span class="eyebrow">Product details</span><h2>Understand the machine.</h2><p>{product.longDescription}</p><h3>Typical applications</h3><ul>{applications.map((application) => <li>{application}</li>)}</ul></div><figure class="story-image"><ImageLightbox client:load src={product.detailGallery[0]} alt={altFor(product.detailGallery[0], `${product.model} product overview`)} /><figcaption>{product.model} product overview</figcaption></figure>{product.detailGallery[1] && <figure class="story-image"><ImageLightbox client:load src={product.detailGallery[1]} alt={altFor(product.detailGallery[1], `${product.model} operating detail`)} /><figcaption>Operating structure and working area</figcaption></figure>}<div class="story-copy story-copy-secondary"><span class="eyebrow">Why this model</span><h3>{product.badge}</h3><p>Review the machine from every angle, then send the product and your delivery address with the quote so we can confirm compatibility and shipping.</p><a href={whatsappUrl}>Ask on WhatsApp →</a></div></section>
-  <section class="detail-gallery"><div class="detail-gallery-heading"><span class="eyebrow">Image details</span><h2>See the machine up close.</h2></div>{product.detailGallery.map((image, index) => <figure><ImageLightbox client:load src={image} alt={altFor(image, `${product.model} product detail ${index + 1}`)} /><figcaption>{product.model} detail {String(index + 1).padStart(2, '0')}</figcaption></figure>)}</section>
+
+  {relatedAccessories.length > 0 && <section class="related-accessories" id="compatible-accessories">
+    <div class="section-heading">
+      <div><span class="eyebrow">Parts &amp; supplies</span><h2>Compatible consumables &amp; spare parts.</h2></div>
+      <p>These parts fit this {isMachine ? 'machine' : 'product'}. They live on their own pages — machine photos stay machine photos.</p>
+    </div>
+    <div class="accessory-grid">{relatedAccessories.map((accessory) => <article class="accessory-card"><div class="accessory-card-media"><img src={accessory.hero} alt={`${accessory.name} compatible with ${product.model}`} loading="lazy" /></div><div class="accessory-card-body"><span class="eyebrow">{accessory.type}</span><h3>{accessory.name}</h3><p>{accessory.description}</p><div class="accessory-card-footer"><strong>{accessory.priceLabel ?? `$${accessory.price.toFixed(2)}`}</strong><a class="button button-dark" href={`/products/${accessory.slug}/`}>View part →</a></div></div></article>)}</div>
+  </section>}
+
+  <section class="details" id="product-details">
+    <div>
+      <span class="eyebrow">Product notes</span>
+      <h2>Built for a<br /><em>cleaner mark.</em></h2>
+      <p>{product.longDescription}</p>
+      <div class="details-applications"><span class="eyebrow">Recommended applications</span><ul class="application-list">{applications.map((application) => <li>{application}</li>)}</ul></div>
+    </div>
+    <div class="details-specifications">
+      <span class="eyebrow">Specifications</span>
+      <dl class="specs">{product.specs.map(([label, value]) => <div class="spec"><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="product-story" id="product-images">
+    <div class="story-copy">
+      <span class="eyebrow">Product details</span>
+      <h2>Understand the {isMachine ? 'machine' : 'part'}.</h2>
+      <p>{product.longDescription}</p>
+      <h3>Typical applications</h3>
+      <ul>{applications.map((application) => <li>{application}</li>)}</ul>
+    </div>
+    {detailImages[0] && <figure class="story-image"><ImageLightbox client:load src={detailImages[0]} alt={altFor(detailImages[0], `${product.model} product overview`)} /><figcaption>{product.model} product overview</figcaption></figure>}
+    {detailImages[1] && <figure class="story-image"><ImageLightbox client:load src={detailImages[1]} alt={altFor(detailImages[1], `${product.model} operating detail`)} /><figcaption>Operating structure and working area</figcaption></figure>}
+    <div class="story-copy story-copy-secondary">
+      <span class="eyebrow">Why this model</span>
+      <h3>{product.badge}</h3>
+      <p>Review the photos, confirm 110 V or 220 V, then send the product with your delivery address. We confirm compatibility and freight before you pay.</p>
+      <a href={whatsappUrl}>Ask on WhatsApp →</a>
+    </div>
+  </section>
+
+  {detailImages.length > 0 && <section class="detail-gallery">
+    <div class="detail-gallery-heading"><span class="eyebrow">Image details</span><h2>See it up close.</h2></div>
+    {detailImages.map((image, index) => <figure><ImageLightbox client:load src={image} alt={altFor(image, `${product.model} product detail ${index + 1}`)} /><figcaption>{product.model} detail {String(index + 1).padStart(2, '0')}</figcaption></figure>)}
+  </section>}
+
+  <div class="mobile-quote-bar">
+    <div><strong>{priceLabel}</strong><span>{priceUnit}</span></div>
+    <a class="button button-dark" href="/#quote">Request quote</a>
+  </div>
 </SiteLayout>
 
 <script>

@@ -56,7 +56,7 @@ If you are not sure which setup fits, our [handheld vs online comparison](/blog/
 Four questions will save you a wrong purchase:
 
 1. **How tall does the mark need to be?** Measure the distance it will be read from. If it is more than a metre, you probably need two or four heads, not one.
-2. **What is the surface?** Wood, metal, plastic or cardboard — and is it dusty, oily or painted? The answer picks the ink, and the ink picks the cartridge: our [12.7 mm cartridges](/products/tij-cartridge-12-7mm/) come in domestic and imported ink, and the [25.4 mm cartridge](/products/tij-cartridge-25-4mm/) fits the taller S models.
+2. **What is the surface?** Wood, metal, plastic or cardboard — and is it dusty, oily or painted? The answer picks the ink, and the ink picks the cartridge: our [12.7 mm cartridges](/products/tij-cartridge-12-7mm/) are offered as Standard Quick-Dry Ink or Premium Imported Solvent Ink, and the [25.4 mm cartridge](/products/tij-cartridge-25-4mm/) fits the taller S models.
 3. **Does the mark change?** Dates and batch numbers change every run, so the printer must take variable data. Logos and certification marks stay the same, so they can be stored as files on the printer — the T-4 stores up to 250 files.
 4. **Where does the coding happen?** On a line, at a packing table, or out in the yard next to the pallets? The answer decides handheld, desktop or online — and whether you need a printer you can carry to the product.
 

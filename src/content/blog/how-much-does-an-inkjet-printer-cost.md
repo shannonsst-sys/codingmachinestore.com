@@ -21,7 +21,7 @@ Every inkjet printer we sell includes one cartridge per print head, so it prints
 
 ## The cartridge: $30 to $54, and it is the real cost
 
-TIJ printers use 42 ml [cartridges](/products/tij-cartridge-12-7mm/) in two widths: 12.7 mm and 25.4 mm. A 12.7 mm cartridge costs from $30 for a domestic cartridge and $50 for an imported one; a 25.4 mm cartridge costs from $50 for a domestic cartridge and $54 for an imported one. The ink type — water-based, solvent quick-dry or oil-based — matches your surface, not your budget: porous paper takes water-based ink, while plastic film, foil and coated cartons need solvent quick-dry.
+TIJ printers use 42 ml [cartridges](/products/tij-cartridge-12-7mm/) in two widths: 12.7 mm and 25.4 mm. A 12.7 mm cartridge starts at $35 for Standard Quick-Dry Ink and $58 for Premium Imported Solvent Ink; a 25.4 mm cartridge starts at $65 and $95 for the same two inks. The ink type — water-based, solvent quick-dry or oil-based — matches your surface, not your budget: porous paper takes water-based ink, while plastic film, foil and coated cartons need solvent quick-dry.
 
 How long does one cartridge last? That is the question that decides your running cost, and there is no single honest number. It depends on how much ink each print uses: a short date code uses far less ink than a long message with a logo and a QR code. As a rule of thumb, the fewer characters and the smaller the print, the more prints you get per cartridge — but the only number that matters is your own. Print your real message on your real packaging, count how many prints one cartridge gives you, and divide the cartridge price by that number. That is your cost per print.
 

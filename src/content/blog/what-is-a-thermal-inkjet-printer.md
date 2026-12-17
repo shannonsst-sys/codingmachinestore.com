@@ -59,7 +59,7 @@ All three use the same cartridges and the same ink, so the printing itself is id
 
 ## What does a TIJ printer cost to run?
 
-The machine is the small part of the bill. A handheld TIJ printer starts at $180 and an online one at $220, and every printer we sell includes one cartridge per print head, so you start printing on day one. The running cost is the cartridge: from $30 for a domestic 12.7 mm cartridge and $50 for an imported one, with 25.4 mm cartridges from $50. How many prints you get per cartridge depends on what you print — a short date code uses very little ink, a logo and a QR code use much more. Our guide on [how much an inkjet printer costs](/blog/how-much-does-an-inkjet-printer-cost/) works through the maths with a real example.
+The machine is the small part of the bill. A handheld TIJ printer starts at $180 and an online one at $220, and every printer we sell includes one cartridge per print head, so you start printing on day one. The running cost is the cartridge: from $35 for a 12.7 mm Standard Quick-Dry cartridge and $58 for Premium Imported Solvent Ink, with 25.4 mm cartridges from $65. How many prints you get per cartridge depends on what you print — a short date code uses very little ink, a logo and a QR code use much more. Our guide on [how much an inkjet printer costs](/blog/how-much-does-an-inkjet-printer-cost/) works through the maths with a real example.
 
 Maintenance costs are close to zero. There is no print head to replace, no pump, no filter and no solvent to top up. The only regular job is keeping the cartridge capped when the printer is not in use, so the ink does not dry on the nozzles.
 
