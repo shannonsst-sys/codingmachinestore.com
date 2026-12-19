@@ -1,7 +1,6 @@
 export type OperationDemo = {
   id: string;
-  src: string;
-  poster: string;
+  image: string;
   badge: string;
   title: string;
   summary: string;
@@ -13,19 +12,17 @@ export type OperationDemo = {
 export const operationDemos: OperationDemo[] = [
   {
     id: 'handheld',
-    src: '/assets/demos/demo-handheld-tij.mp4',
-    poster: '/assets/demos/demo-handheld-tij-poster.webp',
+    image: '/assets/applications/app-handheld-carton.webp',
     badge: 'Cartons & Pipes',
     title: 'Handheld TIJ',
-    summary: 'A gloved sweep across kraft cartons, pipe and cable. The print head lays down a date, expiry and barcode in one pass, then the clip loops.',
+    summary: 'A gloved sweep across kraft cartons, pipe and cable. The print head lays down a date, expiry and barcode in one pass.',
     href: '/category/inkjet-standalone/',
     linkLabel: 'Shop handheld printers',
     substrates: ['Cartons', 'Pipes', 'Cable', 'Wood', 'Plastic'],
   },
   {
     id: 'online',
-    src: '/assets/demos/demo-online-conveyor.mp4',
-    poster: '/assets/demos/demo-online-conveyor-poster.webp',
+    image: '/assets/applications/app-online-conveyor-pouch.webp',
     badge: 'Pouches & Films',
     title: 'Online conveyor TIJ',
     summary: 'The print head stays fixed beside the belt. A sensor fires the code as pouches and film packs pass, at line speed.',
@@ -35,8 +32,7 @@ export const operationDemos: OperationDemo[] = [
   },
   {
     id: 'ribbon',
-    src: '/assets/demos/demo-hot-ribbon.mp4',
-    poster: '/assets/demos/demo-hot-ribbon-poster.webp',
+    image: '/assets/applications/app-hot-ribbon-pouch.webp',
     badge: 'Aluminium Foil Bags',
     title: 'Hot ribbon coder',
     summary: 'Heated copper type presses a ribbon onto foil and laminated film. The mark is dry the moment the head lifts.',
@@ -46,8 +42,7 @@ export const operationDemos: OperationDemo[] = [
   },
   {
     id: 'ink-roll',
-    src: '/assets/demos/demo-solid-ink-roll.mp4',
-    poster: '/assets/demos/demo-solid-ink-roll-poster.webp',
+    image: '/assets/applications/app-solid-ink-wrapped-pack.webp',
     badge: 'Laminated Cards',
     title: 'Solid ink roll coder',
     summary: 'A heated solid ink roll transfers type onto laminated cards, labels and film. No liquid ink, no smear.',
@@ -57,8 +52,7 @@ export const operationDemos: OperationDemo[] = [
   },
   {
     id: 'egg',
-    src: '/assets/demos/demo-egg-tray.mp4',
-    poster: '/assets/demos/demo-egg-tray-poster.webp',
+    image: '/assets/applications/app-egg-tray-coding.webp',
     badge: '30-Egg Trays',
     title: '6-head egg printer',
     summary: 'A gantry of print heads codes a full 30-egg tray in one index. Date and lot stay readable on the shell.',

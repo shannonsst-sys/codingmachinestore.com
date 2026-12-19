@@ -13,7 +13,8 @@
   var WHATSAPP_URL = 'https://wa.me/8618702620038';
 
   var panel = document.getElementById('cms-chat-panel');
-  var toggle = document.querySelector('[data-chat-toggle]');
+  var toggles = Array.prototype.slice.call(document.querySelectorAll('[data-chat-toggle]'));
+  var toggle = toggles[0];
   if (!panel || !toggle) return;
   var closeBtn = panel.querySelector('.chat-close');
   var messagesEl = document.getElementById('cms-chat-messages');
@@ -27,7 +28,18 @@
   var leaveContactBtn = document.getElementById('cms-chat-leave-contact');
   var newChatBtn = document.getElementById('cms-chat-new');
   var errorEl = document.getElementById('cms-chat-error');
-  var badge = toggle.querySelector('.chat-badge');
+  function chatBadges() {
+    return toggles.map(function (btn) { return btn.querySelector('.chat-badge'); }).filter(Boolean);
+  }
+  function setChatBadge(visible) {
+    chatBadges().forEach(function (badge) {
+      badge.hidden = !visible;
+      if (visible) badge.textContent = '1';
+    });
+  }
+  function setChatExpanded(value) {
+    toggles.forEach(function (btn) { btn.setAttribute('aria-expanded', value ? 'true' : 'false'); });
+  }
   var toastEl = document.getElementById('cms-chat-toast');
   var toastTextEl = document.getElementById('cms-chat-toast-text');
   var toastTimer = null;
@@ -296,8 +308,7 @@
     if (agentReplies.length) {
       var newest = agentReplies[agentReplies.length - 1];
       if (panel.hidden && newest.ts > lastSeenAgentTs) {
-        badge.hidden = false;
-        badge.textContent = '1';
+        setChatBadge(true);
         showToast(newest.text);
       }
     }
@@ -338,7 +349,7 @@
 
   function openPanel() {
     panel.hidden = false;
-    toggle.setAttribute('aria-expanded', 'true');
+    setChatExpanded(true);
     hideToast();
     restoreThread();
     pollReplies();
@@ -346,17 +357,19 @@
       lastSeenAgentTs = agentReplies[agentReplies.length - 1].ts;
       save('cms-chat-seen-agent', lastSeenAgentTs);
     }
-    badge.hidden = true;
+    setChatBadge(false);
     messageInput.focus();
   }
   function closePanel() {
     panel.hidden = true;
-    toggle.setAttribute('aria-expanded', 'false');
+    setChatExpanded(false);
   }
 
-  toggle.addEventListener('click', function () {
-    if (panel.hidden) openPanel();
-    else closePanel();
+  toggles.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (panel.hidden) openPanel();
+      else closePanel();
+    });
   });
   if (toastEl) toastEl.addEventListener('click', openPanel);
   closeBtn.addEventListener('click', closePanel);
@@ -395,7 +408,7 @@
     contactInput.value = '';
     hideError();
     hideToast();
-    badge.hidden = true;
+    setChatBadge(false);
     renderIdentity();
     render();
     messageInput.focus();
