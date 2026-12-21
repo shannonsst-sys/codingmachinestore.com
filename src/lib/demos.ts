@@ -12,7 +12,7 @@ export type OperationDemo = {
 export const operationDemos: OperationDemo[] = [
   {
     id: 'handheld',
-    image: '/assets/applications/app-handheld-carton.webp',
+    image: '/assets/products/t-h-handheld-inkjet-printer/hero.webp',
     badge: 'Cartons & Pipes',
     title: 'Handheld TIJ',
     summary: 'A gloved sweep across kraft cartons, pipe and cable. The print head lays down a date, expiry and barcode in one pass.',
@@ -22,7 +22,7 @@ export const operationDemos: OperationDemo[] = [
   },
   {
     id: 'online',
-    image: '/assets/applications/app-online-conveyor-pouch.webp',
+    image: '/assets/products/tw-mini-online-inkjet-printer/hero.webp',
     badge: 'Pouches & Films',
     title: 'Online conveyor TIJ',
     summary: 'The print head stays fixed beside the belt. A sensor fires the code as pouches and film packs pass, at line speed.',
@@ -32,7 +32,7 @@ export const operationDemos: OperationDemo[] = [
   },
   {
     id: 'ribbon',
-    image: '/assets/applications/app-hot-ribbon-pouch.webp',
+    image: '/assets/real-scenes/hp241-auto.webp',
     badge: 'Aluminium Foil Bags',
     title: 'Hot ribbon coder',
     summary: 'Heated copper type presses a ribbon onto foil and laminated film. The mark is dry the moment the head lifts.',
@@ -42,7 +42,7 @@ export const operationDemos: OperationDemo[] = [
   },
   {
     id: 'ink-roll',
-    image: '/assets/applications/app-solid-ink-wrapped-pack.webp',
+    image: '/assets/real-scenes/my380f-solid-ink.webp',
     badge: 'Laminated Cards',
     title: 'Solid ink roll coder',
     summary: 'A heated solid ink roll transfers type onto laminated cards, labels and film. No liquid ink, no smear.',
@@ -52,7 +52,7 @@ export const operationDemos: OperationDemo[] = [
   },
   {
     id: 'egg',
-    image: '/assets/applications/app-egg-tray-coding.webp',
+    image: '/assets/real-scenes/egg-xy.webp',
     badge: '30-Egg Trays',
     title: '6-head egg printer',
     summary: 'A gantry of print heads codes a full 30-egg tray in one index. Date and lot stay readable on the shell.',

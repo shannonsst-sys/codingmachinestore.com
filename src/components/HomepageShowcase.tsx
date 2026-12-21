@@ -22,9 +22,9 @@ type Labels = {
 };
 
 const defaultSlides: ShowcaseSlide[] = [
-  { image: '/assets/generated/hero-machines-revised.jpg', alt: 'Five industrial coding machines with a conveyor inkjet printer in the foreground', title: 'Coding machines for packaging lines', caption: 'Date, batch and expiry coding for cartons, pouches, foil and labels. One unit, or a full line.', link: '/products/', linkLabel: 'Browse products →' },
-  { image: '/assets/products/print-samples/ribbon-colours.jpg', alt: 'Six foil ribbon colours with printed sample pouches', title: 'Ribbon print samples', caption: 'Six foil ribbon colours — crisp, instant-dry marks on foil, film and plastic.', link: '/products/hp-241b/', linkLabel: 'See HP-241B →' },
-  { image: '/assets/applications/app-online-conveyor-pouch.webp', alt: 'Inline conveyor coding a date and lot code on a silver stand-up pouch', title: 'Inline pouch coding', caption: 'A silver stand-up pouch coded on a conveyor — date and lot marks as the pack moves.', link: '/category/inkjet-printers/', linkLabel: 'Online inkjet printers →' },
+  { image: '/assets/real-scenes/my380f-solid-ink.webp', alt: 'MY-380F solid ink roll coding machine on a stainless bench', title: 'MY-380F solid ink roll coder', caption: 'Automatic paging and solid ink roll coding for paper bags, labels and film boxes.', link: '/products/', linkLabel: 'Browse products →' },
+  { image: '/assets/real-scenes/dy8-manual.webp', alt: 'DY-8 manual hot-stamping ribbon coder on a stainless bench', title: 'DY-8 manual ribbon coder', caption: 'Manual hot-stamp coding for pouches, labels and small-batch foil packs.', link: '/products/dy-8/', linkLabel: 'See DY-8 →' },
+  { image: '/assets/products/tw-mini-online-inkjet-printer/hero.webp', alt: 'TW-mini online inkjet printer mounted over a conveyor', title: 'Online conveyor TIJ', caption: 'A fixed print head codes packs as they pass on the belt.', link: '/category/inkjet-printers/', linkLabel: 'Online inkjet printers →' },
   { image: '/assets/products/my-380f/hero.webp', alt: 'MY-380F automatic solid ink roll coding machine', title: 'MY-380F solid ink roll coder', caption: 'Automatic paging and solid ink roll coding for paper bags, labels and film boxes.', link: '/products/my-380f/', linkLabel: 'See MY-380F →' },
 ];
 

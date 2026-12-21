@@ -16,13 +16,13 @@ const children = getChildren(source.slug).map((child) => localizeCategory(child,
 const childSlugs = getChildren(source.slug).map((child) => child.slug);
 const matchingProducts = products.filter((product) => product.category === source.slug || product.parentCategory === source.slug || product.useCategory === source.slug || childSlugs.includes(product.category) || childSlugs.includes(product.parentCategory)).map((product) => localizeProduct(product, locale));
 const shots: Record<string, { src: string; alt: string; caption: string }[]> = {
-  'ribbon-coding-machines': [{ src: '/assets/applications/app-hot-ribbon-pouch.webp', alt: t.category.shots.ribbon[0], caption: t.category.shots.ribbon[1] }],
-  'ink-wheel-coders': [{ src: '/assets/applications/app-solid-ink-wrapped-pack.webp', alt: t.category.shots.ink[0], caption: t.category.shots.ink[1] }],
+  'ribbon-coding-machines': [{ src: '/assets/real-scenes/hp241-auto.webp', alt: t.category.shots.ribbon[0], caption: t.category.shots.ribbon[1] }],
+  'ink-wheel-coders': [{ src: '/assets/real-scenes/my380f-solid-ink.webp', alt: t.category.shots.ink[0], caption: t.category.shots.ink[1] }],
   'inkjet-printers': [
-    { src: '/assets/applications/app-handheld-carton.webp', alt: t.category.shots.carton[0], caption: t.category.shots.carton[1] },
-    { src: '/assets/applications/app-online-conveyor-pouch.webp', alt: t.category.shots.pouch[0], caption: t.category.shots.pouch[1] },
-    { src: '/assets/applications/app-handheld-pipe-cable.webp', alt: t.category.shots.pipe[0], caption: t.category.shots.pipe[1] },
-    { src: '/assets/applications/app-egg-tray-coding.webp', alt: t.category.shots.egg[0], caption: t.category.shots.egg[1] },
+    { src: '/assets/products/t-h-handheld-inkjet-printer/hero.webp', alt: t.category.shots.carton[0], caption: t.category.shots.carton[1] },
+    { src: '/assets/products/tw-mini-online-inkjet-printer/hero.webp', alt: t.category.shots.pouch[0], caption: t.category.shots.pouch[1] },
+    { src: '/assets/products/t-4-handheld-inkjet-printer/hero.webp', alt: t.category.shots.pipe[0], caption: t.category.shots.pipe[1] },
+    { src: '/assets/real-scenes/egg-xy.webp', alt: t.category.shots.egg[0], caption: t.category.shots.egg[1] },
   ],
   cartridges: [
     { src: '/assets/products/tij-cartridge-12-7mm/hero.webp', alt: t.category.shots.c127[0], caption: t.category.shots.c127[1] },
