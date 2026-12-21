@@ -52,7 +52,7 @@ export const operationDemos: OperationDemo[] = [
   },
   {
     id: 'egg',
-    image: '/assets/real-scenes/egg-xy.webp',
+    image: '/assets/products/6-head-egg-inkjet-printer/detail-4.webp',
     badge: '30-Egg Trays',
     title: '6-head egg printer',
     summary: 'A gantry of print heads codes a full 30-egg tray in one index. Date and lot stay readable on the shell.',
@@ -65,10 +65,10 @@ export const operationDemos: OperationDemo[] = [
 const byId = Object.fromEntries(operationDemos.map((demo) => [demo.id, demo]));
 
 const SOLID_INK = new Set(['hp-280', 'ls-1100', 'my-380f', 'my-300-ii', 'fh-500a']);
-const EGG = new Set(['6-head-egg-inkjet-printer', 'xy-axis-inkjet-printer']);
 
 export function demoForProduct(product: { slug: string; type: string; category: string }): OperationDemo | null {
-  if (EGG.has(product.slug)) return byId.egg;
+  if (product.slug === '6-head-egg-inkjet-printer') return byId.egg;
+  if (product.slug === 'xy-axis-inkjet-printer') return { ...byId.egg, image: '/assets/real-scenes/egg-xy.webp' };
   if (product.category === 'ribbon-coding-machines') return byId.ribbon;
   if (SOLID_INK.has(product.slug)) return byId['ink-roll'];
   if (/handheld/i.test(product.type) || product.slug.includes('handheld')) return byId.handheld;
